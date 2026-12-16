@@ -1200,14 +1200,6 @@ def tab_risk(d: dict) -> None:
     loss = max(0.0, -dp) if dp is not None else None
     approved = risk.get("approved") or {}
     gross = sum(abs(v) for v in approved.values()) if isinstance(approved, dict) else None
-    md('<span class="gauge-anchor"></span>')
-    g1, g2, g3 = st.columns(3, gap="small")
-    gauges = [("ドローダウン", dd, lim.get("max_drawdown")), ("本日の損失", loss, lim.get("daily_loss_halt")),
-              ("グロス", gross, lim.get("max_gross"))]
-    for col, (lbl, v, l) in zip((g1, g2, g3), gauges):
-        with col:
-            if l:
-                st.plotly_chart(gauge(lbl, v, float(l)), width="stretch", config={"displayModeBar": False})
     md('<div class="card">'
        + limit_bar("ドローダウン", dd, lim.get("max_drawdown"))
        + limit_bar("本日の損失", loss, lim.get("daily_loss_halt"))
