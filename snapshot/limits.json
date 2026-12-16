@@ -11,7 +11,7 @@
     "max_symbol_weight": 0.35,
     "corr_cap": 0.7,
     "lookback_bars": 252,
-    "allow_short": false
+    "allow_short": true
   },
   "validator": {
     "cost_multiplier": 1.5,
