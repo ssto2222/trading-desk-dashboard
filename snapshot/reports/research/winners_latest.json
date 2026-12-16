@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:44:55Z",
+  "generated_at": "2026-12-16T20:50:49Z",
   "engine": "ai-trading-strategy-agents",
   "settings": {
     "provider": "offline",
@@ -10,5 +10,35 @@
     "slippage_bps": 5.0,
     "oos_fraction": 0.3
   },
-  "strategies": []
+  "strategies": [
+    {
+      "id": "82a19a6f0fd2",
+      "symbol": "NVDA",
+      "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
+      "agent": "mean_reversion_sniper",
+      "rules": {
+        "entry_long": "(((close > sma(close,176) and stdev(ret,22) < stdev(ret,176)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,138)",
+        "exit_long": "close < sma(close,176) or stdev(ret,22) > stdev(ret,176) * 1.243",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": null,
+        "take_profit": null,
+        "max_hold_bars": null
+      },
+      "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 1.59,
+        "sharpe_out_of_sample": 1.268,
+        "deflated_sharpe": 0.941,
+        "cagr": 0.5777,
+        "max_drawdown": 0.2683,
+        "trades": 21,
+        "win_rate": 0.667,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.4512,
+      "variants": 17
+    }
+  ]
 }
