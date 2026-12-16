@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import re
 import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -41,11 +42,15 @@ if MODE == "live":
     DESK = LIVE_DESK
     STATE = DESK / "state"
     MESSAGES = APP_DIR / "data" / "messages.jsonl"
+    JA_SUMMARIES = APP_DIR / "data" / "ja_summaries.json"
+    REPORTS = DESK / "reports"
 else:
     # snapshot/ の構成: state/, logs/, reports/, journal.csv, limits.json, engine_runs.json, messages.jsonl, meta.json
     DESK = SNAPSHOT
     STATE = SNAPSHOT / "state"
     MESSAGES = SNAPSHOT / "messages.jsonl"
+    JA_SUMMARIES = SNAPSHOT / "ja_summaries.json"
+    REPORTS = SNAPSHOT / "reports"
 JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
@@ -65,6 +70,138 @@ VOL_JA = {"high": "高", "normal": "通常", "low": "低"}
 
 st.set_page_config(page_title="Trading Desk ダッシュボード", page_icon="📊", layout="wide",
                    initial_sidebar_state="collapsed")
+
+
+
+# ---------------------------------------------------------------- Japanese translation
+STATUS_JA = {"ok": "正常", "error": "エラー", "stale": "更新停止", "running": "実行中", "warn": "警告",
+             "warning": "警告", "failed": "失敗", "skipped": "スキップ", "idle": "待機中", "-": "—"}
+CHAR_JA = {
+    "mean-reverting (fade extremes)": "平均回帰型（行き過ぎを逆張り）",
+    "near random walk (edges are thin)": "ほぼランダムウォーク（優位性は薄い）",
+    "trending (momentum-friendly)": "トレンド型（モメンタム向き）",
+}
+EVENT_KIND_JA = {
+    "start": "起動", "stop": "停止", "hunt_done": "ハント完了", "rejected": "却下", "approved": "承認",
+    "fill": "約定", "reconcile_break": "照合不一致", "limit": "リスク制限", "error": "エラー",
+    "regime_change": "レジーム変化", "kill": "キルスイッチ", "resume": "再開", "halt": "停止（損失）",
+}
+SIDE_JA = {"buy": "買い", "sell": "売り", "BUY": "買い", "SELL": "売り"}
+JOURNAL_COLS_JA = {"time": "時刻 (JST)", "symbol": "銘柄", "side": "売買", "qty": "数量", "price": "価格",
+                   "notional": "金額", "fee": "手数料", "slippage_bps": "スリッページ (bps)", "reason": "理由",
+                   "broker": "ブローカー"}
+FIELD_JA = {"symbol": "銘柄", "qty": "数量", "quantity": "数量", "avg_price": "平均価格", "price": "価格",
+            "market_value": "評価額", "side": "売買", "id": "ID", "name": "戦略", "agent": "担当",
+            "score": "スコア", "sharpe_oos": "OOS Sharpe", "dsr": "DSR", "weight": "ウェイト", "trend": "トレンド",
+            "from": "変更前", "to": "変更後", "strategy": "戦略", "strategies": "戦略"}
+
+# 英文 -> 日本語 のパターン（順番に適用）
+TEXT_PATTERNS: list[tuple[str, str]] = [
+    # heartbeats / summaries
+    (r"brief written, (\d+) items? needs? a decision", r"ブリーフ作成、判断が必要な項目 \1 件"),
+    (r"(\d+) markets read, (\d+) in uptrend, (\d+) regime changes", r"\1 市場を確認、上昇トレンド \2、レジーム変化 \3 件"),
+    (r"(\d+) strategies tested, (\d+) passed the gate, (\d+) distinct candidates", r"\1 戦略をテスト、\2 件がゲート通過、候補 \3 件"),
+    (r"(\d+) approved, (\d+) rejected of (\d+) candidates", r"候補 \3 件のうち承認 \1、却下 \2"),
+    (r"no approved strategies yet, all targets flat", "承認済み戦略がまだないため、目標はすべてフラット"),
+    (r"equity \$([\d,.]+), drawdown ([\d.]+%), throttle ([\d.]+), (\d+) flags( \(KILLED\))?",
+     r"資産 $\1、ドローダウン \2、スロットル \3、フラグ \4 件\5"),
+    (r"(\d+) fills, equity \$([\d,.]+), (\d+) open positions", r"約定 \1 件、資産 $\2、オープンポジション \3 件"),
+    (r"\(KILLED\)", "（キル済み）"),
+    # events
+    (r"desk started with (\d+) schedules \(pid (\d+)\)", r"デスクを起動（スケジュール \1 件、pid \2）"),
+    (r"^desk stopped$", "デスクを停止"),
+    (r"(\d+) tested, (\d+) passed, (\d+) sent to Validator", r"\1 件テスト、\2 件合格、\3 件を Validator へ送付"),
+    (r"positions differ from journal: (.*)", r"ポジションがジャーナルと一致しません: \1"),
+    (r"^BUY ([\d.]+) (\S+) @ ([\d,.]+) \((.*)\)$", r"買い \1 \2 @ \3（\4）"),
+    (r"^SELL ([\d.]+) (\S+) @ ([\d,.]+) \((.*)\)$", r"売り \1 \2 @ \3（\4）"),
+    (r"^(\S+): (\S+)/(\S+) -> (\S+)/(\S+)$", r"\1: \2/\3 → \4/\5"),
+    # risk flags
+    (r"KILL: drawdown limit, book flattened", "KILL: ドローダウン上限に到達、全ポジション解消"),
+    (r"gross (\d+%) scaled to (\d+%)", r"グロス \1 を \2 に縮小"),
+    (r"HALT: down ([\d.]+%) today, reduce-only", r"HALT: 本日 \1 下落、縮小のみ許可"),
+    (r"(\S+) data (\d+)h old, reduce-only", r"\1 のデータが \2 時間前のもの、縮小のみ許可"),
+    (r"KILL SWITCH: ", "キルスイッチ: "),
+    (r"drawdown ([\d.]+%) hit the (\d+%) limit", r"ドローダウン \1 が上限 \2 に到達"),
+    (r"human request", "人間からの指示"),
+    # validator / research rejection reasons
+    (r"in-sample Sharpe (-?[\d.]+) < (-?[\d.]+)", r"インサンプル Sharpe \1 < \2"),
+    (r"out-of-sample Sharpe (-?[\d.]+) < (-?[\d.]+)", r"アウトオブサンプル Sharpe \1 < \2"),
+    (r"dies under ([\d.]+)x costs \(Sharpe (-?[\d.]+)\)", r"\1倍コストで機能しなくなる（Sharpe \2）"),
+    (r"max drawdown ([\d.]+%) > ([\d.]+%)", r"最大ドローダウン \1 > \2"),
+    (r"trades (\d+) \(needs >= (\d+)\)", r"取引回数 \1（\2 以上が必要）"),
+    (r"sharpe_oos (-?[\d.]+) \(needs >= (-?[\d.]+)\)", r"OOS Sharpe \1（\2 以上が必要）"),
+    (r"stress_sharpe (-?[\d.]+) \(needs >= (-?[\d.]+) at ([\d.]+)x costs\)", r"ストレステスト Sharpe \1（コスト \3 倍で \2 以上が必要）"),
+    (r"dsr ([\d.]+) \(needs >= ([\d.]+)\)", r"DSR \1（\2 以上が必要）"),
+    (r"drift_z (-?[\d.]+) \(needs >= (-?[\d.]+)\)", r"ドリフト z \1（\2 以上が必要）"),
+    # journal reasons
+    (r"rebalance ([+\-]?[\d.]+%) -> ([+\-]?[\d.]+%)", r"リバランス \1 → \2"),
+    # trend / vol words inside texts
+    (r"\brange/transition\b", "レンジ/移行"),
+    (r"\buptrend\b", "上昇トレンド"),
+    (r"\bdowntrend\b", "下降トレンド"),
+    (r"\bnear random walk \(edges are thin\)", "ほぼランダムウォーク（優位性は薄い）"),
+    (r"\bmean-reverting \(fade extremes\)", "平均回帰型（行き過ぎを逆張り）"),
+    (r"\btrending \(momentum-friendly\)", "トレンド型（モメンタム向き）"),
+]
+_COMPILED = [(re.compile(a), b) for a, b in TEXT_PATTERNS]
+
+
+def ja(text) -> str:
+    """既知の英語パターンを日本語にする。当てはまらない部分はそのまま。"""
+    if text is None:
+        return "—"
+    out = str(text)
+    for rx, repl in _COMPILED:
+        out = rx.sub(repl, out)
+    return out
+
+
+def ja_status(v) -> str:
+    return STATUS_JA.get(str(v), str(v)) if v is not None else "—"
+
+
+def ja_bool(v) -> str:
+    if isinstance(v, bool):
+        return "はい" if v else "いいえ"
+    return str(v)
+
+
+def ja_columns(df: pd.DataFrame) -> pd.DataFrame:
+    return df.rename(columns={c: FIELD_JA.get(c, c) for c in df.columns})
+
+
+def ja_summary_for(path: Path, summaries: dict) -> str | None:
+    """ja_summaries.json から '<filename>@<mtime>' で探す。mtime が一致しなければ同じファイル名の最新を使う。"""
+    if not summaries or not path.exists():
+        return None
+    name = path.name
+    try:
+        key = f"{name}@{int(path.stat().st_mtime)}"
+    except OSError:
+        key = ""
+    if key in summaries:
+        return summaries[key]
+    cands = [k for k in summaries if k.rsplit("@", 1)[0] in (name, str(path.name)) or k.rsplit("@", 1)[0].endswith("/" + name)]
+    if not cands:
+        return None
+    def mt(k):
+        try:
+            return int(k.rsplit("@", 1)[1])
+        except Exception:
+            return 0
+    return summaries[sorted(cands, key=mt)[-1]]
+
+
+def show_report(path: Path, summaries: dict, label: str) -> None:
+    summary = ja_summary_for(path, summaries)
+    with st.expander(label):
+        if summary:
+            st.markdown(summary)
+            with st.expander("原文"):
+                st.markdown(path.read_text())
+        else:
+            st.caption("日本語要約はまだありません（原文を表示しています）。")
+            st.markdown(path.read_text())
 
 
 # ---------------------------------------------------------------- password gate
@@ -221,6 +358,8 @@ def load_all() -> dict:
           "supervisor", "validated")}
     d["events"] = read_jsonl(DESK / "logs" / "events.jsonl")
     d["messages"] = read_jsonl(MESSAGES)
+    js = read_json(JA_SUMMARIES)
+    d["ja_summaries"] = js if isinstance(js, dict) else {}
     jp = DESK / "journal.csv"
     try:
         d["journal"] = pd.read_csv(jp) if jp.exists() and jp.stat().st_size > 0 else pd.DataFrame()
@@ -243,7 +382,7 @@ def tab_overview(d: dict) -> None:
         equity = hist[-1]["equity"] if hist else acct.get("cash")
     start = acct.get("starting_cash")
     c1, c2 = st.columns(2)
-    c1.metric("資産 (equity)", fmt_usd(equity),
+    c1.metric("資産", fmt_usd(equity),
               None if (equity is None or not start) else f"{(equity / start - 1):+.2%} 開始時比")
     c2.metric("ドローダウン", fmt_pct(risk.get("drawdown")))
     c3, c4 = st.columns(2)
@@ -258,7 +397,7 @@ def tab_overview(d: dict) -> None:
     s1, s2 = st.columns(2)
     with s1:
         if killed:
-            st.error(f"🛑 キルスイッチ: 作動中\n\n{d['kill'] or ''}")
+            st.error(f"🛑 キルスイッチ: 作動中\n\n{ja(d['kill']) if d['kill'] else ''}")
         else:
             st.success("✅ キルスイッチ: オフ")
     with s2:
@@ -280,7 +419,10 @@ def tab_overview(d: dict) -> None:
     if positions:
         rows = []
         for sym, p in positions.items():
-            rows.append({"銘柄": sym, **(p if isinstance(p, dict) else {"数量": p})})
+            if isinstance(p, dict):
+                rows.append({"銘柄": sym, **{FIELD_JA.get(k, k): (SIDE_JA.get(v, v) if k == "side" else v) for k, v in p.items()}})
+            else:
+                rows.append({"銘柄": sym, "数量": p})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
         st.caption("オープンポジションはありません。")
@@ -302,20 +444,21 @@ def tab_overview(d: dict) -> None:
             continue
         rows.append({
             "銘柄": sym,
-            "トレンド": TREND_JA.get(m.get("trend"), m.get("trend") or "—"),
-            "ボラ": VOL_JA.get(m.get("vol_regime"), m.get("vol_regime") or "—"),
+            "トレンド": TREND_JA.get(m.get("trend"), ja(m.get("trend")) if m.get("trend") else "—"),
+            "ボラ": VOL_JA.get(m.get("vol_regime"), ja(m.get("vol_regime")) if m.get("vol_regime") else "—"),
             "価格": fmt_num(m.get("price")),
             "RSI14": fmt_num(m.get("rsi_14"), 1),
             "Hurst": fmt_num(m.get("hurst"), 3),
             "1週": fmt_pct(m.get("ret_1w"), 1, True),
             "1ヶ月": fmt_pct(m.get("ret_1m"), 1, True),
-            "性質": m.get("character") or "—",
+            "性質": CHAR_JA.get(m.get("character"), ja(m.get("character"))) if m.get("character") else "—",
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     changes = scout.get("changes") or []
-    st.caption(f"Scout 最終更新: {to_jst(scout.get('at'))} JST ／ レジーム変化: {len(changes)} 件")
+    st.caption(f"Market Scout 最終更新: {to_jst(scout.get('at'))} JST ／ レジーム変化: {len(changes)} 件")
     if changes:
-        st.dataframe(pd.DataFrame(changes), hide_index=True, width="stretch")
+        ch_rows = [{"変化": ja(c)} if not isinstance(c, dict) else {FIELD_JA.get(k, k): ja(v) if isinstance(v, str) else v for k, v in c.items()} for c in changes]
+        st.dataframe(pd.DataFrame(ch_rows), hide_index=True, width="stretch")
     if any(markets.get(s, {}).get("price") is None for s in ("SPY", "QQQ", "NVDA") if s in markets):
         st.caption("※ SPY / QQQ / NVDA は価格・RSI が空欄です（株式データ修正は保留中）。")
 
@@ -326,8 +469,8 @@ def tab_overview(d: dict) -> None:
         h = hb.get(k)
         if not h:
             continue
-        rows.append({"担当": AGENT_JA.get(k, k), "状態": h.get("status"),
-                     "最終実行 (JST)": to_jst(h.get("at")), "要約": h.get("summary")})
+        rows.append({"担当": AGENT_JA.get(k, k), "状態": ja_status(h.get("status")),
+                     "最終実行 (JST)": to_jst(h.get("at")), "要約": ja(h.get("summary"))})
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
@@ -356,7 +499,7 @@ def verdict_rows(items: list[dict], verdict: str) -> list[dict]:
         rows.append({
             "判定": verdict, "ID": it.get("id"), "銘柄": it.get("symbol"), "戦略": it.get("name"),
             "OOS Sharpe": fmt_num(oos), "DSR": fmt_num(dsr, 3),
-            "理由": "; ".join(it.get("reasons") or []) or ("全チェック通過" if verdict == "承認" else "—"),
+            "理由": "; ".join(ja(x) for x in (it.get("reasons") or [])) or ("全チェック通過" if verdict == "承認" else "—"),
         })
     return rows
 
@@ -366,9 +509,10 @@ def tab_decisions(d: dict) -> None:
     res = d["research"]
     runs = d["runs"]
     if runs:
-        df = pd.DataFrame(runs, columns=["run", "開始", "終了", "テスト数", "合格数", "状態"])
+        df = pd.DataFrame(runs, columns=["実行", "開始", "終了", "テスト数", "合格数", "状態"])
         df["開始"] = df["開始"].map(to_jst)
         df["終了"] = df["終了"].map(to_jst)
+        df["状態"] = df["状態"].map(ja_status)
         c1, c2, c3 = st.columns(3)
         c1.metric("リサーチ実行回数", len(runs))
         c2.metric("累計テスト数", int(df["テスト数"].fillna(0).sum()))
@@ -376,29 +520,28 @@ def tab_decisions(d: dict) -> None:
         st.dataframe(df, hide_index=True, width="stretch")
         st.caption("時刻は JST")
     elif res:
-        st.write(f"run #{res.get('run_id')}: {res.get('tested')} 件テスト、{res.get('winners')} 件合格")
+        st.write(f"実行 #{res.get('run_id')}: {res.get('tested')} 件テスト、{res.get('winners')} 件合格")
     else:
         st.caption("リサーチ結果はまだありません。")
     if res:
-        st.caption(f"最新 run #{res.get('run_id')} ({to_jst(res.get('at'))} JST): "
+        st.caption(f"最新の実行 #{res.get('run_id')} ({to_jst(res.get('at'))} JST): "
                    f"{res.get('tested')} 件テスト / {res.get('winners')} 件ゲート通過 / "
                    f"候補 {len(res.get('candidates') or [])} 件")
         cands = res.get("candidates") or []
         if cands:
-            st.dataframe(pd.DataFrame([{k: v for k, v in c.items() if k not in ("spec",)} for c in cands]),
+            st.dataframe(ja_columns(pd.DataFrame([{k: v for k, v in c.items() if k not in ("spec",)} for c in cands])),
                          hide_index=True, width="stretch")
     report = res.get("report")
     if report:
         rp = (SNAPSHOT / report.replace(".desk/", "", 1)) if MODE == "snapshot" else (DESK_ROOT / report)
         if rp.exists():
-            with st.expander("最新リサーチレポート (惜しい戦略と不採用理由を含む)"):
-                st.markdown(rp.read_text())
+            show_report(rp, d["ja_summaries"], "最新リサーチレポート (惜しい戦略と不採用理由を含む)")
 
     st.subheader("検証 (Validator)")
     val = d["validated"]
     if val:
         appr, rej = val.get("approved") or [], val.get("rejected") or []
-        st.write(f"research run #{val.get('research_run')} に対して: 承認 **{len(appr)}** 件 / 却下 **{len(rej)}** 件 "
+        st.write(f"リサーチ実行 #{val.get('research_run')} に対して: 承認 **{len(appr)}** 件 / 却下 **{len(rej)}** 件 "
                  f"({to_jst(val.get('at'))} JST)")
         rows = verdict_rows(appr, "承認") + verdict_rows(rej, "却下")
         if rows:
@@ -424,13 +567,13 @@ def tab_decisions(d: dict) -> None:
     risk = d["risk"]
     if targets:
         syms = sorted(set(targets) | set(risk.get("approved") or {}) | set(risk.get("current") or {}))
-        rows = [{"銘柄": s, "要求": fmt_pct(targets.get(s)), "承認 (Risk)": fmt_pct((risk.get("approved") or {}).get(s)),
+        rows = [{"銘柄": s, "要求": fmt_pct(targets.get(s)), "承認 (Risk Officer)": fmt_pct((risk.get("approved") or {}).get(s)),
                  "現在": fmt_pct((risk.get("current") or {}).get(s))} for s in syms]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
         st.caption(f"目標ウェイトはありません（すべてフラット）。更新 {to_jst(pf.get('at'))} JST")
     if pf.get("strategies"):
-        st.dataframe(pd.DataFrame(pf["strategies"]), hide_index=True, width="stretch")
+        st.dataframe(ja_columns(pd.DataFrame(pf["strategies"])), hide_index=True, width="stretch")
 
     st.subheader("約定 / ジャーナル (Execution Trader)")
     j = d["journal"]
@@ -439,12 +582,17 @@ def tab_decisions(d: dict) -> None:
         jj = j.copy()
         if "time" in jj.columns:
             jj["time"] = jj["time"].map(to_jst)
+        if "side" in jj.columns:
+            jj["side"] = jj["side"].map(lambda v: SIDE_JA.get(v, v))
+        if "reason" in jj.columns:
+            jj["reason"] = jj["reason"].map(ja)
+        jj = jj.rename(columns=JOURNAL_COLS_JA)
         st.dataframe(jj.iloc[::-1], hide_index=True, width="stretch")
         st.caption(f"ジャーナル {len(j)} 件（時刻は JST）")
     elif fills:
-        st.dataframe(pd.DataFrame(fills), hide_index=True, width="stretch")
+        st.dataframe(ja_columns(pd.DataFrame(fills)).rename(columns=JOURNAL_COLS_JA), hide_index=True, width="stretch")
     else:
-        st.caption("約定はまだありません (journal.csv なし、fills 0 件)。")
+        st.caption("約定はまだありません（ジャーナルなし、約定 0 件）。")
     breaks = (d["execution"] or {}).get("reconcile_breaks") or []
     if breaks:
         st.warning(f"照合の不一致: {breaks}")
@@ -453,7 +601,7 @@ def tab_decisions(d: dict) -> None:
     st.subheader("Chief of Staff の判断待ち")
     if decisions:
         for x in decisions:
-            st.write(f"• {x}")
+            st.write(f"• {ja(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False))}")
     else:
         st.caption("判断待ちの項目はありません。")
 
@@ -464,14 +612,18 @@ def tab_timeline(d: dict) -> None:
         items.append({
             "ts": parse_ts(m.get("timestamp")), "時刻 (JST)": to_jst(m.get("timestamp")),
             "送信元": m.get("from") or m.get("agent") or "?", "宛先": m.get("to") or "—",
-            "種類": "エージェント間メッセージ", "内容": m.get("text") or "",
+            "種類": "エージェント間メッセージ",
+            "内容": m.get("text_ja") or ja(m.get("text") or ""),
+            "原文": (m.get("text") or "") if m.get("text_ja") else None,
         })
     for e in d["events"]:
         ag = e.get("agent")
         items.append({
             "ts": parse_ts(e.get("at")), "時刻 (JST)": to_jst(e.get("at")),
             "送信元": AGENT_JA.get(ag, ag or "?"), "宛先": "デスク記録",
-            "種類": f"イベント: {e.get('kind')}", "内容": e.get("message") or "",
+            "種類": f"イベント: {EVENT_KIND_JA.get(e.get('kind'), e.get('kind'))}",
+            "内容": ja(e.get("message") or ""),
+            "原文": e.get("message") or "",
         })
     jp = MESSAGES
     if d["messages"]:
@@ -494,17 +646,22 @@ def tab_timeline(d: dict) -> None:
     if ksel:
         items = [x for x in items if x["種類"].split(":")[0] in ksel]
     if q:
-        items = [x for x in items if q.lower() in str(x["内容"]).lower()]
+        items = [x for x in items if q.lower() in str(x["内容"]).lower() or q.lower() in str(x.get("原文") or "").lower()]
     items.sort(key=lambda x: x["ts"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
     st.caption(f"{len(items)} 件表示（新しい順）")
-    df = pd.DataFrame(items).drop(columns=["ts"])
+    df = pd.DataFrame(items).drop(columns=["ts", "原文"])
     st.dataframe(df, hide_index=True, width="stretch",
                  column_config={"内容": st.column_config.TextColumn(width="large")})
-    with st.expander("カード表示"):
-        for x in items[:60]:
+    st.markdown("#### タイムライン")
+    for x in items[:60]:
+        with st.container(border=True):
             st.markdown(f"**{x['時刻 (JST)']}** · {x['送信元']} → {x['宛先']} · _{x['種類']}_")
-            st.text(x["内容"])
-            st.divider()
+            st.markdown(x["内容"])
+            if x.get("原文") and x["原文"] != x["内容"]:
+                with st.expander("原文"):
+                    st.text(x["原文"])
+    if len(items) > 60:
+        st.caption(f"タイムラインは新しい順に 60 件まで表示しています（全 {len(items)} 件は上の表を参照）。")
 
 
 def usage_bar(label: str, used: float | None, limit: float | None, note: str = "") -> None:
@@ -525,10 +682,10 @@ def tab_risk(d: dict) -> None:
     st.subheader("リスクフラグ")
     flags = risk.get("flags") or []
     if d["kill"]:
-        st.error(f"🛑 キルスイッチ作動中: {d['kill']}")
+        st.error(f"🛑 キルスイッチ作動中: {ja(d['kill'])}")
     if flags:
         for f in flags:
-            st.warning(str(f))
+            st.warning(ja(f))
     elif not d["kill"]:
         st.success(f"フラグなし（{len(flags)} 件）")
 
@@ -556,10 +713,10 @@ def tab_risk(d: dict) -> None:
     st.subheader("設定されている上限 (desk.yaml・読み取りのみ)")
     lab = {"max_gross": "最大グロス", "daily_loss_halt": "日次損失停止", "max_drawdown": "最大ドローダウン",
            "max_data_age_hours": "データ鮮度上限 (時間)"}
-    lrows = [{"項目": lab.get(k, k), "値": v} for k, v in lim.items()]
+    lrows = [{"項目": lab.get(k, k), "値": ja_bool(v)} for k, v in lim.items()]
     plab = {"vol_target": "ボラ目標", "max_strategy_weight": "戦略あたり最大ウェイト",
             "max_symbol_weight": "銘柄あたり最大ウェイト", "corr_cap": "相関上限", "allow_short": "ショート許可"}
-    lrows += [{"項目": plab.get(k, k), "値": v} for k, v in pfl.items() if k in plab]
+    lrows += [{"項目": plab.get(k, k), "値": ja_bool(v)} for k, v in pfl.items() if k in plab]
     if lrows:
         st.dataframe(pd.DataFrame(lrows).astype(str), hide_index=True, width="stretch")
     else:
@@ -568,8 +725,8 @@ def tab_risk(d: dict) -> None:
     risk_events = [e for e in d["events"] if e.get("agent") == "risk" or e.get("kind") in ("limit", "kill", "halt")]
     st.subheader("リスク関連イベント")
     if risk_events:
-        st.dataframe(pd.DataFrame([{"時刻 (JST)": to_jst(e.get("at")), "種類": e.get("kind"), "内容": e.get("message")}
-                                   for e in risk_events][::-1]), hide_index=True, width="stretch")
+        st.dataframe(pd.DataFrame([{"時刻 (JST)": to_jst(e.get("at")), "種類": EVENT_KIND_JA.get(e.get("kind"), e.get("kind")),
+                                    "内容": ja(e.get("message"))} for e in risk_events][::-1]), hide_index=True, width="stretch")
     else:
         st.caption("リスク関連イベントの記録はありません。")
 
