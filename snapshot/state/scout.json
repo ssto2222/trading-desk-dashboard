@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T22:18:49+00:00",
+  "at": "2026-12-16T22:33:41+00:00",
   "markets": [
     {
       "symbol": "NVDA",
@@ -18,63 +18,63 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 43771.859375,
+      "price": 44185.011719,
       "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9617,
+      "ann_vol": 0.9633,
       "vol_percentile": 0.9,
       "hurst": 0.536,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.08,
-      "rsi_14": 27.1,
-      "ret_1w": -0.0673,
-      "ret_1m": -0.275
+      "mispricing_z": 0.05,
+      "rsi_14": 27.6,
+      "ret_1w": -0.0585,
+      "ret_1m": -0.2682
     },
     {
       "symbol": "ETH-USD",
-      "price": 1347.170044,
+      "price": 1357.48999,
       "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.7926,
+      "ann_vol": 0.7909,
       "vol_percentile": 0.61,
       "hurst": 0.577,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 0.54,
-      "rsi_14": 29.1,
-      "ret_1w": -0.07,
-      "ret_1m": -0.2032
+      "mispricing_z": 0.63,
+      "rsi_14": 29.6,
+      "ret_1w": -0.0629,
+      "ret_1m": -0.1971
     },
     {
       "symbol": "SOL-USD",
-      "price": 53.869999,
+      "price": 54.439999,
       "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9063,
+      "ann_vol": 0.9061,
       "vol_percentile": 0.5,
       "hurst": 0.516,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 0.3,
-      "rsi_14": 27.7,
-      "ret_1w": -0.0594,
-      "ret_1m": -0.2347
+      "mispricing_z": 0.38,
+      "rsi_14": 28.3,
+      "ret_1w": -0.0495,
+      "ret_1m": -0.2266
     },
     {
       "symbol": "GC=F",
-      "price": 3674.300049,
+      "price": 3676.5,
       "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.329,
+      "ann_vol": 0.3286,
       "vol_percentile": 0.96,
       "hurst": 0.495,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.32,
-      "rsi_14": 41.3,
-      "ret_1w": -0.0335,
-      "ret_1m": -0.0464
+      "mispricing_z": 0.34,
+      "rsi_14": 41.4,
+      "ret_1w": -0.033,
+      "ret_1m": -0.0458
     }
   ],
   "changes": []
