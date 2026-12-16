@@ -12,19 +12,19 @@
     "seconds": 0.0
   },
   "portfolio": {
-    "at": "2026-12-16T14:18:58+00:00",
+    "at": "2026-12-16T14:35:25+00:00",
     "status": "ok",
     "summary": "no approved strategies yet, all targets flat",
     "seconds": 0.0
   },
   "risk": {
-    "at": "2026-12-16T14:18:58+00:00",
+    "at": "2026-12-16T14:35:25+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
     "seconds": 0.0
   },
   "execute": {
-    "at": "2026-12-16T14:18:58+00:00",
+    "at": "2026-12-16T14:35:25+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
     "seconds": 0.0
