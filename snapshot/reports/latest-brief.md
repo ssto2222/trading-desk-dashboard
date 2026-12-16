@@ -1,4 +1,4 @@
-# Desk Brief | 2026-12-16 12:30 UTC
+# Desk Brief | 2026-12-16 12:46 UTC
 
 **Equity** $100,000 | **Today** +0.00% | **Drawdown** 0.0% | **Risk throttle** 1.00
 
@@ -8,12 +8,12 @@
 ## Team
 | Agent | Status | Last run | Summary |
 |---|---|---|---|
-| scout | ok | 13m ago | 7 markets read, 0 in uptrend, 0 regime changes |
-| research | ok | 3.8h ago | 636 strategies tested, 0 passed the gate, 0 distinct candidates |
-| validate | ok | 3.7h ago | 0 approved, 0 rejected of 0 candidates |
-| portfolio | ok | 14m ago | no approved strategies yet, all targets flat |
-| risk | ok | 14m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags |
-| execute | ok | 14m ago | 0 fills, equity $100,000, 0 open positions |
+| scout | ok | 30m ago | 7 markets read, 0 in uptrend, 0 regime changes |
+| research | ok | 4.0h ago | 636 strategies tested, 0 passed the gate, 0 distinct candidates |
+| validate | ok | 4.0h ago | 0 approved, 0 rejected of 0 candidates |
+| portfolio | ok | 0m ago | no approved strategies yet, all targets flat |
+| risk | ok | 0m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags |
+| execute | ok | 0m ago | 0 fills, equity $100,000, 0 open positions |
 
 ## Markets (Market Scout)
 | Market | Trend | Volatility | Hurst | RSI | 1M |
