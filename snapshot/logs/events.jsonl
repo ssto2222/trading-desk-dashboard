@@ -9,3 +9,4 @@
 {"at": "2026-12-16T17:28:56+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 196625)"}
 {"at": "2026-12-16T20:26:14+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
 {"at": "2026-12-16T20:26:18+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 233088)"}
+{"at": "2026-12-16T20:44:55+00:00", "agent": "research", "kind": "hunt_done", "message": "532 tested, 0 passed, 0 sent to Validator"}

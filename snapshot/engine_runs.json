@@ -6,5 +6,13 @@
     "tested": 636,
     "winners": 0,
     "status": "ok"
+  },
+  {
+    "id": 2,
+    "started_at": "2026-12-16T20:44:51Z",
+    "finished_at": "2026-12-16T20:44:55Z",
+    "tested": 532,
+    "winners": 0,
+    "status": "ok"
   }
 ]
