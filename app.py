@@ -57,6 +57,10 @@ JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
 SYMBOLS = ["NVDA", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F"]
+SYMBOL_DISPLAY = {"GC=F": "GOLDUSD"}
+
+def disp_sym(s) -> str:
+    return SYMBOL_DISPLAY.get(str(s), str(s)) if s else "—"
 AGENT_JA = {
     "chief": "Scope (Chief of Staff)",
     "scout": "Market Scout",
@@ -398,7 +402,7 @@ def verdict_rows(items: list[dict], verdict: str) -> list[dict]:
         oos = (checks.get("sharpe_oos") or {}).get("value", it.get("sharpe_oos"))
         dsr = (checks.get("dsr") or {}).get("value", it.get("dsr"))
         rows.append({
-            "判定": verdict, "ID": it.get("id"), "銘柄": it.get("symbol"), "戦略": it.get("name"),
+            "判定": verdict, "ID": it.get("id"), "銘柄": disp_sym(it.get("symbol")), "戦略": it.get("name"),
             "OOS Sharpe": fmt_num(oos), "DSR": fmt_num(dsr, 3),
             "理由": "; ".join(ja(x) for x in (it.get("reasons") or [])) or ("全チェック通過" if verdict == "承認" else "—"),
         })
@@ -821,7 +825,7 @@ TREND_STYLE = {
 def regime_card(sym: str, m: dict | None) -> str:
     hold = sym in STOCKS_ON_HOLD
     if not m:
-        return (f'<div class="rg" style="--c:{MUTED}"><div class="rg-top"><span class="rg-sym">{esc(sym)}</span>'
+        return (f'<div class="rg" style="--c:{MUTED}"><div class="rg-top"><span class="rg-sym">{esc(disp_sym(sym))}</span>'
                 + ('<span class="hold-tag">保留中</span>' if hold else "") + '</div><div class="rg-char">データなし</div></div>')
     trend = m.get("trend")
     icon, color = TREND_STYLE.get(trend, ("●", MUTED))
@@ -848,7 +852,7 @@ def regime_card(sym: str, m: dict | None) -> str:
     char = CHAR_JA.get(m.get("character"), ja(m.get("character"))) if m.get("character") else "—"
     return (
         f'<div class="rg{" hold" if hold else ""}" style="--c:{color}">'
-        f'<div class="rg-top"><span class="rg-sym">{esc(sym)}</span>'
+        f'<div class="rg-top"><span class="rg-sym">{esc(disp_sym(sym))}</span>'
         + ('<span class="hold-tag">保留中</span>' if hold else f'<span class="badge {vol_cls}">ボラ {esc(vol_ja)}</span>')
         + '</div>'
         f'<div class="rg-trend">{icon} {esc(trend_ja)}</div>'
@@ -899,7 +903,7 @@ def tab_overview(d: dict) -> None:
                                     for k, v in p.items())
             else:
                 detail = f"数量: {fmt_num(p, 4)}"
-            cards.append(f'<div class="card pos"><div class="sym">{esc(sym)}</div><div class="q">{esc(detail)}</div></div>')
+            cards.append(f'<div class="card pos"><div class="sym">{esc(disp_sym(sym))}</div><div class="q">{esc(detail)}</div></div>')
         md(f'<div class="pos-grid">{"".join(cards)}</div>')
     else:
         empty("オープンポジションはありません。", "💤")
@@ -956,7 +960,7 @@ def strategy_card(it: dict, verdict: str) -> str:
     dsr = (checks.get("dsr") or {}).get("value", it.get("dsr"))
     reasons = [ja(x) for x in (it.get("reasons") or [])]
     tag = f'<span class="badge {"tag-ok" if verdict == "承認" else "tag-ng"}">{esc(verdict)}</span>'
-    meta = f'{esc(it.get("symbol") or "—")} · ID {esc(it.get("id") or "—")} · OOS Sharpe {fmt_num(oos)} · DSR {fmt_num(dsr, 3)}'
+    meta = f'{esc(disp_sym(it.get("symbol")))} · ID {esc(it.get("id") or "—")} · OOS Sharpe {fmt_num(oos)} · DSR {fmt_num(dsr, 3)}'
     reason = "；".join(reasons) if reasons else ("全チェック通過" if verdict == "承認" else "—")
     return (f'<div class="sc"><div class="sc-top"><div><div class="sc-name">{esc(it.get("name") or "—")}</div>'
             f'<div class="sc-meta">{meta}</div></div>{tag}</div><div class="sc-reason">{esc(reason)}</div></div>')
@@ -1028,7 +1032,7 @@ def tab_decisions(d: dict) -> None:
     section("チャンピオン候補")
     if champ:
         md(f'<div class="champ"><div class="t">🏆 チャンピオン候補</div><div class="n">{esc(champ.get("name"))}</div>'
-           f'<div class="sc-meta">{esc(champ.get("symbol"))} · ID {esc(champ.get("id"))} · OOS Sharpe {fmt_num(champ.get("sharpe_oos"))}</div></div>')
+           f'<div class="sc-meta">{esc(disp_sym(champ.get("symbol")))} · ID {esc(champ.get("id"))} · OOS Sharpe {fmt_num(champ.get("sharpe_oos"))}</div></div>')
     else:
         empty("承認済み戦略がまだないため、チャンピオン候補はありません。", "🏆")
     md('<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">選定基準: 承認済み戦略のうち out-of-sample Sharpe が最大のもの（同点は DSR、次にドローダウン）。</div>')
@@ -1039,7 +1043,7 @@ def tab_decisions(d: dict) -> None:
     section("ポートフォリオ目標 (Portfolio Manager)", f"{to_jst(pf.get('at'))} JST")
     if targets:
         syms = sorted(set(targets) | set(risk.get("approved") or {}) | set(risk.get("current") or {}))
-        rows = [{"銘柄": s, "要求": fmt_pct(targets.get(s)), "承認 (Risk Officer)": fmt_pct((risk.get("approved") or {}).get(s)),
+        rows = [{"銘柄": disp_sym(s), "要求": fmt_pct(targets.get(s)), "承認 (Risk Officer)": fmt_pct((risk.get("approved") or {}).get(s)),
                  "現在": fmt_pct((risk.get("current") or {}).get(s))} for s in syms]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
@@ -1054,6 +1058,8 @@ def tab_decisions(d: dict) -> None:
         jj = j.copy()
         if "time" in jj.columns:
             jj["time"] = jj["time"].map(to_jst)
+        if "symbol" in jj.columns:
+            jj["symbol"] = jj["symbol"].map(disp_sym)
         if "side" in jj.columns:
             jj["side"] = jj["side"].map(lambda v: SIDE_JA.get(v, v))
         if "reason" in jj.columns:
@@ -1211,7 +1217,7 @@ def tab_risk(d: dict) -> None:
 
     rows = []
     for s in sorted(set(risk.get("current") or {}) | set(risk.get("requested") or {}) | set(approved)):
-        rows.append({"銘柄": s, "現在": fmt_pct((risk.get("current") or {}).get(s)),
+        rows.append({"銘柄": disp_sym(s), "現在": fmt_pct((risk.get("current") or {}).get(s)),
                      "要求": fmt_pct((risk.get("requested") or {}).get(s)), "承認": fmt_pct(approved.get(s))})
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
