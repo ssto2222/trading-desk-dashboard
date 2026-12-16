@@ -1,0 +1,16 @@
+# 秘密情報は絶対にコミットしない
+.env
+.env.*
+.password
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+desk.yaml
+desk.yaml.bak
+engine.db
+engine.db-*
+.snapshot.tmp/
+__pycache__/
+*.pyc
+.venv/

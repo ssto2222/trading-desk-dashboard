@@ -1,0 +1,4 @@
+{"at": "2026-12-16T08:44:29+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 6 schedules (pid 9378)"}
+{"at": "2026-12-16T08:44:33+00:00", "agent": "research", "kind": "hunt_done", "message": "636 tested, 0 passed, 0 sent to Validator"}
+{"at": "2026-12-16T08:56:32+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
+{"at": "2026-12-16T08:56:32+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 20936)"}

@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-16T08:44:33Z",
+  "engine": "ai-trading-strategy-agents",
+  "settings": {
+    "provider": "offline",
+    "model": "quant-templates-v1",
+    "source": "yahoo",
+    "interval": "1d",
+    "fee_bps": 5.0,
+    "slippage_bps": 5.0,
+    "oos_fraction": 0.3
+  },
+  "strategies": []
+}

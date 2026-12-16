@@ -1,0 +1,24 @@
+{
+  "risk": {
+    "max_gross": 1.0,
+    "daily_loss_halt": 0.02,
+    "max_drawdown": 0.15,
+    "max_data_age_hours": 72.0
+  },
+  "portfolio": {
+    "vol_target": 0.12,
+    "max_strategy_weight": 0.3,
+    "max_symbol_weight": 0.35,
+    "corr_cap": 0.7,
+    "lookback_bars": 252,
+    "allow_short": false
+  },
+  "validator": {
+    "cost_multiplier": 1.5,
+    "min_sharpe_oos": 0.5,
+    "min_stress_sharpe": 0.0,
+    "min_trades": 20,
+    "min_dsr": 0.9,
+    "max_drift_z": -2.0
+  }
+}

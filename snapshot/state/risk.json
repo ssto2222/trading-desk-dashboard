@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-16T11:01:34+00:00",
+  "equity": 100000.0,
+  "peak": 100000.0,
+  "drawdown": 0.0,
+  "throttle": 1.0,
+  "day_pnl": 0.0,
+  "current": {},
+  "requested": {},
+  "approved": {},
+  "flags": [],
+  "killed": false
+}
