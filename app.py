@@ -431,7 +431,17 @@ def tab_overview(d: dict) -> None:
     if len(hist) >= 2:
         df = pd.DataFrame(hist)
         df["時刻 (JST)"] = pd.to_datetime(df["at"], utc=True).dt.tz_convert("Asia/Tokyo").dt.tz_localize(None)
-        st.line_chart(df.set_index("時刻 (JST)")[["equity"]].rename(columns={"equity": "資産"}))
+        ch = df.set_index("時刻 (JST)")[["equity"]].rename(columns={"equity": "資産"})
+        try:
+            import altair as alt
+            cdf = ch.reset_index()
+            chart = alt.Chart(cdf).mark_line().encode(
+                x=alt.X("時刻 (JST):T", title="時刻 (JST)", axis=alt.Axis(format="%H:%M")),
+                y=alt.Y("資産:Q", title="資産", scale=alt.Scale(zero=False)),
+            )
+            st.altair_chart(chart, width="stretch")
+        except Exception:
+            st.line_chart(ch)
 
     st.subheader("銘柄別レジーム (Market Scout)")
     scout = d["scout"]
