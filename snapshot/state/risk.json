@@ -1,13 +1,19 @@
 {
-  "at": "2026-12-16T20:50:23+00:00",
+  "at": "2026-12-16T21:09:20+00:00",
   "equity": 100000.0,
   "peak": 100000.0,
   "drawdown": 0.0,
   "throttle": 1.0,
   "day_pnl": 0.0,
-  "current": {},
-  "requested": {},
-  "approved": {},
+  "current": {
+    "NVDA": 0.0
+  },
+  "requested": {
+    "NVDA": 0.0
+  },
+  "approved": {
+    "NVDA": 0.0
+  },
   "flags": [],
   "killed": false
 }
