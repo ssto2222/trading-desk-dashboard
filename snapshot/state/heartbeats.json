@@ -6,10 +6,10 @@
     "seconds": 0.01
   },
   "validate": {
-    "at": "2026-12-16T14:57:37+00:00",
+    "at": "2026-12-16T20:51:01+00:00",
     "status": "ok",
-    "summary": "0 approved, 0 rejected of 0 candidates",
-    "seconds": 0.01
+    "summary": "1 approved, 0 rejected of 1 candidates",
+    "seconds": 0.21
   },
   "portfolio": {
     "at": "2026-12-16T20:50:23+00:00",
