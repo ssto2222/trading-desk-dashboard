@@ -1,9 +1,9 @@
 {
   "chief": {
-    "at": "2026-12-16T12:46:46+00:00",
+    "at": "2026-12-16T21:30:04+00:00",
     "status": "ok",
     "summary": "brief written, 0 items need a decision",
-    "seconds": 0.01
+    "seconds": 0.0
   },
   "validate": {
     "at": "2026-12-16T20:51:01+00:00",
