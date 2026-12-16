@@ -9,6 +9,7 @@ APIキー等の秘密情報は一切読まない(.env や secrets は開かな�
 """
 from __future__ import annotations
 
+import html
 import hmac
 import json
 import re
@@ -18,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 import yaml
 
@@ -373,120 +375,9 @@ def load_all() -> dict:
     return d
 
 
+
+
 # ---------------------------------------------------------------- tabs
-def tab_overview(d: dict) -> None:
-    risk, acct, exe = d["risk"], d["account"], d["execution"]
-    equity = risk.get("equity", exe.get("equity"))
-    if equity is None:
-        hist = acct.get("equity_history") or []
-        equity = hist[-1]["equity"] if hist else acct.get("cash")
-    start = acct.get("starting_cash")
-    c1, c2 = st.columns(2)
-    c1.metric("資産", fmt_usd(equity),
-              None if (equity is None or not start) else f"{(equity / start - 1):+.2%} 開始時比")
-    c2.metric("ドローダウン", fmt_pct(risk.get("drawdown")))
-    c3, c4 = st.columns(2)
-    c3.metric("本日損益", fmt_pct(risk.get("day_pnl"), 2, signed=True))
-    c4.metric("リスクスロットル", fmt_num(risk.get("throttle")))
-
-    killed = bool(d["kill"]) or bool(risk.get("killed"))
-    flags = risk.get("flags") or []
-    halted = any(str(f).startswith("HALT") for f in flags)
-    sup = d["supervisor"]
-    alive = pid_alive(sup.get("pid"))
-    s1, s2 = st.columns(2)
-    with s1:
-        if killed:
-            st.error(f"🛑 キルスイッチ: 作動中\n\n{ja(d['kill']) if d['kill'] else ''}")
-        else:
-            st.success("✅ キルスイッチ: オフ")
-    with s2:
-        if halted:
-            st.error("⛔ 日次損失による停止 (HALT)")
-        else:
-            st.success("✅ 日次損失停止: なし")
-    if MODE == "snapshot":
-        st.info(f"デスクプロセス: スナップショット時点の記録 (pid {sup.get('pid')}, 最終更新 {to_jst(sup.get('at'))} JST)")
-    elif alive is True:
-        st.info(f"デスクプロセス: 稼働中 (pid {sup.get('pid')}, 最終更新 {to_jst(sup.get('at'))} JST)")
-    elif alive is False:
-        st.warning(f"デスクプロセス: 停止している可能性 (pid {sup.get('pid')} が見つかりません)")
-    else:
-        st.warning("デスクプロセス: 状態不明")
-
-    st.subheader("ポジション")
-    positions = exe.get("positions") or acct.get("positions") or {}
-    if positions:
-        rows = []
-        for sym, p in positions.items():
-            if isinstance(p, dict):
-                rows.append({"銘柄": sym, **{FIELD_JA.get(k, k): (SIDE_JA.get(v, v) if k == "side" else v) for k, v in p.items()}})
-            else:
-                rows.append({"銘柄": sym, "数量": p})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    else:
-        st.caption("オープンポジションはありません。")
-
-    hist = acct.get("equity_history") or []
-    if len(hist) >= 2:
-        df = pd.DataFrame(hist)
-        df["時刻 (JST)"] = pd.to_datetime(df["at"], utc=True).dt.tz_convert("Asia/Tokyo").dt.tz_localize(None)
-        ch = df.set_index("時刻 (JST)")[["equity"]].rename(columns={"equity": "資産"})
-        try:
-            import altair as alt
-            cdf = ch.reset_index()
-            chart = alt.Chart(cdf).mark_line().encode(
-                x=alt.X("時刻 (JST):T", title="時刻 (JST)", axis=alt.Axis(format="%H:%M")),
-                y=alt.Y("資産:Q", title="資産", scale=alt.Scale(zero=False)),
-            )
-            st.altair_chart(chart, width="stretch")
-        except Exception:
-            st.line_chart(ch)
-
-    st.subheader("銘柄別レジーム (Market Scout)")
-    scout = d["scout"]
-    markets = {m.get("symbol"): m for m in (scout.get("markets") or [])}
-    rows = []
-    for sym in SYMBOLS:
-        m = markets.get(sym)
-        if not m:
-            rows.append({"銘柄": sym, "トレンド": "データなし"})
-            continue
-        rows.append({
-            "銘柄": sym,
-            "トレンド": TREND_JA.get(m.get("trend"), ja(m.get("trend")) if m.get("trend") else "—"),
-            "ボラ": VOL_JA.get(m.get("vol_regime"), ja(m.get("vol_regime")) if m.get("vol_regime") else "—"),
-            "価格": fmt_num(m.get("price")),
-            "RSI14": fmt_num(m.get("rsi_14"), 1),
-            "Hurst": fmt_num(m.get("hurst"), 3),
-            "1週": fmt_pct(m.get("ret_1w"), 1, True),
-            "1ヶ月": fmt_pct(m.get("ret_1m"), 1, True),
-            "性質": CHAR_JA.get(m.get("character"), ja(m.get("character"))) if m.get("character") else "—",
-        })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    changes = scout.get("changes") or []
-    st.caption(f"Market Scout 最終更新: {to_jst(scout.get('at'))} JST ／ レジーム変化: {len(changes)} 件")
-    if changes:
-        ch_rows = [{"変化": ja(c)} if not isinstance(c, dict) else {FIELD_JA.get(k, k): ja(v) if isinstance(v, str) else v for k, v in c.items()} for c in changes]
-        st.dataframe(pd.DataFrame(ch_rows), hide_index=True, width="stretch")
-    if any(markets.get(s, {}).get("price") is None for s in ("SPY", "QQQ", "NVDA") if s in markets):
-        st.caption("※ SPY / QQQ / NVDA は価格・RSI が空欄です（株式データ修正は保留中）。")
-
-    st.subheader("チーム状況")
-    hb = d["heartbeats"]
-    rows = []
-    for k in ("chief", "scout", "research", "validate", "portfolio", "risk", "execute"):
-        h = hb.get(k)
-        if not h:
-            continue
-        rows.append({"担当": AGENT_JA.get(k, k), "状態": ja_status(h.get("status")),
-                     "最終実行 (JST)": to_jst(h.get("at")), "要約": ja(h.get("summary"))})
-    if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    else:
-        st.caption("ハートビートの記録がありません。")
-
-
 def champion_of(approved: list[dict]):
     """承認済み戦略のうち OOS Sharpe 最大、同点なら DSR、次にドローダウンが小さいもの。"""
     if not approved:
@@ -514,78 +405,649 @@ def verdict_rows(items: list[dict], verdict: str) -> list[dict]:
     return rows
 
 
+# ---------------------------------------------------------------- design system
+ACCENT = "#6C8CFF"
+GREEN = "#2DD4A7"
+RED = "#FF6B81"
+AMBER = "#F5B84B"
+MUTED = "#8A94AD"
+GRID = "rgba(138,148,173,0.14)"
+FONT = "'Noto Sans JP','Inter','Hiragino Sans','Noto Sans CJK JP',sans-serif"
+
+AGENT_STYLE = {
+    "Scope": ("🧭", "#6C8CFF"),
+    "Market Scout": ("🔭", "#38BDF8"),
+    "Strategy Researcher": ("🧪", "#A78BFA"),
+    "Validator": ("✅", "#2DD4A7"),
+    "Portfolio Manager": ("📊", "#F5B84B"),
+    "Risk Officer": ("🛡️", "#FF6B81"),
+    "Execution Trader": ("⚡", "#FB923C"),
+    "デスク本体 (supervisor)": ("🖥️", "#8A94AD"),
+}
+AGENT_BY_KEY = {"chief": "Scope", "scout": "Market Scout", "research": "Strategy Researcher",
+                "validate": "Validator", "portfolio": "Portfolio Manager", "risk": "Risk Officer",
+                "execute": "Execution Trader", "supervisor": "デスク本体 (supervisor)"}
+STOCKS_ON_HOLD = {"SPY", "QQQ", "NVDA"}
+
+
+def esc(v) -> str:
+    return html.escape("" if v is None else str(v))
+
+
+def agent_style(name: str) -> tuple[str, str]:
+    if name in AGENT_STYLE:
+        return AGENT_STYLE[name]
+    if name and name.startswith("Scope"):
+        return AGENT_STYLE["Scope"]
+    return ("🤖", MUTED)
+
+
+def md(s: str) -> None:
+    st.markdown(s, unsafe_allow_html=True)
+
+
+def section(title: str, sub: str = "") -> None:
+    md(f'<div class="sec"><span class="sec-bar"></span><span class="sec-title">{esc(title)}</span>'
+       + (f'<span class="sec-sub">{esc(sub)}</span>' if sub else "") + "</div>")
+
+
+def empty(text: str, icon: str = "○") -> None:
+    md(f'<div class="empty"><span>{icon}</span>{esc(text)}</div>')
+
+
+def pill(text: str, tone: str = "neutral", dot: bool = False) -> str:
+    d = '<span class="dot"></span>' if dot else ""
+    return f'<span class="pill pill-{tone}">{d}{esc(text)}</span>'
+
+
+def kpi(label: str, value: str, delta: str | None = None, tone: str = "neutral") -> str:
+    d = f'<div class="kpi-delta tone-{tone}">{esc(delta)}</div>' if delta else ""
+    return f'<div class="kpi"><div class="kpi-label">{esc(label)}</div><div class="kpi-value">{esc(value)}</div>{d}</div>'
+
+
+def tone_of(v) -> str:
+    if v is None:
+        return "neutral"
+    return "pos" if v > 0 else ("neg" if v < 0 else "neutral")
+
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+html, body, [class*="css"], .stApp, button, input, textarea { font-family: 'Noto Sans JP','Inter','Hiragino Sans','Noto Sans CJK JP',sans-serif !important; }
+.stApp { background: radial-gradient(1200px 600px at 10% -10%, rgba(108,140,255,0.16), transparent 60%),
+                    radial-gradient(900px 500px at 110% 0%, rgba(45,212,167,0.08), transparent 60%), #0B1020; }
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"],
+[data-testid="stHeader"], [data-testid="stSidebarCollapsedControl"], .stAppDeployButton { display: none !important; }
+[data-testid="stHeaderActionElements"] { display: none !important; }
+.block-container { padding: 0.9rem 0.9rem 3rem 0.9rem; max-width: 1100px; }
+@media (max-width: 640px) { .block-container { padding: 0.6rem 0.65rem 3rem 0.65rem; } }
+
+/* header */
+.hero { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin: 2px 0 10px; }
+.hero-title { display:flex; align-items:center; gap:10px; }
+.hero-logo { width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg, #6C8CFF, #8B5CF6); box-shadow: 0 6px 18px rgba(108,140,255,0.35); font-size:19px; }
+.hero h1 { font-size: 1.18rem; font-weight: 700; margin:0; letter-spacing:.01em; color:#EEF2FF; line-height:1.2; }
+.hero .sub { color:#8A94AD; font-size:.74rem; margin-top:2px; }
+.pills { display:flex; gap:6px; flex-wrap:wrap; }
+.pill { display:inline-flex; align-items:center; gap:5px; padding: 3px 10px; border-radius: 999px; font-size:.72rem; font-weight:600;
+  border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color:#C9D2EA; white-space:nowrap; }
+.pill-accent { color:#B9C7FF; background: rgba(108,140,255,0.14); border-color: rgba(108,140,255,0.35); }
+.pill-ok { color:#7EE7C8; background: rgba(45,212,167,0.12); border-color: rgba(45,212,167,0.35); }
+.pill-bad { color:#FFA3B1; background: rgba(255,107,129,0.14); border-color: rgba(255,107,129,0.4); }
+.pill-warn { color:#F8D48A; background: rgba(245,184,75,0.13); border-color: rgba(245,184,75,0.38); }
+.pill .dot { width:7px; height:7px; border-radius:50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+/* KPI strip */
+.kpis { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:8px; margin: 4px 0 10px; }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(6, minmax(0,1fr)); } .kpi { grid-column: span 2; } .kpi:nth-child(4), .kpi:nth-child(5) { grid-column: span 3; } }
+.kpi { background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); min-width:0; }
+.kpi-label { color:#8A94AD; font-size:.7rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kpi-value { color:#F3F6FF; font-size:1.18rem; font-weight:700; margin-top:2px; font-variant-numeric: tabular-nums; letter-spacing:-.01em; }
+.kpi-delta { font-size:.7rem; margin-top:2px; font-weight:600; }
+.kpis3 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+.kpis3 .kpi { grid-column: auto !important; }
+@media (max-width: 520px) { .kpis3 .kpi { padding: 8px 8px; } .kpis3 .kpi-value { font-size: .95rem; } }
+.tone-pos { color:#2DD4A7; } .tone-neg { color:#FF6B81; } .tone-neutral { color:#8A94AD; }
+
+/* sections & cards */
+.sec { display:flex; align-items:center; gap:8px; margin: 18px 0 8px; }
+.sec-bar { width:4px; height:16px; border-radius:4px; background: linear-gradient(180deg,#6C8CFF,#8B5CF6); }
+.sec-title { font-weight:700; color:#E8EDFF; font-size:.98rem; }
+.sec-sub { color:#8A94AD; font-size:.72rem; margin-left:auto; text-align:right; }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.018)); border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); margin-bottom: 8px; }
+.empty { border:1px dashed rgba(255,255,255,0.12); border-radius:14px; padding: 14px; color:#8A94AD; font-size:.82rem; text-align:center; }
+.empty span { margin-right:6px; opacity:.7; }
+.status-row { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+@media (max-width: 520px) {
+  .status-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; }
+  .status { flex-direction:column; align-items:flex-start; gap:2px; padding:8px 9px; }
+  .status .ico { font-size:.95rem; }
+  .status .val { font-size:.78rem; }
+}
+.status { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03); }
+.status .ico { font-size:1.1rem; }
+.status .lbl { color:#8A94AD; font-size:.68rem; }
+.status .val { font-weight:700; font-size:.86rem; color:#E8EDFF; }
+.status.ok { border-color: rgba(45,212,167,0.28); } .status.bad { border-color: rgba(255,107,129,0.45); background: rgba(255,107,129,0.08); }
+.status.warn { border-color: rgba(245,184,75,0.4); }
+
+/* positions */
+.pos-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+.pos .sym { font-weight:700; color:#EEF2FF; }
+.pos .q { color:#C9D2EA; font-size:.8rem; margin-top:2px; }
+
+/* regime cards */
+.rg-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+@media (min-width: 900px) { .rg-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.rg { position:relative; overflow:hidden; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+  border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.rg::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: var(--c, #8A94AD); }
+.rg-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.rg-sym { font-weight:700; color:#F3F6FF; font-size:.95rem; }
+.rg-trend { display:inline-flex; align-items:center; gap:4px; font-size:.72rem; font-weight:600; color: var(--c); margin-top:4px; }
+.rg-price { font-size:1.15rem; font-weight:700; color:#F3F6FF; margin-top:6px; font-variant-numeric: tabular-nums; }
+.rg-rets { display:flex; gap:10px; font-size:.7rem; margin-top:2px; color:#8A94AD; }
+.badge { font-size:.66rem; padding:2px 7px; border-radius:999px; font-weight:600; border:1px solid rgba(255,255,255,0.1); color:#C9D2EA; }
+.badge-high { color:#F8D48A; border-color: rgba(245,184,75,0.4); background: rgba(245,184,75,0.1); }
+.badge-low { color:#9CC4FF; border-color: rgba(108,140,255,0.4); background: rgba(108,140,255,0.1); }
+.rsi { margin-top:8px; }
+.rsi-lbl { display:flex; justify-content:space-between; font-size:.66rem; color:#8A94AD; }
+.rsi-track { position:relative; height:6px; border-radius:6px; margin-top:3px;
+  background: linear-gradient(90deg, rgba(45,212,167,.55) 0 30%, rgba(138,148,173,.35) 30% 70%, rgba(255,107,129,.55) 70% 100%); }
+.rsi-mark { position:absolute; top:-3px; width:3px; height:12px; border-radius:3px; background:#F3F6FF; box-shadow: 0 0 6px rgba(255,255,255,.6); }
+.rg-meta { display:flex; justify-content:space-between; font-size:.68rem; color:#8A94AD; margin-top:7px; }
+.rg-char { font-size:.68rem; color:#A9B3CC; margin-top:3px; }
+.rg.hold { opacity:.92; }
+.hold-tag { font-size:.64rem; padding:2px 7px; border-radius:999px; background: rgba(138,148,173,0.16); color:#B7C0D6; font-weight:600; }
+
+/* pipeline */
+.pipe { display:flex; align-items:stretch; gap:6px; }
+.pipe-step { flex:1; min-width:0; border-radius:14px; padding: 10px 8px; text-align:center; border:1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03); }
+.pipe-step .n { font-size:1.25rem; font-weight:800; color:#F3F6FF; font-variant-numeric: tabular-nums; }
+.pipe-step .l { font-size:.66rem; color:#8A94AD; margin-top:1px; }
+.pipe-step .who { font-size:.66rem; color:#B9C7FF; font-weight:600; line-height:1.25; }
+.pipe-step .who .pico { display:block; font-size:.95rem; margin-bottom:2px; }
+@media (max-width: 520px) { .pipe { gap:3px; } .pipe-step { padding:8px 3px; } .pipe-step .who { font-size:.6rem; } .pipe-arrow { font-size:.75rem; } }
+.pipe-arrow { display:flex; align-items:center; color:#5C6786; font-size:.9rem; }
+.pipe-step.hi { border-color: rgba(108,140,255,0.45); background: rgba(108,140,255,0.1); }
+.pipe-step.win { border-color: rgba(45,212,167,0.45); background: rgba(45,212,167,0.1); }
+
+/* strategy cards */
+.sc { border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:10px 12px; margin-bottom:8px; background: rgba(255,255,255,0.03); }
+.sc-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.sc-name { font-weight:600; color:#E8EDFF; font-size:.86rem; }
+.sc-meta { color:#8A94AD; font-size:.7rem; margin-top:2px; }
+.sc-reason { color:#C9D2EA; font-size:.76rem; margin-top:6px; line-height:1.45; }
+.tag-ok { color:#7EE7C8; background: rgba(45,212,167,0.12); border:1px solid rgba(45,212,167,0.35); }
+.tag-ng { color:#FFA3B1; background: rgba(255,107,129,0.12); border:1px solid rgba(255,107,129,0.35); }
+.champ { border-radius:16px; padding:14px; border:1px solid rgba(245,184,75,0.45);
+  background: linear-gradient(135deg, rgba(245,184,75,0.14), rgba(108,140,255,0.08)); }
+.champ .t { font-size:.7rem; color:#F8D48A; font-weight:700; letter-spacing:.06em; }
+.champ .n { font-size:1rem; font-weight:700; color:#FFF7E6; margin-top:3px; }
+
+/* chat timeline */
+.chat { display:flex; flex-direction:column; gap:10px; }
+.msg { display:flex; gap:8px; align-items:flex-start; }
+.msg.me { flex-direction: row-reverse; }
+.avatar { flex:0 0 34px; width:34px; height:34px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:17px;
+  background: color-mix(in srgb, var(--c) 22%, transparent); border:1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.bubble { max-width: 86%; border-radius: 16px; padding: 8px 12px; border:1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.04); }
+.msg.me .bubble { background: color-mix(in srgb, var(--c) 16%, rgba(255,255,255,0.02)); border-color: color-mix(in srgb, var(--c) 35%, transparent);
+  border-top-right-radius: 6px; }
+.msg:not(.me) .bubble { border-top-left-radius: 6px; border-left: 3px solid var(--c); }
+.bubble.event { background: rgba(138,148,173,0.07); border-style: dashed; }
+.b-head { display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:.68rem; color:#8A94AD; margin-bottom:3px; }
+.b-from { font-weight:700; color: var(--c); }
+.b-text { color:#E3E9FA; font-size:.82rem; line-height:1.5; white-space: pre-wrap; word-break: break-word; }
+.b-text p { margin: 0 0 4px; }
+details.orig { margin-top:6px; }
+details.orig summary { cursor:pointer; color:#8A94AD; font-size:.7rem; list-style:none; }
+details.orig summary::-webkit-details-marker { display:none; }
+details.orig summary::before { content:"▸ "; }
+details.orig[open] summary::before { content:"▾ "; }
+details.orig .o { margin-top:4px; padding:6px 8px; border-radius:8px; background: rgba(0,0,0,0.25); color:#A9B3CC; font-size:.72rem;
+  white-space: pre-wrap; word-break: break-word; }
+
+/* risk */
+.lim { margin-bottom: 12px; }
+.lim-top { display:flex; justify-content:space-between; font-size:.78rem; color:#C9D2EA; margin-bottom:5px; }
+.lim-top b { color:#F3F6FF; font-variant-numeric: tabular-nums; }
+.lim-track { height:10px; border-radius:10px; background: rgba(255,255,255,0.06); overflow:hidden; position:relative; }
+.lim-fill { height:100%; border-radius:10px; background: var(--c); box-shadow: 0 0 12px var(--c); min-width: 2px; }
+.alert { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:14px; margin-bottom:8px; font-size:.82rem; }
+.alert.ok { background: rgba(45,212,167,0.09); border:1px solid rgba(45,212,167,0.3); color:#BFF3E3; }
+.alert.warn { background: rgba(245,184,75,0.1); border:1px solid rgba(245,184,75,0.35); color:#FBE3B2; }
+.alert.bad { background: rgba(255,107,129,0.1); border:1px solid rgba(255,107,129,0.4); color:#FFC3CD; }
+/* phones: keep the three risk gauges in one row */
+[data-testid="stMarkdownContainer"]:has(.gauge-anchor) { display:none; }
+@media (max-width: 640px) {
+  [data-testid="stHorizontalBlock"]:has(.gauge-anchor), [data-testid="stLayoutWrapper"]:has(.gauge-anchor) [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 2px !important; }
+  [data-testid="stHorizontalBlock"]:has(.gauge-anchor) > div, [data-testid="stLayoutWrapper"]:has(.gauge-anchor) [data-testid="stHorizontalBlock"] > div { min-width: 0 !important; flex: 1 1 0 !important; width: auto !important; }
+}
+.gauge-anchor { display:none; }
+.lim-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.lim-top b { white-space:nowrap; font-variant-numeric: tabular-nums; }
+.limits-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:6px; }
+.lim-item { display:flex; justify-content:space-between; gap:6px; padding:8px 10px; border-radius:12px; background: rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06); font-size:.76rem; color:#C9D2EA; }
+.lim-item b { color:#F3F6FF; }
+
+/* team */
+.team { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+@media (min-width: 900px) { .team { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.tm { display:flex; gap:9px; padding:10px; border-radius:14px; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); }
+.tm .avatar { flex-basis:32px; width:32px; height:32px; font-size:16px; }
+.tm .nm { font-weight:700; color:#E8EDFF; font-size:.78rem; }
+.tm .stt { font-size:.66rem; color:#8A94AD; }
+.tm .sm { font-size:.7rem; color:#B7C0D6; margin-top:3px; line-height:1.4; }
+
+/* streamlit widgets */
+[data-testid="stTabs"] [data-baseweb="tab-list"] { gap:4px; background: rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.06);
+  padding:4px; border-radius:14px; }
+[data-testid="stTabs"] [data-baseweb="tab"] { border-radius:10px; padding: 6px 10px; color:#9AA5C0; font-weight:600; font-size:.84rem; flex:1; justify-content:center; }
+[data-testid="stTabs"] [aria-selected="true"] { background: linear-gradient(135deg, rgba(108,140,255,0.35), rgba(139,92,246,0.28)); color:#F3F6FF !important; }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"], [data-testid="stTabs"] [data-baseweb="tab-border"] { display:none; }
+.stButton > button, [data-testid="stFormSubmitButton"] > button { border-radius:12px; border:1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04); color:#DCE3F7; font-weight:600; }
+.stButton > button:hover { border-color: rgba(108,140,255,0.6); color:#fff; }
+[data-testid="stExpander"] details { border-radius:14px !important; border:1px solid rgba(255,255,255,0.07) !important; background: rgba(255,255,255,0.025); }
+[data-testid="stDataFrame"] { border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.07); }
+[data-testid="stPills"] button { border-radius:999px !important; }
+.login-wrap { max-width: 380px; margin: 12vh auto 0; text-align:center; }
+.login-logo { width:64px; height:64px; border-radius:20px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:30px;
+  background: linear-gradient(135deg, #6C8CFF, #8B5CF6); box-shadow: 0 12px 30px rgba(108,140,255,0.4); }
+.login-title { font-size:1.25rem; font-weight:700; color:#F3F6FF; }
+.login-sub { color:#8A94AD; font-size:.78rem; margin: 4px 0 14px; }
+[data-testid="stForm"] { border-radius:18px; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); padding: 16px; }
+</style>
+"""
+
+
+def inject_css() -> None:
+    md(CSS)
+
+
+# ---------------------------------------------------------------- password gate (styled)
+def styled_password_gate() -> None:
+    if st.session_state.get("authed"):
+        return
+    inject_css()
+    expected = _expected_password()
+    md('<div class="login-wrap"><div class="login-logo">📈</div><div class="login-title">Trading Desk ダッシュボード</div>'
+       '<div class="login-sub">ペーパー運用 · 閲覧にはパスワードが必要です</div></div>')
+    _, mid, _ = st.columns([1, 6, 1]) if True else (None, None, None)
+    with mid:
+        if not expected:
+            st.error("パスワードが設定されていません。管理者に連絡してください。")
+            st.stop()
+        with st.form("login"):
+            pw = st.text_input("パスワード", type="password", placeholder="パスワードを入力")
+            ok = st.form_submit_button("ログイン", width="stretch")
+        if ok:
+            if hmac.compare_digest(pw.strip().encode(), expected.encode()):
+                st.session_state["authed"] = True
+                st.rerun()
+            st.error("パスワードが違います。")
+    st.stop()
+
+
+# ---------------------------------------------------------------- charts
+def equity_frame(acct: dict) -> pd.DataFrame:
+    hist = acct.get("equity_history") or []
+    if not hist:
+        return pd.DataFrame()
+    df = pd.DataFrame(hist)
+    if "at" not in df or "equity" not in df:
+        return pd.DataFrame()
+    df["t"] = pd.to_datetime(df["at"], utc=True, errors="coerce").dt.tz_convert("Asia/Tokyo").dt.tz_localize(None)
+    df["equity"] = pd.to_numeric(df["equity"], errors="coerce")
+    df = df.dropna(subset=["t", "equity"]).sort_values("t")
+    if df.empty:
+        return df
+    peak = df["equity"].cummax()
+    df["dd"] = (df["equity"] / peak - 1.0) * 100.0
+    return df
+
+
+def _style_fig(fig, height=230):
+    fig.update_layout(
+        height=height, margin=dict(l=6, r=6, t=8, b=6),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family=FONT, color="#A9B3CC", size=11),
+        hovermode="x unified", showlegend=False,
+        hoverlabel=dict(bgcolor="#161D33", bordercolor="rgba(255,255,255,0.1)", font=dict(color="#EEF2FF")),
+    )
+    fig.update_xaxes(tickformat="%H:%M", gridcolor=GRID, zeroline=False, showline=False, tickfont=dict(size=10))
+    fig.update_yaxes(gridcolor=GRID, zeroline=False, showline=False, tickfont=dict(size=10))
+    return fig
+
+
+def chart_equity(df: pd.DataFrame) -> None:
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=df["t"], y=df["equity"], mode="lines", line=dict(color=ACCENT, width=2.4, shape="spline"),
+                             fill="tozeroy", fillcolor="rgba(108,140,255,0.12)",
+                             hovertemplate="%{x|%m/%d %H:%M}<br>資産 $%{y:,.0f}<extra></extra>"))
+    _style_fig(fig)
+    lo, hi = float(df["equity"].min()), float(df["equity"].max())
+    pad = max((hi - lo) * 0.25, hi * 0.002)
+    fig.update_yaxes(range=[lo - pad, hi + pad], tickprefix="$", tickformat=",.0f")
+    span_h = (df["t"].max() - df["t"].min()).total_seconds() / 3600
+    if span_h > 36:
+        fig.update_xaxes(tickformat="%m/%d %H:%M")
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
+
+def chart_drawdown(df: pd.DataFrame, limit: float | None) -> None:
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=df["t"], y=df["dd"], mode="lines", line=dict(color=RED, width=2),
+                             fill="tozeroy", fillcolor="rgba(255,107,129,0.18)",
+                             hovertemplate="%{x|%m/%d %H:%M}<br>ドローダウン %{y:.2f}%<extra></extra>"))
+    _style_fig(fig, height=190)
+    if limit:
+        fig.add_hline(y=-abs(limit) * 100, line=dict(color=AMBER, width=1, dash="dot"),
+                      annotation_text=f"上限 -{abs(limit) * 100:.0f}%", annotation_font=dict(color=AMBER, size=10),
+                      annotation_position="bottom right")
+        fig.update_yaxes(range=[-abs(limit) * 100 * 1.1, max(0.2, float(df["dd"].max()) + 0.2)])
+    else:
+        fig.update_yaxes(range=[min(-0.5, float(df["dd"].min()) * 1.2), 0.2])
+    fig.update_yaxes(ticksuffix="%")
+    span_h = (df["t"].max() - df["t"].min()).total_seconds() / 3600
+    if span_h > 36:
+        fig.update_xaxes(tickformat="%m/%d %H:%M")
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
+
+# ---------------------------------------------------------------- header
+def desk_numbers(d: dict) -> dict:
+    risk, acct, exe = d["risk"], d["account"], d["execution"]
+    equity = risk.get("equity", exe.get("equity"))
+    if equity is None:
+        hist = acct.get("equity_history") or []
+        equity = hist[-1]["equity"] if hist else acct.get("cash")
+    positions = exe.get("positions") or acct.get("positions") or {}
+    approved = (d["validated"] or {}).get("approved") or []
+    return {"equity": equity, "start": acct.get("starting_cash"), "positions": positions, "approved": approved}
+
+
+def render_header(d: dict) -> None:
+    n = desk_numbers(d)
+    risk = d["risk"]
+    killed = bool(d["kill"]) or bool(risk.get("killed"))
+    flags = risk.get("flags") or []
+    halted = any(str(f).startswith("HALT") for f in flags)
+    pills = [pill("ペーパー運用", "accent")]
+    pills.append(pill("キルスイッチ 作動中", "bad", dot=True) if killed
+                 else pill("キルスイッチ オフ", "ok", dot=True))
+    if halted:
+        pills.append(pill("日次損失停止", "bad"))
+    if MODE == "snapshot":
+        snap_at = (d.get("meta") or {}).get("snapshot_at")
+        pills.append(pill(f"📸 スナップショット {to_jst(snap_at)} JST", "neutral"))
+    else:
+        pills.append(pill(f"🟢 ライブ {datetime.now(JST).strftime('%H:%M')} JST", "neutral"))
+    md('<div class="hero"><div class="hero-title"><div class="hero-logo">📈</div><div>'
+       '<h1>Trading Desk</h1><div class="sub">エージェント運用ダッシュボード</div></div></div>'
+       f'<div class="pills">{"".join(pills)}</div></div>')
+
+    eq, start = n["equity"], n["start"]
+    since = (eq / start - 1) if (eq is not None and start) else None
+    day = risk.get("day_pnl")
+    dd = risk.get("drawdown")
+    max_dd = ((d["limits"] or {}).get("risk") or {}).get("max_drawdown")
+    cards = [
+        kpi("資産", fmt_usd(eq), None if since is None else f"{since:+.2%} 開始時比", tone_of(since)),
+        kpi("本日損益", fmt_pct(day, 2, signed=True), None, tone_of(day)),
+        kpi("ドローダウン", fmt_pct(dd), None if not max_dd else f"上限 {max_dd:.0%}", "neg" if (dd or 0) > 0 else "neutral"),
+        kpi("ポジション", f"{len(n['positions'])} 件", "保有なし" if not n["positions"] else "保有中"),
+        kpi("承認済み戦略", f"{len(n['approved'])} 件", "Validator 承認"),
+    ]
+    md(f'<div class="kpis">{"".join(cards)}</div>')
+
+
+# ---------------------------------------------------------------- 概要
+TREND_STYLE = {
+    "uptrend": ("▲", "#2DD4A7"),
+    "downtrend": ("▼", "#FF6B81"),
+    "range/transition": ("◆", "#F5B84B"),
+}
+
+
+def regime_card(sym: str, m: dict | None) -> str:
+    hold = sym in STOCKS_ON_HOLD
+    if not m:
+        return (f'<div class="rg" style="--c:{MUTED}"><div class="rg-top"><span class="rg-sym">{esc(sym)}</span>'
+                + ('<span class="hold-tag">保留中</span>' if hold else "") + '</div><div class="rg-char">データなし</div></div>')
+    trend = m.get("trend")
+    icon, color = TREND_STYLE.get(trend, ("●", MUTED))
+    trend_ja = TREND_JA.get(trend, ja(trend) if trend else "—")
+    vol = m.get("vol_regime")
+    vol_cls = {"high": "badge-high", "low": "badge-low"}.get(vol, "")
+    vol_ja = VOL_JA.get(vol, vol or "—")
+    price = m.get("price")
+    rsi = m.get("rsi_14")
+    rsi_html = ""
+    if rsi is not None:
+        pos = max(0.0, min(100.0, float(rsi)))
+        rsi_html = (f'<div class="rsi"><div class="rsi-lbl"><span>RSI14</span><span>{float(rsi):.1f}</span></div>'
+                    f'<div class="rsi-track"><div class="rsi-mark" style="left:calc({pos:.1f}% - 1.5px)"></div></div></div>')
+    else:
+        rsi_html = '<div class="rsi"><div class="rsi-lbl"><span>RSI14</span><span>—</span></div><div class="rsi-track" style="opacity:.35"></div></div>'
+
+    def ret(v):
+        if v is None:
+            return '<span>—</span>'
+        c = GREEN if v > 0 else (RED if v < 0 else MUTED)
+        return f'<span style="color:{c}">{v * 100:+.1f}%</span>'
+    price_txt = fmt_num(price) if price is not None else ("—" if not hold else "保留中")
+    char = CHAR_JA.get(m.get("character"), ja(m.get("character"))) if m.get("character") else "—"
+    return (
+        f'<div class="rg{" hold" if hold else ""}" style="--c:{color}">'
+        f'<div class="rg-top"><span class="rg-sym">{esc(sym)}</span>'
+        + ('<span class="hold-tag">保留中</span>' if hold else f'<span class="badge {vol_cls}">ボラ {esc(vol_ja)}</span>')
+        + '</div>'
+        f'<div class="rg-trend">{icon} {esc(trend_ja)}</div>'
+        f'<div class="rg-price">{esc(price_txt)}</div>'
+        f'<div class="rg-rets"><span>1週 {ret(m.get("ret_1w"))}</span><span>1ヶ月 {ret(m.get("ret_1m"))}</span>'
+        + (f'<span class="badge {vol_cls}">ボラ {esc(vol_ja)}</span>' if hold else "") + '</div>'
+        f'{rsi_html}'
+        f'<div class="rg-meta"><span>Hurst {fmt_num(m.get("hurst"), 3)}</span></div>'
+        f'<div class="rg-char">{esc(char)}</div></div>'
+    )
+
+
+def tab_overview(d: dict) -> None:
+    risk, acct, exe = d["risk"], d["account"], d["execution"]
+    killed = bool(d["kill"]) or bool(risk.get("killed"))
+    flags = risk.get("flags") or []
+    halted = any(str(f).startswith("HALT") for f in flags)
+    sup = d["supervisor"]
+    alive = pid_alive(sup.get("pid"))
+
+    def status(cls, ico, lbl, val):
+        return f'<div class="status {cls}"><span class="ico">{ico}</span><div><div class="lbl">{esc(lbl)}</div><div class="val">{esc(val)}</div></div></div>'
+    items = [
+        status("bad" if killed else "ok", "🛑" if killed else "🟢", "キルスイッチ", "作動中" if killed else "オフ"),
+        status("bad" if halted else "ok", "⛔" if halted else "🟢", "日次損失停止", "停止中" if halted else "なし"),
+    ]
+    if MODE == "snapshot":
+        items.append(status("ok", "📸", "デスクプロセス", f"記録時点 pid {sup.get('pid')}"))
+    elif alive is True:
+        items.append(status("ok", "⚙️", "デスクプロセス", f"稼働中 (pid {sup.get('pid')})"))
+    elif alive is False:
+        items.append(status("warn", "⚠️", "デスクプロセス", "停止の可能性"))
+    else:
+        items.append(status("warn", "❔", "デスクプロセス", "状態不明"))
+    md(f'<div class="status-row">{"".join(items)}</div>')
+    if killed and d["kill"]:
+        md(f'<div class="alert bad" style="margin-top:8px"><span>🛑</span><div>{esc(ja(d["kill"]))}</div></div>')
+    md(f'<div style="color:#8A94AD;font-size:.68rem;margin-top:6px">デスク最終更新 {esc(to_jst(sup.get("at")))} JST'
+       f' ／ リスクスロットル {esc(fmt_num(risk.get("throttle")))}</div>')
+
+    section("ポジション")
+    positions = exe.get("positions") or acct.get("positions") or {}
+    if positions:
+        cards = []
+        for sym, p in positions.items():
+            if isinstance(p, dict):
+                detail = " ／ ".join(f"{FIELD_JA.get(k, k)}: {SIDE_JA.get(v, v) if k == 'side' else fmt_num(v, 4) if isinstance(v, (int, float)) else v}"
+                                    for k, v in p.items())
+            else:
+                detail = f"数量: {fmt_num(p, 4)}"
+            cards.append(f'<div class="card pos"><div class="sym">{esc(sym)}</div><div class="q">{esc(detail)}</div></div>')
+        md(f'<div class="pos-grid">{"".join(cards)}</div>')
+    else:
+        empty("オープンポジションはありません。", "💤")
+
+    df = equity_frame(acct)
+    lim = ((d["limits"] or {}).get("risk") or {}).get("max_drawdown")
+    if len(df) >= 2:
+        section("資産推移", "JST")
+        chart_equity(df)
+        section("ドローダウン", "ピークからの下落率")
+        chart_drawdown(df, lim)
+    elif len(df) == 1:
+        empty("資産履歴が1点のみのため、グラフはまだ描けません。", "📈")
+
+    scout = d["scout"]
+    markets = {m.get("symbol"): m for m in (scout.get("markets") or [])}
+    changes = scout.get("changes") or []
+    section("銘柄別レジーム", f"Market Scout {to_jst(scout.get('at'))} JST")
+    order = ["BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "SPY", "QQQ", "NVDA"]
+    md('<div class="rg-grid">' + "".join(regime_card(s, markets.get(s)) for s in order) + "</div>")
+    md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:6px">レジーム変化: {len(changes)} 件</div>')
+    if changes:
+        for c in changes:
+            txt = ja(c) if not isinstance(c, dict) else " ／ ".join(f"{FIELD_JA.get(k, k)}: {ja(v) if isinstance(v, str) else v}" for k, v in c.items())
+            md(f'<div class="alert warn"><span>🔄</span><div>{esc(txt)}</div></div>')
+    if any(markets.get(s, {}).get("price") is None for s in STOCKS_ON_HOLD if s in markets):
+        md('<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ SPY / QQQ / NVDA は保留中のため価格・RSI が空欄です。</div>')
+
+    section("チーム状況")
+    hb = d["heartbeats"]
+    cards = []
+    for k in ("chief", "scout", "research", "validate", "portfolio", "risk", "execute"):
+        h = hb.get(k)
+        if not h:
+            continue
+        name = AGENT_BY_KEY.get(k, k)
+        emoji, color = agent_style(name)
+        stt = h.get("status")
+        st_color = GREEN if stt == "ok" else (RED if stt == "error" else AMBER)
+        cards.append(f'<div class="tm" style="--c:{color}"><div class="avatar">{emoji}</div><div style="min-width:0">'
+                     f'<div class="nm">{esc(AGENT_JA.get(k, k))}</div>'
+                     f'<div class="stt"><span style="color:{st_color}">●</span> {esc(ja_status(stt))} · {esc(to_jst(h.get("at")))} JST</div>'
+                     f'<div class="sm">{esc(ja(h.get("summary")))}</div></div></div>')
+    if cards:
+        md(f'<div class="team">{"".join(cards)}</div>')
+    else:
+        empty("ハートビートの記録がありません。")
+
+
+# ---------------------------------------------------------------- 決定事項
+def strategy_card(it: dict, verdict: str) -> str:
+    checks = it.get("checks") or {}
+    oos = (checks.get("sharpe_oos") or {}).get("value", it.get("sharpe_oos"))
+    dsr = (checks.get("dsr") or {}).get("value", it.get("dsr"))
+    reasons = [ja(x) for x in (it.get("reasons") or [])]
+    tag = f'<span class="badge {"tag-ok" if verdict == "承認" else "tag-ng"}">{esc(verdict)}</span>'
+    meta = f'{esc(it.get("symbol") or "—")} · ID {esc(it.get("id") or "—")} · OOS Sharpe {fmt_num(oos)} · DSR {fmt_num(dsr, 3)}'
+    reason = "；".join(reasons) if reasons else ("全チェック通過" if verdict == "承認" else "—")
+    return (f'<div class="sc"><div class="sc-top"><div><div class="sc-name">{esc(it.get("name") or "—")}</div>'
+            f'<div class="sc-meta">{meta}</div></div>{tag}</div><div class="sc-reason">{esc(reason)}</div></div>')
+
+
 def tab_decisions(d: dict) -> None:
-    st.subheader("リサーチ (Strategy Researcher)")
     res = d["research"]
     runs = d["runs"]
+    val = d["validated"] or {}
+    appr, rej = val.get("approved") or [], val.get("rejected") or []
+    tested = sum(int(r[3] or 0) for r in runs) if runs else (res.get("tested") or 0)
+    passed = sum(int(r[4] or 0) for r in runs) if runs else (res.get("winners") or 0)
+    champ = champion_of(appr)
+
+    section("戦略パイプライン", f"リサーチ実行 {len(runs)} 回")
+    steps = [
+        ("🧪", "リサーチ", "テスト", tested, ""),
+        ("🧪", "ゲート通過", "合格", passed, "hi"),
+        ("✅", "Validator", "承認", len(appr), "hi"),
+        ("🏆", "チャンピオン", "候補", 1 if champ else 0, "win" if champ else ""),
+    ]
+    parts = []
+    for i, (ico, who, lbl, num, cls) in enumerate(steps):
+        if i:
+            parts.append('<div class="pipe-arrow">›</div>')
+        parts.append(f'<div class="pipe-step {cls}"><div class="who"><span class="pico">{ico}</span>{esc(who)}</div><div class="n">{num:,}</div><div class="l">{esc(lbl)}</div></div>')
+    md(f'<div class="pipe">{"".join(parts)}</div>')
+    if rej:
+        md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:6px">Validator 却下: {len(rej)} 件</div>')
+
+    section("リサーチ履歴")
     if runs:
         df = pd.DataFrame(runs, columns=["実行", "開始", "終了", "テスト数", "合格数", "状態"])
         df["開始"] = df["開始"].map(to_jst)
         df["終了"] = df["終了"].map(to_jst)
         df["状態"] = df["状態"].map(ja_status)
-        c1, c2, c3 = st.columns(3)
-        c1.metric("リサーチ実行回数", len(runs))
-        c2.metric("累計テスト数", int(df["テスト数"].fillna(0).sum()))
-        c3.metric("累計合格数", int(df["合格数"].fillna(0).sum()))
         st.dataframe(df, hide_index=True, width="stretch")
-        st.caption("時刻は JST")
+        md('<div style="color:#8A94AD;font-size:.68rem">時刻は JST</div>')
     elif res:
-        st.write(f"実行 #{res.get('run_id')}: {res.get('tested')} 件テスト、{res.get('winners')} 件合格")
+        md(f'<div class="card">実行 #{esc(res.get("run_id"))}: {esc(res.get("tested"))} 件テスト、{esc(res.get("winners"))} 件合格</div>')
     else:
-        st.caption("リサーチ結果はまだありません。")
+        empty("リサーチ結果はまだありません。", "🧪")
     if res:
-        st.caption(f"最新の実行 #{res.get('run_id')} ({to_jst(res.get('at'))} JST): "
-                   f"{res.get('tested')} 件テスト / {res.get('winners')} 件ゲート通過 / "
-                   f"候補 {len(res.get('candidates') or [])} 件")
+        md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:4px">最新の実行 #{esc(res.get("run_id"))} ({esc(to_jst(res.get("at")))} JST): '
+           f'{esc(res.get("tested"))} 件テスト / {esc(res.get("winners"))} 件ゲート通過 / 候補 {len(res.get("candidates") or [])} 件</div>')
         cands = res.get("candidates") or []
         if cands:
-            st.dataframe(ja_columns(pd.DataFrame([{k: v for k, v in c.items() if k not in ("spec",)} for c in cands])),
-                         hide_index=True, width="stretch")
+            section("リサーチ候補")
+            md("".join(strategy_card(c, "候補") .replace("tag-ng", "") for c in cands))
     report = res.get("report")
     if report:
         rp = (SNAPSHOT / report.replace(".desk/", "", 1)) if MODE == "snapshot" else (DESK_ROOT / report)
         if rp.exists():
             show_report(rp, d["ja_summaries"], "最新リサーチレポート (惜しい戦略と不採用理由を含む)")
 
-    st.subheader("検証 (Validator)")
-    val = d["validated"]
+    section("検証 (Validator)", f"{to_jst(val.get('at'))} JST" if val else "")
     if val:
-        appr, rej = val.get("approved") or [], val.get("rejected") or []
-        st.write(f"リサーチ実行 #{val.get('research_run')} に対して: 承認 **{len(appr)}** 件 / 却下 **{len(rej)}** 件 "
-                 f"({to_jst(val.get('at'))} JST)")
-        rows = verdict_rows(appr, "承認") + verdict_rows(rej, "却下")
-        if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        md(f'<div class="card">リサーチ実行 #{esc(val.get("research_run"))} に対して: '
+           f'<b style="color:{GREEN}">承認 {len(appr)} 件</b> ／ <b style="color:{RED}">却下 {len(rej)} 件</b></div>')
+        if appr or rej:
+            md("".join(strategy_card(a, "承認") for a in appr) + "".join(strategy_card(r, "却下") for r in rej))
+            with st.expander("表で見る"):
+                st.dataframe(pd.DataFrame(verdict_rows(appr, "承認") + verdict_rows(rej, "却下")), hide_index=True, width="stretch")
         else:
-            st.caption("検証対象の候補はありませんでした。")
+            empty("検証対象の候補はありませんでした。", "✅")
     else:
-        appr = []
-        st.caption("検証結果はまだありません。")
+        empty("検証結果はまだありません。", "✅")
 
-    st.subheader("チャンピオン候補")
-    champ = champion_of(appr)
+    section("チャンピオン候補")
     if champ:
-        st.success(f"🏆 {champ.get('id')} — {champ.get('name')} ({champ.get('symbol')}), "
-                   f"OOS Sharpe {fmt_num(champ.get('sharpe_oos'))}")
+        md(f'<div class="champ"><div class="t">🏆 チャンピオン候補</div><div class="n">{esc(champ.get("name"))}</div>'
+           f'<div class="sc-meta">{esc(champ.get("symbol"))} · ID {esc(champ.get("id"))} · OOS Sharpe {fmt_num(champ.get("sharpe_oos"))}</div></div>')
     else:
-        st.info("承認済み戦略がまだないため、チャンピオン候補はありません。")
-    st.caption("選定基準: 承認済み戦略のうち out-of-sample Sharpe が最大のもの（同点は DSR、次にドローダウン）。")
+        empty("承認済み戦略がまだないため、チャンピオン候補はありません。", "🏆")
+    md('<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">選定基準: 承認済み戦略のうち out-of-sample Sharpe が最大のもの（同点は DSR、次にドローダウン）。</div>')
 
-    st.subheader("ポートフォリオ目標 (Portfolio Manager)")
     pf = d["portfolio"]
     targets = pf.get("targets") or {}
     risk = d["risk"]
+    section("ポートフォリオ目標 (Portfolio Manager)", f"{to_jst(pf.get('at'))} JST")
     if targets:
         syms = sorted(set(targets) | set(risk.get("approved") or {}) | set(risk.get("current") or {}))
         rows = [{"銘柄": s, "要求": fmt_pct(targets.get(s)), "承認 (Risk Officer)": fmt_pct((risk.get("approved") or {}).get(s)),
                  "現在": fmt_pct((risk.get("current") or {}).get(s))} for s in syms]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
-        st.caption(f"目標ウェイトはありません（すべてフラット）。更新 {to_jst(pf.get('at'))} JST")
+        empty("目標ウェイトはありません（すべてフラット）。", "📊")
     if pf.get("strategies"):
         st.dataframe(ja_columns(pd.DataFrame(pf["strategies"])), hide_index=True, width="stretch")
 
-    st.subheader("約定 / ジャーナル (Execution Trader)")
+    section("約定 / ジャーナル (Execution Trader)")
     j = d["journal"]
     fills = (d["execution"] or {}).get("fills") or []
     if not j.empty:
@@ -598,22 +1060,37 @@ def tab_decisions(d: dict) -> None:
             jj["reason"] = jj["reason"].map(ja)
         jj = jj.rename(columns=JOURNAL_COLS_JA)
         st.dataframe(jj.iloc[::-1], hide_index=True, width="stretch")
-        st.caption(f"ジャーナル {len(j)} 件（時刻は JST）")
+        md(f'<div style="color:#8A94AD;font-size:.68rem">ジャーナル {len(j)} 件（時刻は JST）</div>')
     elif fills:
         st.dataframe(ja_columns(pd.DataFrame(fills)).rename(columns=JOURNAL_COLS_JA), hide_index=True, width="stretch")
     else:
-        st.caption("約定はまだありません（ジャーナルなし、約定 0 件）。")
+        empty("約定はまだありません（ジャーナルなし、約定 0 件）。", "⚡")
     breaks = (d["execution"] or {}).get("reconcile_breaks") or []
     if breaks:
-        st.warning(f"照合の不一致: {breaks}")
+        md(f'<div class="alert warn"><span>⚠️</span><div>照合の不一致: {esc(breaks)}</div></div>')
 
     decisions = (d["chief"] or {}).get("decisions") or []
-    st.subheader("Chief of Staff の判断待ち")
+    section("Chief of Staff の判断待ち")
     if decisions:
         for x in decisions:
-            st.write(f"• {ja(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False))}")
+            md(f'<div class="alert warn"><span>🧭</span><div>{esc(ja(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)))}</div></div>')
     else:
-        st.caption("判断待ちの項目はありません。")
+        empty("判断待ちの項目はありません。", "🧭")
+
+
+# ---------------------------------------------------------------- やり取り
+def chat_html(x: dict) -> str:
+    emoji, color = agent_style(x["送信元"])
+    me = " me" if x["送信元"] == "Scope" or str(x["送信元"]).startswith("Scope") else ""
+    ev = " event" if x["種類"].startswith("イベント") else ""
+    text = esc(x["内容"]).replace("\n", "<br>")
+    orig = ""
+    if x.get("原文") and x["原文"] != x["内容"]:
+        orig = f'<details class="orig"><summary>原文</summary><div class="o">{esc(x["原文"])}</div></details>'
+    to = f' → {esc(x["宛先"])}' if x["宛先"] and x["宛先"] != "デスク記録" else ""
+    return (f'<div class="msg{me}" style="--c:{color}"><div class="avatar">{emoji}</div><div class="bubble{ev}">'
+            f'<div class="b-head"><span class="b-from">{esc(x["送信元"])}{to}</span><span>·</span><span>{esc(x["時刻 (JST)"])}</span>'
+            f'<span>·</span><span>{esc(x["種類"])}</span></div><div class="b-text">{text}</div>{orig}</div></div>')
 
 
 def tab_timeline(d: dict) -> None:
@@ -635,22 +1112,26 @@ def tab_timeline(d: dict) -> None:
             "内容": ja(e.get("message") or ""),
             "原文": e.get("message") or "",
         })
-    jp = MESSAGES
     if d["messages"]:
-        mt = datetime.fromtimestamp(jp.stat().st_mtime, JST).strftime("%m/%d %H:%M")
-        st.caption(f"エージェント間メッセージ {len(d['messages'])} 件（書き出し {mt} JST）＋ デスクのイベントログ {len(d['events'])} 件。"
-                   "Trading Desk グループの投稿はまだありません。メッセージの時刻は分単位です。")
+        mt = datetime.fromtimestamp(MESSAGES.stat().st_mtime, JST).strftime("%m/%d %H:%M")
+        md(f'<div style="color:#8A94AD;font-size:.7rem;margin:6px 0">エージェント間メッセージ {len(d["messages"])} 件（書き出し {mt} JST）'
+           f'＋ デスクのイベントログ {len(d["events"])} 件。メッセージの時刻は分単位です。</div>')
     else:
-        st.caption("エージェントのメッセージ書き出しがないため、デスクのイベントログを表示しています。")
+        md('<div style="color:#8A94AD;font-size:.7rem;margin:6px 0">エージェントのメッセージ書き出しがないため、デスクのイベントログを表示しています。</div>')
     if not items:
-        st.info("表示できるやり取りがありません。")
+        empty("表示できるやり取りがありません。", "💬")
         return
     agents = sorted({x["送信元"] for x in items} | {x["宛先"] for x in items if x["宛先"] != "デスク記録"})
+    sel = []
+    if hasattr(st, "pills"):
+        sel = st.pills("エージェントで絞り込み", agents, selection_mode="multi", default=[],
+                       format_func=lambda a: f"{agent_style(a)[0]} {a}", label_visibility="collapsed") or []
+    else:
+        sel = st.multiselect("エージェントで絞り込み", agents, default=[])
+    c1, c2 = st.columns([1, 1])
     kinds = sorted({x["種類"].split(":")[0] for x in items})
-    f1, f2 = st.columns(2)
-    sel = f1.multiselect("エージェントで絞り込み", agents, default=[])
-    ksel = f2.multiselect("種類で絞り込み", kinds, default=[])
-    q = st.text_input("キーワード検索", "")
+    ksel = c1.multiselect("種類", kinds, default=[], placeholder="種類で絞り込み", label_visibility="collapsed")
+    q = c2.text_input("キーワード検索", "", placeholder="キーワード検索", label_visibility="collapsed")
     if sel:
         items = [x for x in items if x["送信元"] in sel or x["宛先"] in sel]
     if ksel:
@@ -658,58 +1139,83 @@ def tab_timeline(d: dict) -> None:
     if q:
         items = [x for x in items if q.lower() in str(x["内容"]).lower() or q.lower() in str(x.get("原文") or "").lower()]
     items.sort(key=lambda x: x["ts"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
-    st.caption(f"{len(items)} 件表示（新しい順）")
-    df = pd.DataFrame(items).drop(columns=["ts", "原文"])
-    st.dataframe(df, hide_index=True, width="stretch",
-                 column_config={"内容": st.column_config.TextColumn(width="large")})
-    st.markdown("#### タイムライン")
-    for x in items[:60]:
-        with st.container(border=True):
-            st.markdown(f"**{x['時刻 (JST)']}** · {x['送信元']} → {x['宛先']} · _{x['種類']}_")
-            st.markdown(x["内容"])
-            if x.get("原文") and x["原文"] != x["内容"]:
-                with st.expander("原文"):
-                    st.text(x["原文"])
-    if len(items) > 60:
-        st.caption(f"タイムラインは新しい順に 60 件まで表示しています（全 {len(items)} 件は上の表を参照）。")
+    md(f'<div style="color:#8A94AD;font-size:.7rem;margin-bottom:8px">{len(items)} 件表示（新しい順）</div>')
+    shown = items[:80]
+    md('<div class="chat">' + "".join(chat_html(x) for x in shown) + "</div>")
+    if len(items) > len(shown):
+        md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:6px">新しい順に {len(shown)} 件まで表示しています（全 {len(items)} 件）。</div>')
 
 
-def usage_bar(label: str, used: float | None, limit: float | None, note: str = "") -> None:
+# ---------------------------------------------------------------- リスク
+def limit_bar(label: str, used: float | None, limit: float | None) -> str:
     if used is None or not limit:
-        st.write(f"{label}: —")
-        return
-    ratio = max(0.0, min(1.0, used / limit))
-    st.write(f"{label}: {used:.2%} / 上限 {limit:.0%}（使用率 {ratio:.0%}）{note}")
-    st.progress(ratio)
+        return f'<div class="lim"><div class="lim-top"><span>{esc(label)}</span><b>—</b></div></div>'
+    ratio = max(0.0, used / limit)
+    color = GREEN if ratio < 0.5 else (AMBER if ratio < 0.8 else RED)
+    width = min(100.0, ratio * 100)
+    return (f'<div class="lim"><div class="lim-top"><span>{esc(label)}</span>'
+            f'<b>{used:.2%} <span style="color:#8A94AD;font-weight:500">/ 上限 {limit:.0%}</span> · {ratio:.0%}</b></div>'
+            f'<div class="lim-track"><div class="lim-fill" style="width:{width:.1f}%;--c:{color}"></div></div></div>')
+
+
+def gauge(label: str, value: float | None, max_v: float, suffix: str = "") -> "go.Figure":
+    fig = go.Figure(go.Indicator(
+        mode="gauge+number", value=(value or 0) * 100,
+        number={"suffix": "%", "font": {"size": 20, "color": "#F3F6FF"}},
+        title={"text": label, "font": {"size": 12, "color": "#A9B3CC"}},
+        gauge={"axis": {"range": [0, max_v * 100], "tickcolor": "#5C6786", "tickfont": {"size": 9}},
+               "bar": {"color": ACCENT, "thickness": 0.28},
+               "bgcolor": "rgba(255,255,255,0.04)", "borderwidth": 0,
+               "steps": [{"range": [0, max_v * 50], "color": "rgba(45,212,167,0.18)"},
+                         {"range": [max_v * 50, max_v * 80], "color": "rgba(245,184,75,0.18)"},
+                         {"range": [max_v * 80, max_v * 100], "color": "rgba(255,107,129,0.2)"}],
+               "threshold": {"line": {"color": RED, "width": 3}, "thickness": 0.8, "value": max_v * 100}},
+    ))
+    fig.update_layout(height=170, margin=dict(l=18, r=18, t=36, b=4), paper_bgcolor="rgba(0,0,0,0)",
+                      font=dict(family=FONT))
+    return fig
 
 
 def tab_risk(d: dict) -> None:
     risk = d["risk"]
     lim = (d["limits"] or {}).get("risk") or {}
     pfl = (d["limits"] or {}).get("portfolio") or {}
-    st.caption(f"Risk Officer 最終更新: {to_jst(risk.get('at'))} JST")
+    md(f'<div style="color:#8A94AD;font-size:.7rem;margin:6px 0">Risk Officer 最終更新: {esc(to_jst(risk.get("at")))} JST</div>')
 
-    st.subheader("リスクフラグ")
+    section("リスクフラグ")
     flags = risk.get("flags") or []
+    alerts = []
     if d["kill"]:
-        st.error(f"🛑 キルスイッチ作動中: {ja(d['kill'])}")
-    if flags:
-        for f in flags:
-            st.warning(ja(f))
-    elif not d["kill"]:
-        st.success(f"フラグなし（{len(flags)} 件）")
+        alerts.append(f'<div class="alert bad"><span>🛑</span><div>キルスイッチ作動中: {esc(ja(d["kill"]))}</div></div>')
+    for f in flags:
+        bad = str(f).startswith(("KILL", "HALT"))
+        alerts.append(f'<div class="alert {"bad" if bad else "warn"}"><span>{"🛑" if bad else "⚠️"}</span><div>{esc(ja(f))}</div></div>')
+    if not alerts:
+        alerts.append(f'<div class="alert ok"><span>🛡️</span><div>フラグなし（{len(flags)} 件）。リスクは上限の範囲内です。</div></div>')
+    md("".join(alerts))
 
-    st.subheader("上限の使用状況")
-    c1, c2 = st.columns(2)
-    c1.metric("資産", fmt_usd(risk.get("equity")))
-    c2.metric("ピーク", fmt_usd(risk.get("peak")))
-    usage_bar("ドローダウン", risk.get("drawdown"), lim.get("max_drawdown"))
+    section("上限の使用状況")
+    dd = risk.get("drawdown")
     dp = risk.get("day_pnl")
-    usage_bar("本日の損失", max(0.0, -dp) if dp is not None else None, lim.get("daily_loss_halt"))
+    loss = max(0.0, -dp) if dp is not None else None
     approved = risk.get("approved") or {}
     gross = sum(abs(v) for v in approved.values()) if isinstance(approved, dict) else None
-    usage_bar("グロス・エクスポージャー（承認後）", gross, lim.get("max_gross"))
-    st.write(f"リスクスロットル: {fmt_num(risk.get('throttle'))}")
+    md('<span class="gauge-anchor"></span>')
+    g1, g2, g3 = st.columns(3, gap="small")
+    gauges = [("ドローダウン", dd, lim.get("max_drawdown")), ("本日の損失", loss, lim.get("daily_loss_halt")),
+              ("グロス", gross, lim.get("max_gross"))]
+    for col, (lbl, v, l) in zip((g1, g2, g3), gauges):
+        with col:
+            if l:
+                st.plotly_chart(gauge(lbl, v, float(l)), width="stretch", config={"displayModeBar": False})
+    md('<div class="card">'
+       + limit_bar("ドローダウン", dd, lim.get("max_drawdown"))
+       + limit_bar("本日の損失", loss, lim.get("daily_loss_halt"))
+       + limit_bar("グロス・エクスポージャー（承認後）", gross, lim.get("max_gross"))
+       + "</div>")
+    md('<div class="kpis kpis3">'
+       + kpi("資産", fmt_usd(risk.get("equity"))) + kpi("ピーク", fmt_usd(risk.get("peak")))
+       + kpi("リスクスロットル", fmt_num(risk.get("throttle"))) + "</div>")
 
     rows = []
     for s in sorted(set(risk.get("current") or {}) | set(risk.get("requested") or {}) | set(approved)):
@@ -718,59 +1224,45 @@ def tab_risk(d: dict) -> None:
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     else:
-        st.caption("対象ポジションなし（エクスポージャー 0）。")
+        empty("対象ポジションなし（エクスポージャー 0）。", "🛡️")
 
-    st.subheader("設定されている上限 (desk.yaml・読み取りのみ)")
+    section("設定されている上限", "desk.yaml・読み取りのみ")
     lab = {"max_gross": "最大グロス", "daily_loss_halt": "日次損失停止", "max_drawdown": "最大ドローダウン",
            "max_data_age_hours": "データ鮮度上限 (時間)"}
-    lrows = [{"項目": lab.get(k, k), "値": ja_bool(v)} for k, v in lim.items()]
     plab = {"vol_target": "ボラ目標", "max_strategy_weight": "戦略あたり最大ウェイト",
             "max_symbol_weight": "銘柄あたり最大ウェイト", "corr_cap": "相関上限", "allow_short": "ショート許可"}
-    lrows += [{"項目": plab.get(k, k), "値": ja_bool(v)} for k, v in pfl.items() if k in plab]
-    if lrows:
-        st.dataframe(pd.DataFrame(lrows).astype(str), hide_index=True, width="stretch")
+    items = [(lab.get(k, k), v) for k, v in lim.items()] + [(plab.get(k, k), v) for k, v in pfl.items() if k in plab]
+    if items:
+        md('<div class="limits-grid">' + "".join(
+            f'<div class="lim-item"><span>{esc(k)}</span><b>{esc(ja_bool(v))}</b></div>' for k, v in items) + "</div>")
     else:
-        st.caption("上限設定を読み込めませんでした。")
+        empty("上限設定を読み込めませんでした。")
 
     risk_events = [e for e in d["events"] if e.get("agent") == "risk" or e.get("kind") in ("limit", "kill", "halt")]
-    st.subheader("リスク関連イベント")
+    section("リスク関連イベント")
     if risk_events:
-        st.dataframe(pd.DataFrame([{"時刻 (JST)": to_jst(e.get("at")), "種類": EVENT_KIND_JA.get(e.get("kind"), e.get("kind")),
-                                    "内容": ja(e.get("message"))} for e in risk_events][::-1]), hide_index=True, width="stretch")
+        html_items = []
+        for e in risk_events[::-1]:
+            html_items.append(chat_html({
+                "送信元": AGENT_JA.get(e.get("agent"), e.get("agent") or "?"), "宛先": "デスク記録",
+                "時刻 (JST)": to_jst(e.get("at")), "種類": f"イベント: {EVENT_KIND_JA.get(e.get('kind'), e.get('kind'))}",
+                "内容": ja(e.get("message")), "原文": e.get("message")}))
+        md('<div class="chat">' + "".join(html_items) + "</div>")
     else:
-        st.caption("リスク関連イベントの記録はありません。")
+        empty("リスク関連イベントの記録はありません。", "🗒️")
 
 
 # ---------------------------------------------------------------- main
-password_gate()
-
-st.markdown(
-    """<style>
-    .block-container {padding-top: 1.2rem; padding-left: 0.8rem; padding-right: 0.8rem;}
-    [data-testid="stMetricValue"] {font-size: 1.5rem;}
-    @media (max-width: 640px) {
-      [data-testid="stMetricValue"] {font-size: 1.25rem;}
-      .block-container {padding-left: 0.5rem; padding-right: 0.5rem;}
-    }
-    </style>""",
-    unsafe_allow_html=True,
-)
+st.set_page_config(page_title="Trading Desk ダッシュボード", page_icon="📈", layout="wide",
+                   initial_sidebar_state="collapsed")
+styled_password_gate()
+inject_css()
 
 
 @st.fragment(run_every=REFRESH_SEC)
 def body() -> None:
     d = load_all()
-    top1, top2 = st.columns([3, 1])
-    top1.markdown("### 📊 Trading Desk（ペーパー運用）")
-    if MODE == "snapshot":
-        snap_at = (d.get("meta") or {}).get("snapshot_at")
-        top1.caption(f"📸 スナップショット: {to_jst(snap_at)} JST 時点（約5分ごとに更新）" if snap_at
-                     else "📸 スナップショット: 時刻不明")
-    else:
-        top1.caption("🟢 ライブデータ（ボックス上の .desk を直接表示）")
-    top2.caption(f"表示 {datetime.now(JST).strftime('%H:%M:%S')} JST\n\n{REFRESH_SEC}秒ごとに自動更新")
-    if top2.button("今すぐ更新", width="stretch"):
-        st.rerun(scope="fragment")
+    render_header(d)
     t1, t2, t3, t4 = st.tabs(["概要", "決定事項", "やり取り", "リスク"])
     with t1:
         tab_overview(d)
@@ -780,10 +1272,13 @@ def body() -> None:
         tab_timeline(d)
     with t4:
         tab_risk(d)
-    if st.button("ログアウト"):
+    c1, c2, _ = st.columns([1, 1, 3])
+    if c1.button("↻ 今すぐ更新", width="stretch"):
+        st.rerun(scope="fragment")
+    if c2.button("ログアウト", width="stretch"):
         st.session_state["authed"] = False
         st.rerun()
+    md(f'<div style="color:#5C6786;font-size:.66rem;text-align:center;margin-top:10px">表示 {datetime.now(JST).strftime("%H:%M:%S")} JST · {REFRESH_SEC}秒ごとに自動更新 · ペーパー運用のみ</div>')
 
 
 body()
-
