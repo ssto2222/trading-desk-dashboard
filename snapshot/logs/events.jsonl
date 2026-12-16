@@ -2,3 +2,5 @@
 {"at": "2026-12-16T08:44:33+00:00", "agent": "research", "kind": "hunt_done", "message": "636 tested, 0 passed, 0 sent to Validator"}
 {"at": "2026-12-16T08:56:32+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
 {"at": "2026-12-16T08:56:32+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 20936)"}
+{"at": "2026-12-16T14:18:58+00:00", "agent": "scout", "kind": "regime_change", "message": "QQQ: range/transition/high -> downtrend/high", "symbol": "QQQ"}
+{"at": "2026-12-16T14:18:59+00:00", "agent": "scout", "kind": "regime_change", "message": "NVDA: range/transition/high -> downtrend/high", "symbol": "NVDA"}
