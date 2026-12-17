@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 12:45 JST",
+  "updated_at_jst": "2026-12-17 13:10 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -110,6 +110,18 @@
       "next_action": "定期スナップショット（history.jsonl）を貯めて、検出後 +6h / +24h / +7d の実際のリターンを計測する（低負荷・スクリプトのみ）。",
       "details": "IPO: Nasdaq IPOカレンダーAPI（2026-06〜12のpriced）から直近180日の事業会社IPO（SPAC・ユニットを除外、Yahoo業種 'Shell Companies' も除外）の新しい順25銘柄＋SPCX（2026-06-12上場、NASDAQ）。日足はyfinance、NaN行は除外。指標: 初日始値→終値%、初日始値比の5日/20日以内最高値上昇率、上場後高値からの最大下落率、最新終値の高値比、初日終値比リターン、平均売買代金。ミームコイン: 候補はDexScreener（token-boosts/token-profiles）とGeckoTerminal（new_pools/trending_pools: solana/base/eth/bsc）、指標はDexScreener tokens API。フィルター: 流動性 >= $30,000、24h出来高 >= $50,000、ペア経過 <= 14日。CEX確認: Binance・Bybit・OKX・Gate・MEXC の公開USDT現物シンボル一覧とティッカー照合。ペーパー/調査のみ。",
       "source": "/workspace/custom-rule-test/early-surge/ (scan_early_surge.py, latest_scan.json, history.jsonl)"
+    },
+    {
+      "id": "EXP-09",
+      "status": "完了",
+      "name": "ローソク足・ヒゲ形状の機械学習による上昇/下落確率予測と他の予測手法との比較（ウォークフォワード）",
+      "target": "BTC-USD / ETH-USD / SOL-USD / GC=F / NVDA (1d)、BTC-USD / ETH-USD / GC=F (4h)",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "ローソク足・ヒゲのみ（Set A）のOOS ROC-AUCは平均0.509（範囲0.467〜0.543）でほぼランダム。予測確率55%/60%/65%以上の局面の実際の上昇率は52.9%/54.2%/54.5%で、確率どおりには上がらず過信気味。Set A戦略のコスト1.5倍OOS Sharpe中央値は-0.516（1d -0.032、4h -1.616）、最大DSR 0.156。全体2,064通り中、デスク基準（OOS Sharpe 0.5以上・DSR 0.90以上・20取引以上）を満たすものは0件。最良はSOL-USD 1d H=3 結合特徴 LogReg ロング/ショート p>=0.60（107取引、Sharpe 1x 1.676 / 1.5x 1.609 / 3x 1.407、最大DD -22.28%）だがDSR 0.333。トレンド/ボラ特徴（Set B）にローソク足を加えても中央値で改善せず（結合−レジームのSharpe差の中央値 -0.068）。",
+      "next_action": "この形のローソク足MLは見送り。次の候補: (1) 既存ルール（bbf604cf3ece、EXP-07）へのTriple-Barrier + メタラベリング、(2) 方向ではなくボラティリティ/値幅の予測によるポジションサイズ調整、(3) 暗号資産のファンディングレート・建玉などデリバティブ特徴、(4) クロスアセットのリードラグ。",
+      "details": "リークなし設計: 特徴量はバーtの終値まで、エントリーはopen[t+1]、決済はopen[t+1+H]（H=1,3,5）。拡張窓ウォークフォワード（初期学習=前半45%、テスト=暦四半期ごと）、学習末尾とテスト開始の間にHバーのパージ。スケーラー・欠損補完・モデル・Ridge閾値は学習区間のみで推定。ポジションは重複なし（ノーポジ時のみ新規）。コストはデスクの fee 5bps + slippage 5bps（片道）を1x/1.5x/3x。特徴量セット: A=ローソク足・ヒゲ形状（実体比、上下ヒゲ比、ヒゲ非対称、終値位置、レンジ/ATR、ギャップ、包み足、はらみ足、ピンバー、連続陽線/陰線、出来高比、ラグ）、B=トレンド/モメンタム/ボラ（複数期間リターン、RSI14、SMA20/50/200乖離、ボラ比、ATR分位、BB位置）、C=A+B。モデル: LogReg(L2)、HistGradientBoosting(深さ3)、RandomForest(深さ4)、Ridge回帰（予測リターン）、ベースライン=ピンバー/強気包み足ルール、学習区間の条件付き勝率ルール、2次マルコフ。閾値 p>=0.55/0.60/0.65（ショートは p<=0.45/0.40/0.35）、ロングのみ/ロング+ショート。DSRはBailey & Lopez de Prado方式で、試行Sharpeは同一系列の全戦略（系列あたり199〜244試行）。データ注記: 暗号資産の日足キャッシュは2026-12-16のバーが欠けており、未確定の2026-12-17バーは除外。",
+      "source": "/workspace/custom-rule-test/ml-candle-prob/ (run_study.py, results.json, strategies.csv, prediction_quality.csv)"
     }
   ]
 }
