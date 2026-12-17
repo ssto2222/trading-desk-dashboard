@@ -1256,9 +1256,11 @@ def tab_risk(d: dict) -> None:
 if MODE == "live":
     EXPERIMENTS = APP_DIR / "data" / "experiments.json"
     FORWARD_STATE = Path("/workspace/custom-rule-test/mtf-squeeze/forward_state.json")
+    SPCX_FORWARD_STATE = Path("/workspace/custom-rule-test/spcx-edge/forward_state.json")
 else:
     EXPERIMENTS = SNAPSHOT / "experiments.json"
     FORWARD_STATE = SNAPSHOT / "forward_state.json"
+    SPCX_FORWARD_STATE = SNAPSHOT / "spcx_forward_state.json"
 
 EXP_ACTIVE = {"進行中", "監視中"}
 EXP_TONE = {"進行中": "accent", "監視中": "warn", "見送り": "neutral", "完了": "ok", "完了（次段階へ）": "ok"}
@@ -1363,17 +1365,104 @@ def _forward_box(fs) -> None:
                 st.write(trades)
 
 
+def _spcx_forward_box(fs, exp=None) -> None:
+    """EXP-13: SPCX 1h RSI(14) 平均回帰のフォワード監視状態カード。"""
+    exp = exp if isinstance(exp, dict) else {}
+    stt = _s(exp.get("status"), "進行中")
+    due = _s(exp.get("due"), _s(fs.get("end_date")) if isinstance(fs, dict) else "2027-02-12")
+    section("EXP-13 フォワード監視（ライブ）", "SPCX 1h RSI(14)<30/>70 平均回帰（L+S）")
+    if not isinstance(fs, dict) or not fs:
+        empty("EXP-13 のフォワード監視の状態ファイル（spcx-edge/forward_state.json）がまだありません。", "🛰️")
+        return
+
+    def _money(v, signed: bool = False) -> str:
+        try:
+            x = float(v)
+        except Exception:
+            return "—"
+        return f"{x:+,.2f}" if signed else f"{x:,.2f}"
+
+    pos = str(fs.get("position") or "").strip().lower()
+    pos_ja = {"flat": "なし（フラット）", "long": "ロング", "short": "ショート"}.get(pos, _s(fs.get("position")))
+    op = fs.get("open_position") if isinstance(fs.get("open_position"), dict) else None
+    if op and pos in ("long", "short"):
+        pos_sub = (f"建値 {_num(op.get('entry_px'))} · 保有 {_s(op.get('bars_held'), '0')}本"
+                   f"（残り {_s(op.get('bars_left_until_max_hold'), '—')}本） · 含み損益（コスト後） {_pct(op.get('unrealized_net_pct'))}")
+    else:
+        pos_sub = ""
+    pend_raw = str(fs.get("pending_action") or "").strip().lower()
+    pend_ja = {
+        "none": "なし",
+        "enter_long_next_open": "翌足始値でロング新規",
+        "enter_short_next_open": "翌足始値でショート新規",
+        "exit_next_open": "翌足始値で決済",
+        "flip_to_long_next_open": "翌足始値でロングへドテン",
+        "flip_to_short_next_open": "翌足始値でショートへドテン",
+    }.get(pend_raw, _s(fs.get("pending_action")))
+    try:
+        rsi = float(fs.get("rsi14"))
+        rsi_s = f"{rsi:.2f}"
+        rsi_sub = "売られすぎ圏（<30）→ ロング候補" if rsi < 30 else ("買われすぎ圏（>70）→ ショート候補" if rsi > 70 else "中立圏（30〜70）")
+    except Exception:
+        rsi_s, rsi_sub = "—", "Wilder RSI(14)"
+    stale = fs.get("stale_hours")
+    try:
+        stale_s = f"データ経過 {float(stale):.1f}時間"
+    except Exception:
+        stale_s = ""
+    mode_ja = {"paper_forward_watch": "ペーパー監視（注文なし）"}.get(str(fs.get("mode") or ""), _s(fs.get("mode")))
+    try:
+        cost_s = f"片道 {float(fs.get('cost_bps_per_side')):.0f}bps"
+    except Exception:
+        cost_s = ""
+    n_tr = fs.get("trade_count", 0)
+    wins = fs.get("win_count", 0)
+    items = [
+        ("最新確定1h足", _s(fs.get("last_bar_jst")), f"終値 {_num(fs.get('last_close'))} · NY {_s(fs.get('last_bar_ny'))}"),
+        ("RSI(14)", rsi_s, rsi_sub),
+        ("保有ポジション", pos_ja, pos_sub),
+        ("予定シグナル（次足）", pend_ja, "確定足の終値判定 → 次足始値で約定（ペーパー）"),
+        ("フォワード本数", f"{_s(fs.get('forward_bars'), '0')} 本", f"読込 {_s(fs.get('bars_loaded'), '—')} 本 · 形成中除外 {_s(fs.get('dropped_forming_bars'), '0')} 本"),
+        ("フォワード取引数", f"{_s(n_tr, '0')} 回", f"勝ち {_s(wins, '0')} 回"),
+        ("資産", _money(fs.get("equity")), f"初期 {_money(fs.get('initial_equity'))}" + (f" · {cost_s}" if cost_s else "")),
+        ("累計損益", _money(fs.get("total_pnl"), signed=True),
+         f"リターン {_pct(fs.get('total_return_pct'))} · 実現 {_money(fs.get('realized_pnl'), signed=True)} / 含み {_money(fs.get('unrealized_pnl'), signed=True)}"),
+        ("最大DD", _pct(fs.get("max_drawdown_pct")), ""),
+        ("ステータス", stt, mode_ja),
+    ]
+    cells = "".join(
+        f'<div class="fwd-item"><div class="fwd-l">{esc(a)}</div><div class="fwd-v">{esc(b)}</div>'
+        + (f'<div class="fwd-s">{esc(c)}</div>' if c else "") + "</div>"
+        for a, b, c in items)
+    md('<div class="fwd"><div class="fwd-top"><span class="fwd-title">🛰️ EXP-13 · SPCX 1h</span>'
+       f'<span class="pills">{pill(stt, EXP_TONE.get(stt, "neutral"), dot=True)}{pill(f"期限 {due}", "neutral")}</span></div>'
+       f'<div class="fwd-grid">{cells}</div>'
+       f'<div class="fwd-note">ルール: {esc(_s(fs.get("strategy")))}<br>'
+       f'監視期間 {_s(fs.get("start_date"))} 〜 {_s(fs.get("end_date"))} · 最終チェック {_s(fs.get("checked_at_jst"))}'
+       + (f" · {esc(stale_s)}" if stale_s else "") + "</div></div>")
+    trades = fs.get("trades")
+    if isinstance(trades, list) and trades:
+        with st.expander(f"EXP-13 フォワードの決済済みトレード（{len(trades)}件）"):
+            try:
+                st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+            except Exception:
+                st.write(trades)
+
+
 def tab_experiments() -> None:
     md(EXP_CSS)
     doc = read_json(EXPERIMENTS)
     exps = doc.get("experiments") if isinstance(doc, dict) else doc
     exps = [e for e in exps if isinstance(e, dict)] if isinstance(exps, list) else []
     fs = read_json(FORWARD_STATE)
+    fs13 = read_json(SPCX_FORWARD_STATE)
+    exp13 = next((e for e in exps if e.get("id") == "EXP-13"), None)
 
     section("試行・検証管理", "定型業務以外の新しい試行をまとめて管理")
     if not exps:
         empty("試行・検証の記録はまだありません。", "🧪")
         _forward_box(fs)
+        _spcx_forward_box(fs13, exp13)
         return
 
     total = len(exps)
@@ -1427,6 +1516,7 @@ def tab_experiments() -> None:
            '<div style="color:#5C6786;font-size:.66rem;margin:-2px 0 6px">※ 表は横にスクロールできます</div>')
 
     _forward_box(fs)
+    _spcx_forward_box(fs13, exp13)
 
     section("詳細", "各試行をタップして展開")
     for e in shown:
