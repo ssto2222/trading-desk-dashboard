@@ -934,6 +934,8 @@ def tab_overview(d: dict) -> None:
     if held:
         md(f'<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ {esc(" / ".join(held))} は保留中のため価格・RSI が空欄です。</div>')
 
+    regime_reference_panel()
+
     section("チーム状況")
     hb = d["heartbeats"]
     cards = []
@@ -1530,6 +1532,92 @@ def tab_experiments() -> None:
                + f'<div class="sc-reason"><b>次のアクション:</b> {esc(_s(e.get("next_action")))}</div>'
                + (f'<div class="sc-meta" style="margin-top:6px">参照: {esc(e.get("source"))}</div>' if e.get("source") else "")
                + "</div>")
+
+
+
+# ---------------------------------------------------------------- 参考レジーム指標（EXP-14）
+if MODE == "live":
+    REGIME_SNAPSHOT = APP_DIR / "data" / "regime_snapshot.json"
+else:
+    REGIME_SNAPSHOT = SNAPSHOT / "regime_snapshot.json"
+
+REGIME_CSS = """
+<style>
+.rgm-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid rgba(255,255,255,0.07); border-radius:14px; margin: 4px 0 6px; }
+table.rgm { border-collapse:collapse; width:100%; min-width: 820px; font-size:.76rem; }
+table.rgm th { text-align:left; color:#8A94AD; font-weight:600; padding:8px 10px; background: rgba(255,255,255,0.04); white-space:nowrap; }
+table.rgm td { padding:8px 10px; border-top:1px solid rgba(255,255,255,0.06); color:#C9D2EA; vertical-align:top; line-height:1.45; }
+table.rgm td.sym { font-weight:700; color:#EEF2FF; white-space:nowrap; }
+table.rgm td.nw { white-space:nowrap; font-variant-numeric: tabular-nums; }
+table.rgm .sub { color:#8A94AD; font-size:.66rem; margin-top:2px; }
+.rgm-note { color:#8A94AD; font-size:.68rem; margin: 2px 0 8px; line-height:1.5; }
+.rgm-ref { display:inline-block; color:#F5B84B; font-size:.72rem; font-weight:600; border:1px solid rgba(245,184,75,0.4);
+           border-radius:999px; padding:2px 10px; margin: 2px 0 6px; background: rgba(245,184,75,0.08); }
+</style>
+"""
+
+
+def regime_reference_panel() -> None:
+    """EXP-14 由来の参考レジーム指標（ER20 / CUSUM / Donchian）。売買ルールではない参考表示。"""
+    md(REGIME_CSS)
+    section("参考レジーム指標（ER20 / CUSUM / Donchian）", "EXP-14 の因果定義・日足の最新確定足")
+    md('<div class="rgm-ref">※参考指標（売買ルールではありません）</div>')
+    doc = read_json(REGIME_SNAPSHOT)
+    rows = doc.get("symbols") if isinstance(doc, dict) else None
+    if not isinstance(rows, list) or not rows:
+        empty("参考レジーム指標のスナップショット（regime_snapshot.json）がまだありません。", "🧭")
+        return
+
+    def er_tone(state):
+        return {1: "accent", -1: "warn", 0: "neutral"}.get(state, "neutral")
+
+    def dir_tone(label, up, down):
+        return "ok" if label == up else ("bad" if label == down else "neutral")
+
+    body = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        name = _s(r.get("display"), _s(r.get("symbol")))
+        if not r.get("ok"):
+            body.append(f'<tr><td class="sym">{esc(name)}</td><td colspan="5" style="color:#F08A8A">取得エラー: {esc(_s(r.get("error")))}</td></tr>')
+            continue
+        er = r.get("er20") if isinstance(r.get("er20"), dict) else {}
+        cu = r.get("cusum") if isinstance(r.get("cusum"), dict) else {}
+        dn = r.get("donchian20") if isinstance(r.get("donchian20"), dict) else {}
+        er_sub = ""
+        if er.get("q30") is not None and er.get("q70") is not None:
+            er_sub = f'<div class="sub">30%/70%分位 {_num(er.get("q30"), 3)} / {_num(er.get("q70"), 3)}</div>'
+        cu_dir = _s(cu.get("direction_label"))
+        cu_sub = ""
+        if cu.get("bars_since_reversal") is not None:
+            cu_sub = f'転換 {_s(cu.get("last_reversal_date"))} から {_s(cu.get("bars_since_reversal"))}本'
+        if cu.get("note"):
+            cu_sub += (" · " if cu_sub else "") + str(cu.get("note"))
+        dn_state = _s(dn.get("state_label"))
+        dn_sub = ""
+        if dn.get("last_break_date"):
+            dn_sub = f'直近ブレイク {_s(dn.get("last_break_date"))} {_s(dn.get("last_break_label"), "")}'
+        if dn.get("structure_direction_label"):
+            dn_sub += (" · " if dn_sub else "") + f'構造 {dn.get("structure_direction_label")}'
+        dn_tone = "ok" if dn.get("state") == 1 else ("bad" if dn.get("state") == -1 else "neutral")
+        body.append(
+            f'<tr><td class="sym">{esc(name)}</td>'
+            f'<td class="nw">{esc(_s(r.get("bar_date")))}<div class="sub">終値 {_num(r.get("close"))}</div></td>'
+            f'<td class="nw">{_num(er.get("value"), 3)} {pill(_s(er.get("label")), er_tone(er.get("state")))}{er_sub}</td>'
+            f'<td class="nw">{pill(cu_dir, dir_tone(cu_dir, "上昇", "下落"))}'
+            + (f'<div class="sub">{esc(cu_sub)}</div>' if cu_sub else "") + "</td>"
+            f'<td class="nw">{pill(dn_state, dn_tone)}'
+            + (f'<div class="sub">{esc(dn_sub)}</div>' if dn_sub else "") + "</td>"
+            f'<td>{esc(_s(r.get("comment")))}</td></tr>')
+    head = ["銘柄", "最新確定日足", "ER(20)", "CUSUM 転換状態", "Donchian(20) 構造", "ひとこと（参考）"]
+    md('<div class="rgm-wrap"><table class="rgm"><thead><tr>' + "".join(f"<th>{h}</th>" for h in head)
+       + "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>")
+    md(f'<div class="rgm-note">更新 {_s(doc.get("updated_at_jst"))} · {esc(_s(doc.get("method"), ""))}<br>'
+       'ER(20): 過去250本の30%分位以下＝トレンドレス（レンジ）、70%分位以上＝トレンド傾向、その間＝中間。'
+       'CUSUM: 直近イベントの向きと、直近の方向転換からの経過本数（日足）。'
+       'Donchian(20): 終値が前日までの20日高値を上抜け／安値を下抜けしたか。「構造」は直近の方向転換ブレイクの向き。'
+       '<br>※ 表は横にスクロールできます</div>')
 
 
 # ---------------------------------------------------------------- main
