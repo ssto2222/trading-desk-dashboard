@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-17T00:50:33+00:00",
+  "at": "2026-12-17T00:55:48+00:00",
   "pid": 270731,
   "jobs": {
     "scout": {
-      "last_run": "2026-12-16T23:55:10+00:00",
-      "running": false
+      "last_run": "2026-12-17T00:55:48+00:00",
+      "running": true
     },
     "night_shift": {
       "last_run": null,
