@@ -1,4 +1,4 @@
-# Desk Brief | 2026-12-17 12:30 UTC
+# Desk Brief | 2026-12-17 12:51 UTC
 
 **Equity** $100,000 | **Today** +0.00% | **Drawdown** 0.0% | **Risk throttle** 1.00
 
@@ -8,9 +8,9 @@
 ## Team
 | Agent | Status | Last run | Summary |
 |---|---|---|---|
-| scout | ok | 12m ago | 7 markets read, 0 in uptrend, 0 regime changes |
-| research | ok | 10.1h ago | 2805 strategies tested, 47 passed the gate, 1 distinct candidates |
-| validate | ok | 2.1h ago | 2 approved, 0 rejected of 2 candidates |
+| scout | ok | 33m ago | 7 markets read, 0 in uptrend, 0 regime changes |
+| research | ok | 10.5h ago | 2805 strategies tested, 47 passed the gate, 1 distinct candidates |
+| validate | ok | 2.5h ago | 2 approved, 0 rejected of 2 candidates |
 | portfolio | ok | 4m ago | 1 independent bets (0 merged), 0 active, gross target 0% |
 | risk | ok | 4m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags |
 | execute | ok | 4m ago | 0 fills, equity $100,000, 0 open positions |

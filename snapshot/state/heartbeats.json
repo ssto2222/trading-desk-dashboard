@@ -1,6 +1,6 @@
 {
   "chief": {
-    "at": "2026-12-17T12:30:03+00:00",
+    "at": "2026-12-17T12:51:11+00:00",
     "status": "ok",
     "summary": "brief written, 0 items need a decision",
     "seconds": 0.0
@@ -30,10 +30,10 @@
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-17T12:18:20+00:00",
+    "at": "2026-12-17T12:54:09+00:00",
     "status": "ok",
     "summary": "7 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 0.26
+    "seconds": 1.06
   },
   "research": {
     "at": "2026-12-17T02:22:02+00:00",
