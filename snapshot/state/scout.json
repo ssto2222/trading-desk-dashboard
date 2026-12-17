@@ -1,81 +1,83 @@
 {
-  "at": "2026-12-17T01:20:22+00:00",
+  "at": "2026-12-17T01:55:53+00:00",
   "markets": [
     {
       "symbol": "NVDA",
-      "price": 123.279999,
+      "price": null,
       "last_bar": "2026-12-16T00:00:00+00:00",
-      "trend": "downtrend",
+      "trend": "range/transition",
       "vol_regime": "high",
-      "ann_vol": 1.376,
-      "vol_percentile": 1.0,
-      "hurst": 0.511,
+      "ann_vol": null,
+      "vol_percentile": 0.99,
+      "hurst": 0.508,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 0.01,
-      "rsi_14": 33.0,
-      "ret_1w": -0.0718,
-      "ret_1m": -0.2092
+      "mispricing_z": null,
+      "rsi_14": null,
+      "ret_1w": null,
+      "ret_1m": null
     },
     {
       "symbol": "BTC-USD",
-      "price": 44366.261719,
+      "price": 44968.871094,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9645,
+      "ann_vol": 0.9709,
       "vol_percentile": 0.9,
       "hurst": 0.536,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.11,
-      "rsi_14": 28.1,
-      "ret_1w": -0.0546,
-      "ret_1m": -0.2652
+      "mispricing_z": 0.29,
+      "rsi_14": 30.1,
+      "ret_1w": -0.0418,
+      "ret_1m": -0.2552
     },
     {
       "symbol": "ETH-USD",
-      "price": 1369.219971,
+      "price": 1390.160034,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.7904,
+      "ann_vol": 0.7939,
       "vol_percentile": 0.61,
       "hurst": 0.578,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 0.74,
-      "rsi_14": 30.2,
-      "ret_1w": -0.0548,
-      "ret_1m": -0.1902
+      "mispricing_z": 0.93,
+      "rsi_14": 32.1,
+      "ret_1w": -0.0404,
+      "ret_1m": -0.1778
     },
     {
       "symbol": "SOL-USD",
-      "price": 54.419998,
+      "price": 55.040001,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9061,
+      "ann_vol": 0.9083,
       "vol_percentile": 0.5,
       "hurst": 0.516,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 0.38,
-      "rsi_14": 28.3,
-      "ret_1w": -0.0498,
-      "ret_1m": -0.2269
+      "mispricing_z": 0.47,
+      "rsi_14": 29.3,
+      "ret_1w": -0.039,
+      "ret_1m": -0.2181
     },
     {
       "symbol": "GC=F",
-      "price": 3681.0,
+      "price": 3689.5,
       "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.328,
+      "ann_vol": 0.3269,
       "vol_percentile": 0.96,
       "hurst": 0.495,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.37,
-      "rsi_14": 41.7,
-      "ret_1w": -0.0318,
-      "ret_1m": -0.0446
+      "mispricing_z": 0.42,
+      "rsi_14": 42.2,
+      "ret_1w": -0.0295,
+      "ret_1m": -0.0424
     }
   ],
-  "changes": []
+  "changes": [
+    "NVDA: downtrend/high -> range/transition/high"
+  ]
 }
