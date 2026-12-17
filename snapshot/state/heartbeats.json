@@ -6,10 +6,10 @@
     "seconds": 0.0
   },
   "validate": {
-    "at": "2026-12-17T03:11:02+00:00",
+    "at": "2026-12-17T08:21:47+00:00",
     "status": "ok",
     "summary": "1 approved, 0 rejected of 1 candidates",
-    "seconds": 0.26
+    "seconds": 0.04
   },
   "portfolio": {
     "at": "2026-12-17T08:18:17+00:00",
@@ -30,10 +30,10 @@
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-17T08:18:17+00:00",
+    "at": "2026-12-17T08:21:53+00:00",
     "status": "ok",
     "summary": "6 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 0.43
+    "seconds": 0.95
   },
   "research": {
     "at": "2026-12-17T02:22:02+00:00",
