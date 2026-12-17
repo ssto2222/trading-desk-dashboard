@@ -1,6 +1,36 @@
 {
-  "at": "2026-12-17T11:27:52+00:00",
+  "at": "2026-12-17T11:54:08+00:00",
   "markets": [
+    {
+      "symbol": "YM=F",
+      "price": 48528.0,
+      "last_bar": "2026-12-17T00:00:00+00:00",
+      "trend": "range/transition",
+      "vol_regime": "high",
+      "ann_vol": 0.2209,
+      "vol_percentile": 0.89,
+      "hurst": 0.371,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": -1.25,
+      "rsi_14": 37.2,
+      "ret_1w": -0.0133,
+      "ret_1m": -0.045
+    },
+    {
+      "symbol": "NQ=F",
+      "price": 26973.75,
+      "last_bar": "2026-12-17T00:00:00+00:00",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.4198,
+      "vol_percentile": 0.97,
+      "hurst": 0.469,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 1.26,
+      "rsi_14": 49.7,
+      "ret_1w": 0.0369,
+      "ret_1m": -0.0038
+    },
     {
       "symbol": "BTC-USD",
       "price": 45690.609375,

@@ -28,3 +28,5 @@
 {"at": "2026-12-17T11:16:25+00:00", "agent": "scout", "kind": "error", "message": "ComputeError: parquet: File out of specification: FileMetaData.version missing"}
 {"at": "2026-12-17T11:27:49+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
 {"at": "2026-12-17T11:27:50+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 20050)"}
+{"at": "2026-12-17T11:54:05+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
+{"at": "2026-12-17T11:54:07+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 34219)"}
