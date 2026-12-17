@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 18:08 JST",
+  "updated_at_jst": "2026-12-17 18:47 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -195,6 +195,18 @@
       "next_action": "必要なら BTC-USD SMA50 pos+slope をデスク標準DSLで単体検証またはフォワード監視候補として検討。",
       "details": "Strategy Researcher による完全因果検証（足t終値→足t+1始値、先読み不一致0件、42構成/銘柄×7銘柄=294通り）。DSRはデスク全期間・銘柄内OOS(42試行)・全体OOS(294試行)の3種最小値を公式採用。デスク銘柄ニアミス: BTC SMA50 pos+slope (1.5x 0.984), ETH ADX>20 DI cross (1.5x 1.025, DI系はDSL未対応), NVDA SMA100 pos+slope+VolRank<0.8 (1.5x 0.739, 既存bbf604cf3eceと類似)。GC=Fは取引数不足。参考銘柄ニアミス: AMD Supertrend(10,2) (21取引, 1.5x 1.016), QQQ Supertrend(10,2) (23取引, 1.5x 0.771)。",
       "source": "/workspace/custom-rule-test/trend-following-exp15/ (report.md, results.csv, summary.json, run_exp15.py)"
+    },
+    {
+      "id": "EXP-16",
+      "status": "完了",
+      "name": "Bybit 4h/1h トレンド入り確認＋順張り検証（Exness 暗号資産コスト前提・48通り）",
+      "target": "BTCUSDT / ETHUSDT / SOLUSDT（Bybit linear perp）・4h 主軸＋1h 比較",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "Exness 基準合格 0/48、デスク基準合格 0/48（不合格要因は主に公式DSR、最大公式DSR 0.636）。Exness 片道コスト想定は BTC 2.11bps / ETH・SOL 4.20bps（stress はその2倍）。4h では BTC EMA50/200 LO（OOS 88取引・base 0.820・stress 0.755・1.5x 0.422・3x -0.040・MaxDD 17.8%）と ETH ER20>0.30+Donchian20/10 LO（48取引・base 0.641・1.5x 0.4995）が Exness コストでは Sharpe 0.5 以上だが、デスク 15bps では 0.5 未満。1h は取引数が増える一方コスト負けで全滅（base≥0.5 が 0 件）。",
+      "next_action": "オーナー判断待ち。必要なら BTC 4h EMA50/200 LO を参考候補としてフォワード監視するか検討（デスク基準未達のため採用ではない）。",
+      "details": "完全因果（足t終値→足t+1始値、切り詰め＋将来価格摂動で先読み不一致0件）。8構成×3銘柄×2時間足=48通り、IS60%/OOS40%。Bybit v5 linear: BTC 2020-03-25〜、ETH 2021-03-15〜、SOL 2021-10-15〜 2026-12-17、欠損・重複0。Exness コスト根拠: 公式スプレッド表 2026-09-03（Standard 往復 BTCUSD 10.00USD / ETHUSD 1.00USD）、実測 TR-MATE・fxforex-uae、Slippage rule（BTCUSD/ETHUSD 許容幅 0〜3×スプレッド）。SOLUSD は現行 Exness 暗号資産一覧に無く ETH の相対スプレッドを代理適用。公式DSR=min(銘柄×時間足内OOS 8試行, 全グリッドOOS 48試行)。",
+      "source": "/workspace/custom-rule-test/bybit-trend-exp16/ (report.md, results.csv, summary.json, run_exp16.py, fetch_bybit.py, data/)"
     }
   ]
 }
