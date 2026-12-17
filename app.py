@@ -1250,6 +1250,196 @@ def tab_risk(d: dict) -> None:
         empty("リスク関連イベントの記録はありません。", "🗒️")
 
 
+# ---------------------------------------------------------------- 試行・検証管理
+if MODE == "live":
+    EXPERIMENTS = APP_DIR / "data" / "experiments.json"
+    FORWARD_STATE = Path("/workspace/custom-rule-test/mtf-squeeze/forward_state.json")
+else:
+    EXPERIMENTS = SNAPSHOT / "experiments.json"
+    FORWARD_STATE = SNAPSHOT / "forward_state.json"
+
+EXP_ACTIVE = {"進行中", "監視中"}
+EXP_TONE = {"進行中": "accent", "監視中": "warn", "見送り": "neutral", "完了": "ok", "完了（次段階へ）": "ok"}
+
+
+def _s(v, default: str = "—") -> str:
+    if v is None:
+        return default
+    s = str(v).strip()
+    return s if s else default
+
+
+def _pct(v, digits: int = 2, signed: bool = True) -> str:
+    try:
+        x = float(v)
+    except Exception:
+        return "—"
+    return f"{x:+.{digits}f}%" if signed else f"{x:.{digits}f}%"
+
+
+def _num(v, digits: int = 2) -> str:
+    try:
+        return f"{float(v):,.{digits}f}"
+    except Exception:
+        return "—"
+
+
+EXP_CSS = """
+<style>
+.exp-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid rgba(255,255,255,0.07); border-radius:14px; margin: 4px 0 8px; }
+table.exp { border-collapse:collapse; width:100%; min-width: 860px; font-size:.76rem; }
+table.exp th { text-align:left; color:#8A94AD; font-weight:600; padding:8px 10px; background: rgba(255,255,255,0.04); white-space:nowrap; }
+table.exp td { padding:8px 10px; border-top:1px solid rgba(255,255,255,0.06); color:#C9D2EA; vertical-align:top; line-height:1.45; }
+table.exp td.nw { white-space:nowrap; }
+table.exp td.id { font-weight:700; color:#EEF2FF; white-space:nowrap; }
+.fwd { border-radius:16px; padding:12px 14px; border:1px solid rgba(245,184,75,0.4);
+       background: linear-gradient(180deg, rgba(245,184,75,0.08), rgba(255,255,255,0.02)); margin: 4px 0 8px; }
+.fwd-top { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+.fwd-title { font-weight:700; color:#FFF7E6; font-size:.92rem; }
+.fwd-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+.fwd-item { background: rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:8px 10px; min-width:0; }
+.fwd-l { color:#8A94AD; font-size:.66rem; }
+.fwd-v { color:#F3F6FF; font-weight:700; font-size:.9rem; margin-top:2px; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.fwd-s { color:#A9B3CC; font-size:.66rem; margin-top:2px; }
+.fwd-note { color:#8A94AD; font-size:.68rem; margin-top:8px; line-height:1.45; }
+@media (max-width: 760px) { .fwd-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
+"""
+
+
+def _forward_box(fs) -> None:
+    section("EXP-07 フォワード監視（ライブ）", "4h ETH 日足SMA50＋ATRスクイーズ")
+    if not isinstance(fs, dict) or not fs:
+        empty("フォワード監視の状態ファイル（forward_state.json）がまだありません。", "🛰️")
+        return
+    meta = fs.get("meta") if isinstance(fs.get("meta"), dict) else {}
+    bias = meta.get("daily_bias")
+    bias_ja = {"SHORT": "SHORT許可", "LONG": "LONG許可", "NONE": "なし"}.get(str(bias).upper(), _s(bias)) if bias else "—"
+    sq = meta.get("squeeze_active_5bars")
+    sq_ja = "あり" if sq is True else ("なし" if sq is False else "—")
+    rank = meta.get("atr_pct_rank")
+    try:
+        rank_s = f"{float(rank) * 100:.1f}%"
+    except Exception:
+        rank_s = "—"
+    side = fs.get("open_pos_side")
+    pos_ja = "なし（ノーポジ）" if not side else str(side).upper()
+    pend = {"NONE": "なし"}.get(str(fs.get("pending_action") or "").upper(), _s(fs.get("pending_action")))
+    stale = fs.get("stale_hours")
+    try:
+        stale_s = f"データ経過 {float(stale):.1f}時間"
+    except Exception:
+        stale_s = ""
+    n_closed = fs.get("closed_trades_count", 0)
+    wins = fs.get("wins_c15")
+    items = [
+        ("最新確定4hバー", _s(fs.get("last_bar_jst")), f"終値 {_num(fs.get('last_close'))}"),
+        ("日足SMA50判定", bias_ja, f"確定日 {_s(meta.get('last_daily_date'))} · 終値 {_num(meta.get('last_daily_close'))} / SMA50 {_num(meta.get('last_daily_sma50'))}"),
+        ("ATRスクイーズ分位", rank_s, f"直近5本の発動: {sq_ja}（25%以下で発動）"),
+        ("保有ポジション", pos_ja, f"待機シグナル: {pend}"),
+        ("決済済み取引", f"{_s(n_closed, '0')} 回", f"勝ち（コスト1.5倍） {_s(wins, '0')} 回"),
+        ("累計リターン（コスト1倍）", _pct(fs.get("total_ret_c1_pct")), ""),
+        ("累計リターン（コスト1.5倍）", _pct(fs.get("total_ret_c15_pct")), ""),
+        ("最大DD（コスト1.5倍）", _pct(fs.get("max_dd_c15_pct")), ""),
+    ]
+    cells = "".join(
+        f'<div class="fwd-item"><div class="fwd-l">{esc(a)}</div><div class="fwd-v">{esc(b)}</div>'
+        + (f'<div class="fwd-s">{esc(c)}</div>' if c else "") + "</div>"
+        for a, b, c in items)
+    md('<div class="fwd"><div class="fwd-top"><span class="fwd-title">🛰️ EXP-07 · ETH-USD 4h</span>'
+       f'<span class="pills">{pill("監視中", "warn", dot=True)}{pill("期限 2027-01-15", "neutral")}</span></div>'
+       f'<div class="fwd-grid">{cells}</div>'
+       f'<div class="fwd-note">ルール: {esc(_s(fs.get("strategy")))}<br>'
+       f'監視開始 {_s(fs.get("forward_start_jst"))} · 最終チェック {_s(fs.get("checked_at_jst"))}'
+       + (f" · {esc(stale_s)}" if stale_s else "") + "</div></div>")
+    trades = fs.get("trades_c15")
+    if isinstance(trades, list) and trades:
+        with st.expander(f"フォワードの決済済みトレード（{len(trades)}件）"):
+            try:
+                st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+            except Exception:
+                st.write(trades)
+
+
+def tab_experiments() -> None:
+    md(EXP_CSS)
+    doc = read_json(EXPERIMENTS)
+    exps = doc.get("experiments") if isinstance(doc, dict) else doc
+    exps = [e for e in exps if isinstance(e, dict)] if isinstance(exps, list) else []
+    fs = read_json(FORWARD_STATE)
+
+    section("試行・検証管理", "定型業務以外の新しい試行をまとめて管理")
+    if not exps:
+        empty("試行・検証の記録はまだありません。", "🧪")
+        _forward_box(fs)
+        return
+
+    total = len(exps)
+    active = sum(1 for e in exps if _s(e.get("status"), "") in EXP_ACTIVE)
+    closed = total - active
+    n_watch = sum(1 for e in exps if _s(e.get("status"), "") == "監視中")
+    n_prog = sum(1 for e in exps if _s(e.get("status"), "") == "進行中")
+    n_skip = sum(1 for e in exps if _s(e.get("status"), "") == "見送り")
+    cards = [
+        kpi("全件数", f"{total} 件", f"更新 {_s(doc.get('updated_at_jst')) if isinstance(doc, dict) else '—'}"),
+        kpi("進行中 / 監視中", f"{active} 件", f"進行中 {n_prog} · 監視中 {n_watch}", "neutral"),
+        kpi("見送り / 完了", f"{closed} 件", f"うち見送り {n_skip}"),
+    ]
+    md(f'<div class="kpis kpis3">{"".join(cards)}</div>')
+
+    statuses = []
+    for e in exps:
+        s = _s(e.get("status"), "不明")
+        if s not in statuses:
+            statuses.append(s)
+    choice = st.selectbox("ステータスで絞り込み", ["すべて", "進行中・監視中", "見送り・完了"] + statuses,
+                          key="exp_status_filter")
+    if choice == "すべて":
+        shown = exps
+    elif choice == "進行中・監視中":
+        shown = [e for e in exps if _s(e.get("status"), "") in EXP_ACTIVE]
+    elif choice == "見送り・完了":
+        shown = [e for e in exps if _s(e.get("status"), "") not in EXP_ACTIVE]
+    else:
+        shown = [e for e in exps if _s(e.get("status"), "不明") == choice]
+
+    if not shown:
+        empty("このステータスの試行はありません。", "🔎")
+    else:
+        head = ["ID", "ステータス", "試行名", "対象", "開始日", "期限", "結果サマリー", "次のアクション"]
+        rows = []
+        for e in shown:
+            stt = _s(e.get("status"), "不明")
+            rows.append(
+                f'<tr><td class="id">{esc(_s(e.get("id")))}</td>'
+                f'<td class="nw">{pill(stt, EXP_TONE.get(stt, "neutral"))}</td>'
+                f'<td>{esc(_s(e.get("name")))}</td>'
+                f'<td class="nw">{esc(_s(e.get("target")))}</td>'
+                f'<td class="nw">{esc(_s(e.get("start")))}</td>'
+                f'<td class="nw">{esc(_s(e.get("due")))}</td>'
+                f'<td>{esc(_s(e.get("summary")))}</td>'
+                f'<td>{esc(_s(e.get("next_action")))}</td></tr>')
+        md('<div class="exp-wrap"><table class="exp"><thead><tr>'
+           + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
+           + "".join(rows) + "</tbody></table></div>"
+           '<div style="color:#5C6786;font-size:.66rem;margin:-2px 0 6px">※ 表は横にスクロールできます</div>')
+
+    _forward_box(fs)
+
+    section("詳細", "各試行をタップして展開")
+    for e in shown:
+        stt = _s(e.get("status"), "不明")
+        with st.expander(f'{_s(e.get("id"))} · {stt} · {_s(e.get("name"))}'):
+            md(f'<div class="sc"><div class="sc-top"><div><div class="sc-name">{esc(_s(e.get("name")))}</div>'
+               f'<div class="sc-meta">対象: {esc(_s(e.get("target")))} · 開始: {esc(_s(e.get("start")))} · 期限: {esc(_s(e.get("due")))}</div></div>'
+               f'<div>{pill(stt, EXP_TONE.get(stt, "neutral"))}</div></div>'
+               f'<div class="sc-reason"><b>結果サマリー:</b> {esc(_s(e.get("summary")))}</div>'
+               + (f'<div class="sc-reason">{esc(e.get("details"))}</div>' if e.get("details") else "")
+               + f'<div class="sc-reason"><b>次のアクション:</b> {esc(_s(e.get("next_action")))}</div>'
+               + (f'<div class="sc-meta" style="margin-top:6px">参照: {esc(e.get("source"))}</div>' if e.get("source") else "")
+               + "</div>")
+
+
 # ---------------------------------------------------------------- main
 st.set_page_config(page_title="Trading Desk ダッシュボード", page_icon="📈", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -1261,7 +1451,7 @@ inject_css()
 def body() -> None:
     d = load_all()
     render_header(d)
-    t1, t2, t3, t4 = st.tabs(["概要", "決定事項", "やり取り", "リスク"])
+    t1, t2, t3, t4, t5 = st.tabs(["概要", "決定事項", "やり取り", "リスク", "試行・検証管理"])
     with t1:
         tab_overview(d)
     with t2:
@@ -1270,6 +1460,8 @@ def body() -> None:
         tab_timeline(d)
     with t4:
         tab_risk(d)
+    with t5:
+        tab_experiments()
     c1, c2, _ = st.columns([1, 1, 3])
     if c1.button("↻ 今すぐ更新", width="stretch"):
         st.rerun(scope="fragment")

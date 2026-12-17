@@ -1,0 +1,103 @@
+{
+  "title": "試行・検証管理",
+  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
+  "updated_at_jst": "2026-12-17 11:00 JST",
+  "status_groups": {
+    "active": [
+      "進行中",
+      "監視中"
+    ],
+    "closed": [
+      "見送り",
+      "完了（次段階へ）",
+      "完了"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "EXP-01",
+      "status": "進行中",
+      "name": "短期イントラデイ専用デスク構築（15m → 1h → 4h）",
+      "target": "BTC-USD / ETH-USD / GC=F",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "15m/1hはDSR未達（15m 最大DSR 0.061、1h 最大DSR 0.002）のため4hへ移行。4hで最大DSR 0.499まで改善したが、合格（DSR 0.90以上）は0件。",
+      "next_action": "平日12時ルーティンで自動監視。",
+      "details": "専用デスク: /workspace/grok-bot-trader-intraday（現在 interval: 4h）。リサーチ run_0001〜0002 = 15m、run_0003〜0004 = 1h、run_0005 = 4h。4h の最大DSRは GC=F VWAP(20) discount 5% の 0.499。",
+      "source": "/workspace/grok-bot-trader-intraday/.desk/engine.db, .desk/reports/research/"
+    },
+    {
+      "id": "EXP-02",
+      "status": "見送り",
+      "name": "カスタム15分足ブレイクアウト検証（BTC連動・出来高2.5倍・SL1.5%）",
+      "target": "BTC/ETH/GC=F (15m)",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "コスト0では大半がプラス（24通り中20通り）だが、往復20bps（片道10bps）のコスト後はBTC・ETHが全通りマイナス。GC=Fのみ全期間プラス（最大+8.0%）だがOOSは全通りマイナス。取引数は481〜1,648回（BTC/ETH）。",
+      "next_action": "なし（見送り）。",
+      "details": "BTC連動フィルター（btc15m）あり/なし、決済 tp3 / tp4.5 / trail / time24h の組合せ。results.csv の B_15m。",
+      "source": "/workspace/custom-rule-test/results.csv"
+    },
+    {
+      "id": "EXP-03",
+      "status": "見送り",
+      "name": "15m/5m ダマシ軽減フィルター網羅検証（12,960通り）",
+      "target": "BTC/ETH/GC=F (5m/15m)",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "IS 1位の5件はOOS（コスト1.5倍）ですべてマイナス（−10.8%〜−46.8%）。IS 2位でOOSプラスだった2件（5m ETH +12.81%、15m BTC short_only +2.80%）もEA化は非推奨。",
+      "next_action": "なし（見送り）。",
+      "details": "出来高倍率・ブレイク品質・トレンド・方向・クールダウン・決済の総当たり12,960通り。top_is_candidates.csv に各銘柄・時間足のIS上位5件。",
+      "source": "/workspace/custom-rule-test/grid_results.csv, top_is_candidates.csv"
+    },
+    {
+      "id": "EXP-04",
+      "status": "見送り",
+      "name": "Hurst指数ランダムウォーク除外フィルターA/B検証（309通り）",
+      "target": "15m/1h/4h × 3銘柄",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "トレンド系ではOOS取引が8〜9割減り損失は縮小したが、統計的に十分な取引数の有望候補なし。",
+      "next_action": "なし（見送り）。",
+      "details": "Market Scoutと同じ atsa の計算式で Hurst をローリング計算（直近100本・200本）。フィルターなし51通り＋あり258通り。",
+      "source": "/workspace/custom-rule-test/hurst/"
+    },
+    {
+      "id": "EXP-05",
+      "status": "見送り",
+      "name": "別レジーム指標5系統（ADX・ER・CHOP・ボラ分位・VR）A/B検証（282通り）",
+      "target": "15m/1h/4h × 3銘柄",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "厳格条件を13通りが通過したが、最大DSR 0.348 / OOS Sharpe 0.78 でデスク基準（DSR 0.90以上・OOS Sharpe 1.0以上）に未達。",
+      "next_action": "なし（見送り）。気になる候補（4h ETH Donchian20/10 + CHOP<=45、1h ETH VWAP + ADX<=20）は新データで観察する程度。",
+      "details": "フィルターなし33通り＋あり249通り。atsa で使えるのは ADX、ボラ分位、Kaufman ER。CHOP と VR は専用ランナーかMT5 EAが必要。",
+      "source": "/workspace/custom-rule-test/regime/"
+    },
+    {
+      "id": "EXP-06",
+      "status": "完了（次段階へ）",
+      "name": "日足トレンド（MTF）× 1h/4hエントリー＆スクイーズ・ブレイク検証（276通り）",
+      "target": "1h/4h × 3銘柄",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "4h ETH「日足SMA50＋ATRスクイーズ」（反対10本ドンチャン決済）がOOSコスト1.5倍で +120.7% / Sharpe 1.74 / 31取引（ロング19回 +67.2%・ショート12回 +29.1%）。DSR 0.78 で基準0.90に一歩届かず → EXP-07へ。",
+      "next_action": "EXP-07 のフォワード監視で確認。",
+      "details": "ATRトレール決済でも OOS +99.8% / Sharpe 1.72 / 36取引。DSR は全期間 0.43・OOS 0.78。同期間のETH持ちっぱなしは −46.9%。",
+      "source": "/workspace/custom-rule-test/mtf-squeeze/"
+    },
+    {
+      "id": "EXP-07",
+      "status": "監視中",
+      "name": "4h ETH「日足SMA50＋ATRスクイーズ」4週間フォワード監視",
+      "target": "ETH-USD (4h)",
+      "start": "2026-12-17",
+      "due": "2027-01-15",
+      "summary": "パラメータ固定・ノーポジから開始。最新状態は forward_state.json から連動表示。",
+      "next_action": "平日9時ルーティンで監視し、2027-01-15に最終判定。",
+      "details": "ルール: 日足SMA50（確定日足のみ）＋ ATRスクイーズ（直近100本分位25%以下、直近5本内）＋ 20本ブレイク／反対10本ドンチャン決済・SL 5%。コスト1倍・1.5倍を並行記録。ルーティン: ETH 4h MTF Squeeze Forward Watch。",
+      "source": "/workspace/custom-rule-test/mtf-squeeze/forward_state.json",
+      "live_state": "forward_state.json"
+    }
+  ]
+}

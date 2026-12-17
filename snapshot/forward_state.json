@@ -1,0 +1,28 @@
+{
+  "strategy": "4h ETH-USD | D_SMA50 + ATR_Squeeze(14,100<=0.25,5bars) + Donchian20/10 + SL5%",
+  "forward_start_ts": 1797451200000,
+  "forward_start_jst": "2026-12-17 05:00 JST",
+  "last_bar_ts": 1797451200000,
+  "last_bar_jst": "2026-12-17 05:00 JST",
+  "last_close": 1360.46,
+  "stale_hours": 1.76,
+  "checked_at_jst": "2026-12-17 10:45 JST",
+  "meta": {
+    "last_daily_date": "2026-12-15",
+    "last_daily_close": 1381.24,
+    "last_daily_sma50": 1820.6065999999998,
+    "daily_bias": "SHORT",
+    "atr_pct_rank": 0.47,
+    "squeeze_active_5bars": false
+  },
+  "open_pos_side": null,
+  "open_pos_c15": null,
+  "pending_action": "NONE",
+  "closed_trades_count": 0,
+  "wins_c15": 0,
+  "total_ret_c1_pct": 0.0,
+  "total_ret_c15_pct": 0.0,
+  "max_dd_c15_pct": 0.0,
+  "trades_c15": [],
+  "new_event": false
+}
