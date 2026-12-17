@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:50:49Z",
+  "generated_at": "2026-12-17T02:03:18Z",
   "engine": "ai-trading-strategy-agents",
   "settings": {
     "provider": "offline",
@@ -30,15 +30,15 @@
       "metrics": {
         "sharpe_in_sample": 1.59,
         "sharpe_out_of_sample": 1.268,
-        "deflated_sharpe": 0.941,
+        "deflated_sharpe": 0.958,
         "cagr": 0.5777,
         "max_drawdown": 0.2683,
         "trades": 21,
         "win_rate": 0.667,
         "walk_forward_positive": 1.0
       },
-      "score": 1.4512,
-      "variants": 17
+      "score": 1.4774,
+      "variants": 48
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-16T20:50:49+00:00",
-  "run_id": 3,
-  "tested": 2395,
-  "winners": 17,
-  "seconds": 20.17,
-  "report": ".desk/reports/research/run_0003.md",
+  "at": "2026-12-17T02:03:18+00:00",
+  "run_id": 4,
+  "tested": 2384,
+  "winners": 48,
+  "seconds": 20.87,
+  "report": ".desk/reports/research/run_0004.md",
   "candidates": [
     {
       "id": "82a19a6f0fd2",
@@ -15,7 +15,7 @@
         "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
         "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
         "agent": "mean_reversion_sniper",
-        "generation": 8,
+        "generation": 0,
         "parent_id": "2f145f302c40",
         "entry_long": "(((close > sma(close,176) and stdev(ret,22) < stdev(ret,176)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,138)",
         "exit_long": "close < sma(close,176) or stdev(ret,22) > stdev(ret,176) * 1.243"
@@ -23,10 +23,10 @@
       "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
       "sharpe_is": 1.59,
       "sharpe_oos": 1.268,
-      "dsr": 0.941,
+      "dsr": 0.958,
       "trades": 21,
-      "score": 1.4512,
-      "sr_per_period": 0.09430093147507405,
+      "score": 1.4774,
+      "sr_per_period": 0.09430097259828446,
       "n_obs": 2578
     }
   ]
