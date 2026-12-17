@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-17T02:21:40+00:00",
+  "at": "2026-12-17T02:36:40+00:00",
   "strategies": [
     {
-      "id": "82a19a6f0fd2",
+      "id": "bbf604cf3ece",
       "symbol": "NVDA",
-      "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
+      "name": "Calm-uptrend carry (SMA100) [new risk management]",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.2826
+      "ann_vol": 0.2498
     }
   ],
   "merged": [],
@@ -15,6 +15,6 @@
     "NVDA": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.2826,
-  "scale": 0.425
+  "portfolio_vol_unscaled": 0.2498,
+  "scale": 0.48
 }
