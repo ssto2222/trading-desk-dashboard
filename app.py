@@ -56,7 +56,7 @@ else:
 JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
-SYMBOLS = ["NVDA", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F"]
+SYMBOLS = ["NVDA", "SPCX", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F"]
 SYMBOL_DISPLAY = {"GC=F": "GOLDUSD"}
 
 def disp_sym(s) -> str:
@@ -431,7 +431,7 @@ AGENT_STYLE = {
 AGENT_BY_KEY = {"chief": "Scope", "scout": "Market Scout", "research": "Strategy Researcher",
                 "validate": "Validator", "portfolio": "Portfolio Manager", "risk": "Risk Officer",
                 "execute": "Execution Trader", "supervisor": "デスク本体 (supervisor)"}
-STOCKS_ON_HOLD = {"NVDA"}
+STOCKS_ON_HOLD: set[str] = set()  # 2026-12-17: NVDA の保留を解除（Yahoo の NaN 行を除外する修正済み）
 
 
 def esc(v) -> str:
@@ -922,15 +922,17 @@ def tab_overview(d: dict) -> None:
     markets = {m.get("symbol"): m for m in (scout.get("markets") or [])}
     changes = scout.get("changes") or []
     section("銘柄別レジーム", f"Market Scout {to_jst(scout.get('at'))} JST")
-    order = ["BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "NVDA"]
+    order = ["BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "NVDA", "SPCX"]
+    order += [s for s in markets if s not in order]
     md('<div class="rg-grid">' + "".join(regime_card(s, markets.get(s)) for s in order) + "</div>")
     md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:6px">レジーム変化: {len(changes)} 件</div>')
     if changes:
         for c in changes:
             txt = ja(c) if not isinstance(c, dict) else " ／ ".join(f"{FIELD_JA.get(k, k)}: {ja(v) if isinstance(v, str) else v}" for k, v in c.items())
             md(f'<div class="alert warn"><span>🔄</span><div>{esc(txt)}</div></div>')
-    if any(markets.get(s, {}).get("price") is None for s in STOCKS_ON_HOLD if s in markets):
-        md('<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ NVDA は保留中のため価格・RSI が空欄です。</div>')
+    held = [s for s in STOCKS_ON_HOLD if s in markets and markets[s].get("price") is None]
+    if held:
+        md(f'<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ {esc(" / ".join(held))} は保留中のため価格・RSI が空欄です。</div>')
 
     section("チーム状況")
     hb = d["heartbeats"]
