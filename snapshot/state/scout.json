@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-17T03:21:39+00:00",
+  "at": "2026-12-17T04:17:14+00:00",
   "markets": [
     {
       "symbol": "NVDA",
-      "price": 119.220001,
-      "last_bar": "2026-12-15T00:00:00+00:00",
+      "price": 123.279999,
+      "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 1.367,
-      "vol_percentile": 0.99,
-      "hurst": 0.509,
+      "ann_vol": 1.376,
+      "vol_percentile": 1.0,
+      "hurst": 0.511,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": -0.5,
-      "rsi_14": 29.5,
-      "ret_1w": -0.0819,
-      "ret_1m": -0.2667
+      "mispricing_z": 0.01,
+      "rsi_14": 33.0,
+      "ret_1w": -0.0718,
+      "ret_1m": -0.2092
     },
     {
       "symbol": "BTC-USD",
@@ -78,18 +78,18 @@
     },
     {
       "symbol": "SPCX",
-      "price": 149.25,
-      "last_bar": "2026-12-15T00:00:00+00:00",
+      "price": 147.210007,
+      "last_bar": "2026-12-16T00:00:00+00:00",
       "trend": "range/transition",
       "vol_regime": "normal",
-      "ann_vol": 0.5822,
-      "vol_percentile": 0.4,
+      "ann_vol": 0.5767,
+      "vol_percentile": 0.39,
       "hurst": 0.425,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.69,
-      "rsi_14": 59.7,
-      "ret_1w": 0.1045,
-      "ret_1m": 0.0729
+      "mispricing_z": 1.42,
+      "rsi_14": 57.4,
+      "ret_1w": 0.0669,
+      "ret_1m": 0.0717
     }
   ],
   "changes": []
