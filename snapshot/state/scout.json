@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-17T01:55:53+00:00",
+  "at": "2026-12-17T02:23:33+00:00",
   "markets": [
     {
       "symbol": "NVDA",
-      "price": null,
-      "last_bar": "2026-12-16T00:00:00+00:00",
-      "trend": "range/transition",
+      "price": 119.220001,
+      "last_bar": "2026-12-15T00:00:00+00:00",
+      "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": null,
+      "ann_vol": 1.367,
       "vol_percentile": 0.99,
-      "hurst": 0.508,
+      "hurst": 0.509,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": null,
-      "rsi_14": null,
-      "ret_1w": null,
-      "ret_1m": null
+      "mispricing_z": -0.5,
+      "rsi_14": 29.5,
+      "ret_1w": -0.0819,
+      "ret_1m": -0.2667
     },
     {
       "symbol": "BTC-USD",
@@ -75,9 +75,22 @@
       "rsi_14": 42.2,
       "ret_1w": -0.0295,
       "ret_1m": -0.0424
+    },
+    {
+      "symbol": "SPCX",
+      "price": 149.25,
+      "last_bar": "2026-12-15T00:00:00+00:00",
+      "trend": "range/transition",
+      "vol_regime": "normal",
+      "ann_vol": 0.5822,
+      "vol_percentile": 0.4,
+      "hurst": 0.425,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 1.69,
+      "rsi_14": 59.7,
+      "ret_1w": 0.1045,
+      "ret_1m": 0.0729
     }
   ],
-  "changes": [
-    "NVDA: downtrend/high -> range/transition/high"
-  ]
+  "changes": []
 }

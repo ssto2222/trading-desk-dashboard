@@ -1,2 +1,1 @@
 time,symbol,side,qty,price,notional,fee,slippage_bps,reason,broker
-2026-12-17T01:48:02+00:00,NVDA,sell,nan,nan,nan,nan,5.0,rebalance +nan% -> +0.0%,paper

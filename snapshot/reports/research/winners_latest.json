@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:03:18Z",
+  "generated_at": "2026-12-17T02:22:02Z",
   "engine": "ai-trading-strategy-agents",
   "settings": {
     "provider": "offline",
@@ -12,33 +12,33 @@
   },
   "strategies": [
     {
-      "id": "82a19a6f0fd2",
+      "id": "bbf604cf3ece",
       "symbol": "NVDA",
-      "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
-      "agent": "mean_reversion_sniper",
+      "name": "Calm-uptrend carry (SMA100) [new risk management]",
+      "agent": "seasonality_miner",
       "rules": {
         "entry_long": "(((close > sma(close,176) and stdev(ret,22) < stdev(ret,176)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,138)",
         "exit_long": "close < sma(close,176) or stdev(ret,22) > stdev(ret,176) * 1.243",
         "entry_short": null,
         "exit_short": null,
-        "stop_loss": null,
+        "stop_loss": 0.12,
         "take_profit": null,
-        "max_hold_bars": null
+        "max_hold_bars": 20
       },
-      "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
+      "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
       "signal_now": "FLAT",
       "metrics": {
-        "sharpe_in_sample": 1.59,
-        "sharpe_out_of_sample": 1.268,
-        "deflated_sharpe": 0.958,
-        "cagr": 0.5777,
-        "max_drawdown": 0.2683,
-        "trades": 21,
-        "win_rate": 0.667,
+        "sharpe_in_sample": 1.548,
+        "sharpe_out_of_sample": 1.336,
+        "deflated_sharpe": 0.942,
+        "cagr": 0.5278,
+        "max_drawdown": 0.2326,
+        "trades": 84,
+        "win_rate": 0.69,
         "walk_forward_positive": 1.0
       },
-      "score": 1.4774,
-      "variants": 48
+      "score": 1.4948,
+      "variants": 47
     }
   ]
 }

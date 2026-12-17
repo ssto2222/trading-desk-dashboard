@@ -30,5 +30,13 @@
     "tested": 2384,
     "winners": 48,
     "status": "ok"
+  },
+  {
+    "id": 5,
+    "started_at": "2026-12-17T02:21:38Z",
+    "finished_at": "2026-12-17T02:22:02Z",
+    "tested": 2805,
+    "winners": 47,
+    "status": "ok"
   }
 ]

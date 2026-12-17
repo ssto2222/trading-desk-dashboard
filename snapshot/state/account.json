@@ -1,12 +1,6 @@
 {
-  "cash": NaN,
-  "positions": {
-    "NVDA": {
-      "qty": NaN,
-      "avg_price": NaN,
-      "last": NaN
-    }
-  },
+  "cash": 100000.0,
+  "positions": {},
   "starting_cash": 100000.0,
   "created": "2026-12-16T08:44:19+00:00",
   "equity_history": [
@@ -215,16 +209,8 @@
       "equity": 100000.0
     },
     {
-      "at": "2026-12-17T01:48:02+00:00",
-      "equity": NaN
-    },
-    {
-      "at": "2026-12-17T02:03:02+00:00",
-      "equity": NaN
-    },
-    {
-      "at": "2026-12-17T02:19:08+00:00",
-      "equity": NaN
+      "at": "2026-12-17T02:21:40+00:00",
+      "equity": 100000.0
     }
   ]
 }
