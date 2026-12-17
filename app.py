@@ -1259,10 +1259,12 @@ if MODE == "live":
     EXPERIMENTS = APP_DIR / "data" / "experiments.json"
     FORWARD_STATE = Path("/workspace/custom-rule-test/mtf-squeeze/forward_state.json")
     SPCX_FORWARD_STATE = Path("/workspace/custom-rule-test/spcx-edge/forward_state.json")
+    CRYPTO4H_FORWARD_STATE = Path("/workspace/custom-rule-test/bybit-trend-exp16/forward_state.json")
 else:
     EXPERIMENTS = SNAPSHOT / "experiments.json"
     FORWARD_STATE = SNAPSHOT / "forward_state.json"
     SPCX_FORWARD_STATE = SNAPSHOT / "spcx_forward_state.json"
+    CRYPTO4H_FORWARD_STATE = SNAPSHOT / "crypto4h_forward_state.json"
 
 EXP_ACTIVE = {"進行中", "監視中"}
 EXP_TONE = {"進行中": "accent", "監視中": "warn", "見送り": "neutral", "完了": "ok", "完了（次段階へ）": "ok"}
@@ -1451,6 +1453,92 @@ def _spcx_forward_box(fs, exp=None) -> None:
                 st.write(trades)
 
 
+def _crypto4h_forward_box(fs, exp=None) -> None:
+    """EXP-17: BTC / ETH 4h トレンド確認順張り（EXP-16 上位2候補）のフォワード監視状態カード。"""
+    exp = exp if isinstance(exp, dict) else {}
+    stt = _s(exp.get("status"), "進行中")
+    due = _s(exp.get("due"), _s(fs.get("end_date")) if isinstance(fs, dict) else "2027-02-12")
+    section("EXP-17 フォワード監視（ライブ）", "BTC / ETH 4h トレンド確認順張り（EXP-16 上位2候補・Exness 前提）")
+    if not isinstance(fs, dict) or not fs:
+        empty("EXP-17 のフォワード監視の状態ファイル（bybit-trend-exp16/forward_state.json）がまだありません。", "🛰️")
+        return
+
+    def _money(v, signed: bool = False) -> str:
+        try:
+            x = float(v)
+        except Exception:
+            return "—"
+        return f"{x:+,.2f}" if signed else f"{x:,.2f}"
+
+    def _f(v, digits: int = 2) -> str:
+        try:
+            return f"{float(v):,.{digits}f}"
+        except Exception:
+            return "—"
+
+    pend_map = {"none": "なし", "enter_long_next_open": "翌足始値でロング新規", "exit_next_open": "翌足始値で決済"}
+    pos_map = {"flat": "なし（フラット）", "long": "ロング"}
+    strats = fs.get("strategies") if isinstance(fs.get("strategies"), dict) else {}
+    for sym, label in (("BTCUSDT", "BTC 4h EMA50/200 LO"), ("ETHUSDT", "ETH 4h ER20>0.30＋Donchian(20/10) LO")):
+        v = strats.get(sym)
+        if not isinstance(v, dict) or not v:
+            empty(f"EXP-17 {sym} の状態がまだありません。", "🛰️")
+            continue
+        ind = v.get("indicators") if isinstance(v.get("indicators"), dict) else {}
+        if sym == "BTCUSDT":
+            ind_v = f"EMA50 {_f(ind.get('ema50'))} / EMA200 {_f(ind.get('ema200'))}"
+            ok = ind.get("trend_ok")
+            ind_s = ("5本前 EMA50 " + _f(ind.get("ema50_5ago")) + " · トレンド条件 " + ("成立" if ok is True else "不成立" if ok is False else "—"))
+        else:
+            ind_v = f"ER20 {_f(ind.get('er20'), 3)}"
+            ind_s = f"Donchian20 高値 {_f(ind.get('donchian20_high_prev'))} · Donchian10 安値 {_f(ind.get('donchian10_low_prev'))}"
+        pos = str(v.get("position") or "").strip().lower()
+        op = v.get("open_position") if isinstance(v.get("open_position"), dict) else None
+        pos_sub = ""
+        if op and pos == "long":
+            pos_sub = (f"建値 {_f(op.get('entry_px'))} · 保有 {_s(op.get('bars_held'), '0')}本"
+                       f" · 含み損益（コスト後） {_pct(op.get('unrealized_net_pct'))}")
+        pend = pend_map.get(str(v.get("pending_action") or "").strip().lower(), _s(v.get("pending_action")))
+        try:
+            stale_s = f"データ経過 {float(v.get('stale_hours')):.1f}時間"
+        except Exception:
+            stale_s = ""
+        try:
+            cost_s = f"片道 {float(v.get('cost_bps_per_side')):.2f}bps"
+        except Exception:
+            cost_s = ""
+        items = [
+            ("最新確定4h足（始値 JST）", _s(v.get("last_bar_open_jst")), f"確定 {_s(v.get('last_bar_close_jst'))} · 終値 {_f(v.get('last_close'))}"),
+            ("指標値", ind_v, ind_s),
+            ("保有ポジション", pos_map.get(pos, _s(v.get("position"))), pos_sub),
+            ("予定シグナル（次足）", pend, "確定足の終値判定 → 次足始値で約定（ペーパー）"),
+            ("フォワード本数", f"{_s(v.get('forward_bars'), '0')} 本", f"読込 {_s(v.get('bars_loaded'), '—')} 本"),
+            ("フォワード取引数", f"{_s(v.get('trade_count'), '0')} 回", f"勝ち {_s(v.get('win_count'), '0')} 回"),
+            ("資産", _money(v.get("equity")), f"初期 {_money(v.get('initial_equity'))}" + (f" · {cost_s}" if cost_s else "")),
+            ("累計損益", _money(v.get("total_pnl"), signed=True),
+             f"リターン {_pct(v.get('total_return_pct'))} · 実現 {_money(v.get('realized_pnl'), signed=True)} / 含み {_money(v.get('unrealized_pnl'), signed=True)}"),
+            ("最大DD", _pct(v.get("max_drawdown_pct")), ""),
+            ("ステータス", stt, "ペーパー監視（注文なし）"),
+        ]
+        cells = "".join(
+            f'<div class="fwd-item"><div class="fwd-l">{esc(x)}</div><div class="fwd-v">{esc(y)}</div>'
+            + (f'<div class="fwd-s">{esc(z)}</div>' if z else "") + "</div>"
+            for x, y, z in items)
+        md(f'<div class="fwd"><div class="fwd-top"><span class="fwd-title">🛰️ EXP-17 · {esc(label)}</span>'
+           f'<span class="pills">{pill(stt, EXP_TONE.get(stt, "neutral"), dot=True)}{pill(f"期限 {due}", "neutral")}</span></div>'
+           f'<div class="fwd-grid">{cells}</div>'
+           f'<div class="fwd-note">ルール: {esc(_s(v.get("rule")))}<br>'
+           f'監視期間 {_s(fs.get("start_date"))} 〜 {_s(fs.get("end_date"))} · 最終チェック {_s(fs.get("checked_at_jst"))}'
+           + (f" · {esc(stale_s)}" if stale_s else "") + "</div></div>")
+        trades = v.get("trades")
+        if isinstance(trades, list) and trades:
+            with st.expander(f"EXP-17 {sym} フォワードの決済済みトレード（{len(trades)}件）"):
+                try:
+                    st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+                except Exception:
+                    st.write(trades)
+
+
 def tab_experiments() -> None:
     md(EXP_CSS)
     doc = read_json(EXPERIMENTS)
@@ -1459,12 +1547,15 @@ def tab_experiments() -> None:
     fs = read_json(FORWARD_STATE)
     fs13 = read_json(SPCX_FORWARD_STATE)
     exp13 = next((e for e in exps if e.get("id") == "EXP-13"), None)
+    fs17 = read_json(CRYPTO4H_FORWARD_STATE)
+    exp17 = next((e for e in exps if e.get("id") == "EXP-17"), None)
 
     section("試行・検証管理", "定型業務以外の新しい試行をまとめて管理")
     if not exps:
         empty("試行・検証の記録はまだありません。", "🧪")
         _forward_box(fs)
         _spcx_forward_box(fs13, exp13)
+        _crypto4h_forward_box(fs17, exp17)
         return
 
     total = len(exps)
@@ -1519,6 +1610,7 @@ def tab_experiments() -> None:
 
     _forward_box(fs)
     _spcx_forward_box(fs13, exp13)
+    _crypto4h_forward_box(fs17, exp17)
 
     section("詳細", "各試行をタップして展開")
     for e in shown:

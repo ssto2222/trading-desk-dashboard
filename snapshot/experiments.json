@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 18:47 JST",
+  "updated_at_jst": "2026-12-17 19:05 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -207,6 +207,19 @@
       "next_action": "オーナー判断待ち。必要なら BTC 4h EMA50/200 LO を参考候補としてフォワード監視するか検討（デスク基準未達のため採用ではない）。",
       "details": "完全因果（足t終値→足t+1始値、切り詰め＋将来価格摂動で先読み不一致0件）。8構成×3銘柄×2時間足=48通り、IS60%/OOS40%。Bybit v5 linear: BTC 2020-03-25〜、ETH 2021-03-15〜、SOL 2021-10-15〜 2026-12-17、欠損・重複0。Exness コスト根拠: 公式スプレッド表 2026-09-03（Standard 往復 BTCUSD 10.00USD / ETHUSD 1.00USD）、実測 TR-MATE・fxforex-uae、Slippage rule（BTCUSD/ETHUSD 許容幅 0〜3×スプレッド）。SOLUSD は現行 Exness 暗号資産一覧に無く ETH の相対スプレッドを代理適用。公式DSR=min(銘柄×時間足内OOS 8試行, 全グリッドOOS 48試行)。",
       "source": "/workspace/custom-rule-test/bybit-trend-exp16/ (report.md, results.csv, summary.json, run_exp16.py, fetch_bybit.py, data/)"
+    },
+    {
+      "id": "EXP-17",
+      "status": "進行中",
+      "name": "BTC / ETH 4h トレンド確認順張り（EXP-16 上位2候補）フォワード監視",
+      "target": "BTCUSDT / ETHUSDT（Bybit linear perp 4h、Exness 取引前提）",
+      "start": "2026-12-17",
+      "due": "2027-02-12",
+      "summary": "EXP-16 の上位2候補 BTC 4h EMA50/200 LO と ETH 4h ER20>0.30＋Donchian(20/10) LO を、パラメータ固定・ノーポジからペーパーでフォワード記録中。EXP-16 OOS（Exness base）: BTC 88取引・Sharpe 0.820・累積 +50.2%・MaxDD 17.8%、ETH 48取引・Sharpe 0.641・累積 +42.1%・MaxDD 38.5%。いずれも公式DSR 0.90 未満（0.636 / 0.540）で採用ではない。",
+      "next_action": "定期実行で forward_watch_crypto4h.py の結果を記録し、2027-02-12 に取引数・Exness コスト後の損益・最大DDを確認して再評価。",
+      "details": "ルール（EXP-16 と同一、足t終値判定→足t+1始値約定）: BTC は close>EMA50>EMA200 かつ EMA50 が5本前より上昇でロング、条件崩れで決済。ETH は ER(20)>0.30 かつ close>直前20本高値でロング、close<直前10本安値で決済。ロングのみ。コスト片道 Exness base BTC 2.11bps / ETH 4.20bps。初期資金 各100,000。フォワード足は始値時刻が 2026-12-17 00:00 JST 以降の確定4h足。データ: Bybit v5 public kline（category=linear, interval=240）直近400本、未確定足・NaN・0以下・重複を除外。検証: EXP-16 保存データで BTC 全228取引・最終資産 15.686250、ETH 全119取引・最終資産 2.150594 が EXP-16 エンジンと完全一致。スワップ: Exness は初期設定でスワップフリー（暗号資産は全て対象）だが、持ち越しが多いと解除されうる。ペーパー/フォワード監視のみで、注文は出さない。",
+      "source": "/workspace/custom-rule-test/bybit-trend-exp16/forward_state.json (script: forward_watch_crypto4h.py, history: forward_history.jsonl, swap: swap_sensitivity.json)",
+      "live_state": "crypto4h_forward_state.json"
     }
   ]
 }
