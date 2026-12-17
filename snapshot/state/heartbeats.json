@@ -6,16 +6,16 @@
     "seconds": 0.0
   },
   "validate": {
-    "at": "2026-12-17T08:21:47+00:00",
+    "at": "2026-12-17T10:21:04+00:00",
     "status": "ok",
-    "summary": "1 approved, 0 rejected of 1 candidates",
-    "seconds": 0.04
+    "summary": "2 approved, 0 rejected of 2 candidates",
+    "seconds": 0.17
   },
   "portfolio": {
-    "at": "2026-12-17T10:09:41+00:00",
+    "at": "2026-12-17T10:21:26+00:00",
     "status": "ok",
-    "summary": "1 independent bets (0 merged), 0 active, gross target 0%",
-    "seconds": 0.05
+    "summary": "2 independent bets (0 merged), 0 active, gross target 0%",
+    "seconds": 0.19
   },
   "risk": {
     "at": "2026-12-17T10:09:41+00:00",
@@ -30,10 +30,10 @@
     "seconds": 0.0
   },
   "scout": {
-    "at": "2026-12-17T09:21:54+00:00",
+    "at": "2026-12-17T10:21:59+00:00",
     "status": "ok",
     "summary": "6 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 0.78
+    "seconds": 0.77
   },
   "research": {
     "at": "2026-12-17T02:22:02+00:00",
