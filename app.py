@@ -1544,11 +1544,12 @@ else:
 REGIME_CSS = """
 <style>
 .rgm-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid rgba(255,255,255,0.07); border-radius:14px; margin: 4px 0 6px; }
-table.rgm { border-collapse:collapse; width:100%; min-width: 820px; font-size:.76rem; }
+table.rgm { border-collapse:collapse; width:100%; min-width: 980px; font-size:.76rem; }
 table.rgm th { text-align:left; color:#8A94AD; font-weight:600; padding:8px 10px; background: rgba(255,255,255,0.04); white-space:nowrap; }
 table.rgm td { padding:8px 10px; border-top:1px solid rgba(255,255,255,0.06); color:#C9D2EA; vertical-align:top; line-height:1.45; }
 table.rgm td.sym { font-weight:700; color:#EEF2FF; white-space:nowrap; }
 table.rgm td.nw { white-space:nowrap; font-variant-numeric: tabular-nums; }
+table.rgm td:last-child { min-width: 190px; }
 table.rgm .sub { color:#8A94AD; font-size:.66rem; margin-top:2px; }
 .rgm-note { color:#8A94AD; font-size:.68rem; margin: 2px 0 8px; line-height:1.5; }
 .rgm-ref { display:inline-block; color:#F5B84B; font-size:.72rem; font-weight:600; border:1px solid rgba(245,184,75,0.4);
