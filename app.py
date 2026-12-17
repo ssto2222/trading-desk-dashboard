@@ -57,10 +57,47 @@ JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
 SYMBOLS = ["NVDA", "SPCX", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F"]
-SYMBOL_DISPLAY = {"GC=F": "GOLDUSD"}
+# 表示用: ティッカーに一般名称を併記する（内部の照合・辞書キー・ソートは元のティッカーのまま）
+SYMBOL_NAMES = {
+    "YM=F": "US30 / ダウ先物",
+    "NQ=F": "NASDAQ100先物",
+    "GC=F": "ゴールド先物",
+    "BTC-USD": "ビットコイン",
+    "BTCUSDT": "ビットコイン",
+    "ETH-USD": "イーサリアム",
+    "ETHUSDT": "イーサリアム",
+    "SOL-USD": "ソラナ",
+    "SOLUSDT": "ソラナ",
+    "SPCX": "SpaceX",
+    "NVDA": "NVIDIA",
+    "USDJPY=X": "ドル円",
+    "USDJPY": "ドル円",
+    "SPY": "S&P500 ETF",
+    "QQQ": "NASDAQ100 ETF",
+    "GLD": "ゴールド ETF",
+    "^DJI": "US30 / ダウ指数",
+    "^NDX": "NASDAQ100指数",
+}
+
+
+def format_symbol(sym: str) -> str:
+    """表示用に 'YM=F (US30 / ダウ先物)' の形にする。未知のティッカーはそのまま返す。"""
+    s = str(sym).strip()
+    name = SYMBOL_NAMES.get(s) or SYMBOL_NAMES.get(s.upper())
+    return f"{s} ({name})" if name else s
+
 
 def disp_sym(s) -> str:
-    return SYMBOL_DISPLAY.get(str(s), str(s)) if s else "—"
+    return format_symbol(s) if s else "—"
+
+
+def format_symbol_col(df: "pd.DataFrame") -> "pd.DataFrame":
+    """DataFrame の銘柄列（symbol / 銘柄）だけを表示用に整形したコピーを返す。"""
+    out = df.copy()
+    for c in ("symbol", "銘柄"):
+        if c in out.columns:
+            out[c] = out[c].map(disp_sym)
+    return out
 AGENT_JA = {
     "chief": "Scope (Chief of Staff)",
     "scout": "Market Scout",
@@ -932,7 +969,7 @@ def tab_overview(d: dict) -> None:
             md(f'<div class="alert warn"><span>🔄</span><div>{esc(txt)}</div></div>')
     held = [s for s in STOCKS_ON_HOLD if s in markets and markets[s].get("price") is None]
     if held:
-        md(f'<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ {esc(" / ".join(held))} は保留中のため価格・RSI が空欄です。</div>')
+        md(f'<div style="color:#8A94AD;font-size:.68rem;margin-top:4px">※ {esc(" / ".join(disp_sym(h) for h in held))} は保留中のため価格・RSI が空欄です。</div>')
 
     regime_reference_panel()
 
@@ -1053,7 +1090,7 @@ def tab_decisions(d: dict) -> None:
     else:
         empty("目標ウェイトはありません（すべてフラット）。", "📊")
     if pf.get("strategies"):
-        st.dataframe(ja_columns(pd.DataFrame(pf["strategies"])), hide_index=True, width="stretch")
+        st.dataframe(format_symbol_col(ja_columns(pd.DataFrame(pf["strategies"]))), hide_index=True, width="stretch")
 
     section("約定 / ジャーナル (Execution Trader)")
     j = d["journal"]
@@ -1072,7 +1109,7 @@ def tab_decisions(d: dict) -> None:
         st.dataframe(jj.iloc[::-1], hide_index=True, width="stretch")
         md(f'<div style="color:#8A94AD;font-size:.68rem">ジャーナル {len(j)} 件（時刻は JST）</div>')
     elif fills:
-        st.dataframe(ja_columns(pd.DataFrame(fills)).rename(columns=JOURNAL_COLS_JA), hide_index=True, width="stretch")
+        st.dataframe(format_symbol_col(ja_columns(pd.DataFrame(fills))).rename(columns=JOURNAL_COLS_JA), hide_index=True, width="stretch")
     else:
         empty("約定はまだありません（ジャーナルなし、約定 0 件）。", "⚡")
     breaks = (d["execution"] or {}).get("reconcile_breaks") or []
@@ -1364,7 +1401,7 @@ def _forward_box(fs) -> None:
     if isinstance(trades, list) and trades:
         with st.expander(f"フォワードの決済済みトレード（{len(trades)}件）"):
             try:
-                st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+                st.dataframe(format_symbol_col(pd.json_normalize(trades)), width="stretch", hide_index=True)
             except Exception:
                 st.write(trades)
 
@@ -1448,7 +1485,7 @@ def _spcx_forward_box(fs, exp=None) -> None:
     if isinstance(trades, list) and trades:
         with st.expander(f"EXP-13 フォワードの決済済みトレード（{len(trades)}件）"):
             try:
-                st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+                st.dataframe(format_symbol_col(pd.json_normalize(trades)), width="stretch", hide_index=True)
             except Exception:
                 st.write(trades)
 
@@ -1482,7 +1519,7 @@ def _crypto4h_forward_box(fs, exp=None) -> None:
     for sym, label in (("BTCUSDT", "BTC 4h EMA50/200 LO"), ("ETHUSDT", "ETH 4h ER20>0.30＋Donchian(20/10) LO")):
         v = strats.get(sym)
         if not isinstance(v, dict) or not v:
-            empty(f"EXP-17 {sym} の状態がまだありません。", "🛰️")
+            empty(f"EXP-17 {disp_sym(sym)} の状態がまだありません。", "🛰️")
             continue
         ind = v.get("indicators") if isinstance(v.get("indicators"), dict) else {}
         if sym == "BTCUSDT":
@@ -1532,9 +1569,9 @@ def _crypto4h_forward_box(fs, exp=None) -> None:
            + (f" · {esc(stale_s)}" if stale_s else "") + "</div></div>")
         trades = v.get("trades")
         if isinstance(trades, list) and trades:
-            with st.expander(f"EXP-17 {sym} フォワードの決済済みトレード（{len(trades)}件）"):
+            with st.expander(f"EXP-17 {disp_sym(sym)} フォワードの決済済みトレード（{len(trades)}件）"):
                 try:
-                    st.dataframe(pd.json_normalize(trades), width="stretch", hide_index=True)
+                    st.dataframe(format_symbol_col(pd.json_normalize(trades)), width="stretch", hide_index=True)
                 except Exception:
                     st.write(trades)
 
@@ -1671,7 +1708,7 @@ def regime_reference_panel() -> None:
     for r in rows:
         if not isinstance(r, dict):
             continue
-        name = _s(r.get("display"), _s(r.get("symbol")))
+        name = disp_sym(r.get("symbol")) if r.get("symbol") else _s(r.get("display"))
         if not r.get("ok"):
             body.append(f'<tr><td class="sym">{esc(name)}</td><td colspan="5" style="color:#F08A8A">取得エラー: {esc(_s(r.get("error")))}</td></tr>')
             continue
