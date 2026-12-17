@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 19:05 JST",
+  "updated_at_jst": "2026-12-17 20:30 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -220,6 +220,18 @@
       "details": "ルール（EXP-16 と同一、足t終値判定→足t+1始値約定）: BTC は close>EMA50>EMA200 かつ EMA50 が5本前より上昇でロング、条件崩れで決済。ETH は ER(20)>0.30 かつ close>直前20本高値でロング、close<直前10本安値で決済。ロングのみ。コスト片道 Exness base BTC 2.11bps / ETH 4.20bps。初期資金 各100,000。フォワード足は始値時刻が 2026-12-17 00:00 JST 以降の確定4h足。データ: Bybit v5 public kline（category=linear, interval=240）直近400本、未確定足・NaN・0以下・重複を除外。検証: EXP-16 保存データで BTC 全228取引・最終資産 15.686250、ETH 全119取引・最終資産 2.150594 が EXP-16 エンジンと完全一致。スワップ: Exness は初期設定でスワップフリー（暗号資産は全て対象）だが、持ち越しが多いと解除されうる。ペーパー/フォワード監視のみで、注文は出さない。",
       "source": "/workspace/custom-rule-test/bybit-trend-exp16/forward_state.json (script: forward_watch_crypto4h.py, history: forward_history.jsonl, swap: swap_sensitivity.json)",
       "live_state": "crypto4h_forward_state.json"
+    },
+    {
+      "id": "EXP-18",
+      "status": "見送り",
+      "name": "1h EMA20確定→1hピンバー→短期足(5m/15m)タイミングエントリー（4銘柄）",
+      "target": "BTCUSDT / ETHUSDT（Bybit linear perp）、ゴールド GC=F・USDJPY=X（yfinance）",
+      "start": "2026-12-17",
+      "due": "2026-12-17",
+      "summary": "1,344設定（×コスト3水準＝4,032評価）をリークなしで検証。デスク基準（取引数>=20・OOS Sharpe>=0.5・stress>=0・公式DSR>=0.90）クリアは0件、公式DSR最大0.517（BTC 5m cross/ピンバーk1.5/L+S/pinbar_break/2R・48h：67取引・OOS Sharpe 1.684・stress 1.313・MaxDD 7.2%）。ピンバー条件と短期足ブレイク（特に5m）はベースライン比で改善するが、base コストで全期間Sharpe>0は230/1,344件にとどまり、統計的に有意なエッジは確認できず見送り。",
+      "next_action": "採用・フォワードなし。改善余地を探るなら BTC 5m pinbar_break 系と ETH 5m ltf_pullback＋EMA20トレール系を、データ延長（5m 2年以上）後に事前固定パラメータで再検証。GC=F/USDJPY は5m/15mが約70〜84日しかなく判断保留。",
+      "details": "ルール: 1h足t-1で陽線/陰線のEMA20確定（cross=上抜け/下抜け確定、above=EMA20上かつEMA上向き）→1h足tがピンバー（逆側ヒゲ>=k×実体かつ>=レンジ55%、反対ヒゲ<=30%、終値がEMA20の順方向、k=1.5/2.0、比較用にピンバーなし）→t確定後3時間以内に短期足でエントリー（immediate=t+1始値、pinbar_break=短期足終値でピンバー高安ブレイク、ltf_pullback=短期EMA20付近タッチ後の順方向足で直前高安更新、いずれも次足始値約定）。SL=ピンバー安値/高値（0.5×ATR1hフロア）、決済=2R/24h・2R/48h・3R/48h・EMA20トレール、同一足はSL優先。方向 L+S/Long-only。コスト片道 base BTC 2.11/ETH 4.20/GC 2.0/USDJPY 1.0bps、stress 2倍。50/50時系列IS/OOS、公式DSRは atsa.backtest.metrics.deflated_sharpe＋effective_trials（銘柄×執行TF別、有効試行11〜37）。コスト別: OOS Sharpe>=0.5 は 0bps 446件→base 225件→stress 113件。A/B: ピンバーk1.5はピンバーなし比で全期間Sharpe中央値+0.61（base、改善62.9%）だが取引数は約27%に減少。短期足 pinbar_break は即時エントリー比で 5m +0.74（改善79.2%）・15m +0.61、ltf_pullback は 5m +0.42・15m +0.21。データ: Bybit 1h 2021-03-15〜（50,483本）、15m 約2年（72,960本）、5m 約1年（109,440本）。GC=F 1h 13,710本（約2.4年）・15m 4,482本・5m 13,410本（約70日）、USDJPY 1h 17,154本（約2.8年）・15m 5,613本・5m 16,827本（約84日）。重複0・NaN0・昇順・未確定足除外、1hセットアップの因果性テスト不一致0。",
+      "source": "/workspace/custom-rule-test/ema20-pinbar-mtf-exp18/summary.json (scripts: fetch_data.py, run_exp18.py, results: results.csv, report.md)"
     }
   ]
 }
