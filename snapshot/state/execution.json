@@ -1,7 +1,20 @@
 {
-  "at": "2026-12-17T01:33:01+00:00",
-  "equity": 100000.0,
-  "fills": [],
+  "at": "2026-12-17T01:48:02+00:00",
+  "equity": NaN,
+  "fills": [
+    {
+      "time": "2026-12-17T01:48:02+00:00",
+      "symbol": "NVDA",
+      "side": "sell",
+      "qty": NaN,
+      "price": NaN,
+      "notional": NaN,
+      "fee": NaN,
+      "slippage_bps": 5.0,
+      "reason": "rebalance +nan% -> +0.0%",
+      "broker": "paper"
+    }
+  ],
   "positions": {},
   "reconcile_breaks": []
 }
