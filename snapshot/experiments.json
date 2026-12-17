@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 17:45 JST",
+  "updated_at_jst": "2026-12-17 18:08 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -183,6 +183,18 @@
       "next_action": "単独の局面判定・転換判定での採用は見送り。NVDA 1d Supertrend退避（DSR 0.739）とETH 4h CUSUMドテン（DSR 0.577）は基準未達のため参考記録のみ。",
       "details": "完全因果: 足tの確定終値で判定し、足t+1の始値で約定（将来バー改変の摂動テストで過去判定が不変であることを確認）。各系列を時系列60/40でIS/OOS分割、ウォームアップ120本。コストは片道15bps（1.5x）と30bps（3x）。基準戦略: 純粋TF=SMA50 L+S、純粋MR=Zスコア(20)±2逆張り・0回帰決済、参考にSMA50ロングオンリーとB&H。Part A指標: ADX(14)（<20 / <25）、CHOP(14)（>61.8 / <38.2）、Kaufman ER(20)（過去250本の30%/70%分位）、Lo-MacKinlay VR（窓60, q=5、0.9/1.1）、BB幅100本分位＋Keltnerスクイーズ、MA20クロス回数（過去20本、>=4 / <=1）。各指標で①トレンド局面のみTF、②トレンドレス局面のみMR、③局面切替TF+MRを検証。Part B: Donchian20構造ブレイク、Supertrend(10,3)、オンラインCUSUM（標準化リターン、k=0.5、h=4）、MA20傾き反転＋MACDヒストグラム転換、RSI/Zスコア過熱＋2本反転確認。各シグナルでドテンL+Sとロングオンリー退避を検証。転換品質は方向が変わった初回イベントのみで集計。DSRはBailey & Lopez de Prado方式、主判定は同一系列の全35構成を試行集合とし、全770構成を試行集合としたグローバルDSRも併記（いずれも合格0件）。データ: 日足はYahoo chart API（yfinanceと同一ソース）、2005-01-03以降、配当・分割調整済み。CL=Fは2020-04-20のマイナス価格を含む2行を除外。未確定の当日足は除外。SPCXは129本と短くウォームアップ後の評価期間がほぼ無いため参考枠。ランキングはIS Sharpeで構成を選びOOSで評価（OOS最良の事後値も併記）。",
       "source": "/workspace/custom-rule-test/regime-detection/ (fetch_data.py, common.py, study.py, analyze.py, excess.py, partc.py, results.json, strategy_results.csv, partA_separation.csv, partB_reversal_quality.csv, partB_quality_excess.csv, partC_symbol_table.csv, data/)"
+    },
+    {
+      "id": "EXP-15",
+      "status": "完了",
+      "name": "トレンド入り確認＋順張り戦略の系統検証（294通り）",
+      "target": "デスク4銘柄（NVDA/BTC/ETH/GC=F）＋参考3銘柄（AMD/QQQ/GLD）・1d",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "厳格ゲート（OOS 20取引以上・1.5x Sharpe 0.5以上・3x>0・公式DSR 0.90以上）の全合格は0/294件（最大公式DSR 0.627、Validator送りなし）。デスク方式の全期間DSRのみなら6件が0.90以上。デスク銘柄の上位ニアミスは BTC-USD SMA50 pos+slope（OOS 23取引・1.5x 0.984・3x 0.911・MaxDD 28.4%・デスクDSR 1.000/銘柄内OOS 0.775）と ETH-USD [LS] ADX>20 DI cross（OOS 34取引・1.5x 1.025・3x 0.963・MaxDD 49.7%）。",
+      "next_action": "必要なら BTC-USD SMA50 pos+slope をデスク標準DSLで単体検証またはフォワード監視候補として検討。",
+      "details": "Strategy Researcher による完全因果検証（足t終値→足t+1始値、先読み不一致0件、42構成/銘柄×7銘柄=294通り）。DSRはデスク全期間・銘柄内OOS(42試行)・全体OOS(294試行)の3種最小値を公式採用。デスク銘柄ニアミス: BTC SMA50 pos+slope (1.5x 0.984), ETH ADX>20 DI cross (1.5x 1.025, DI系はDSL未対応), NVDA SMA100 pos+slope+VolRank<0.8 (1.5x 0.739, 既存bbf604cf3eceと類似)。GC=Fは取引数不足。参考銘柄ニアミス: AMD Supertrend(10,2) (21取引, 1.5x 1.016), QQQ Supertrend(10,2) (23取引, 1.5x 0.771)。",
+      "source": "/workspace/custom-rule-test/trend-following-exp15/ (report.md, results.csv, summary.json, run_exp15.py)"
     }
   ]
 }
