@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-17 11:00 JST",
+  "updated_at_jst": "2026-12-17 12:45 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -98,6 +98,18 @@
       "details": "ルール: 日足SMA50（確定日足のみ）＋ ATRスクイーズ（直近100本分位25%以下、直近5本内）＋ 20本ブレイク／反対10本ドンチャン決済・SL 5%。コスト1倍・1.5倍を並行記録。ルーティン: ETH 4h MTF Squeeze Forward Watch。",
       "source": "/workspace/custom-rule-test/mtf-squeeze/forward_state.json",
       "live_state": "forward_state.json"
+    },
+    {
+      "id": "EXP-08",
+      "status": "進行中",
+      "name": "新規上場株（IPO）・ミームコインの初期値上がりスキャン＆取引所/DEX分析",
+      "target": "米国新規上場株（直近IPO）/ 新規ローンチのミームコイン（Solana・Base・Ethereum・BSC等）",
+      "start": "2026-12-17",
+      "due": null,
+      "summary": "初回スキャン（2026-12-17 12:40:25 JST、実行 40.14秒・ピークメモリ 131.2MB）。IPO 26銘柄（NASDAQ 23件、NYSE 2件、NYSE American 1件）: 初日終値比で上昇を維持 7/26、上場後高値から20%超下落 15/26。初日始値比の5日以内最高値上昇率（中央値） 7.51%、初日終値比リターン中央値 -8.26%、最新終値の高値比中央値 -28.69%。上位: AMRO(NASDAQ) +110.73%、WWB(NASDAQ) +85.23%、IAM(NASDAQ) +54.8%、SPCX(NASDAQ) +50.43%。ミームコイン 21件（チェーン: ethereum 6、solana 10、bsc 3、robinhood 1、base 1／DEX: uniswap 8、pumpswap 9、raydium 1、metric 1、pancakeswap 2）: 24hプラス 15・マイナス 6、CEXティッカー一致 7件・DEXのみ 14件（ティッカー一致は別トークンの可能性あり）。",
+      "next_action": "定期スナップショット（history.jsonl）を貯めて、検出後 +6h / +24h / +7d の実際のリターンを計測する（低負荷・スクリプトのみ）。",
+      "details": "IPO: Nasdaq IPOカレンダーAPI（2026-06〜12のpriced）から直近180日の事業会社IPO（SPAC・ユニットを除外、Yahoo業種 'Shell Companies' も除外）の新しい順25銘柄＋SPCX（2026-06-12上場、NASDAQ）。日足はyfinance、NaN行は除外。指標: 初日始値→終値%、初日始値比の5日/20日以内最高値上昇率、上場後高値からの最大下落率、最新終値の高値比、初日終値比リターン、平均売買代金。ミームコイン: 候補はDexScreener（token-boosts/token-profiles）とGeckoTerminal（new_pools/trending_pools: solana/base/eth/bsc）、指標はDexScreener tokens API。フィルター: 流動性 >= $30,000、24h出来高 >= $50,000、ペア経過 <= 14日。CEX確認: Binance・Bybit・OKX・Gate・MEXC の公開USDT現物シンボル一覧とティッカー照合。ペーパー/調査のみ。",
+      "source": "/workspace/custom-rule-test/early-surge/ (scan_early_surge.py, latest_scan.json, history.jsonl)"
     }
   ]
 }
