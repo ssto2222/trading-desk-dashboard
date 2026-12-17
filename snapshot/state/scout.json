@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17T05:21:46+00:00",
+  "at": "2026-12-17T06:23:26+00:00",
   "markets": [
     {
       "symbol": "NVDA",
@@ -18,63 +18,63 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 45025.070312,
+      "price": 44960.730469,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9717,
+      "ann_vol": 0.9708,
       "vol_percentile": 0.9,
       "hurst": 0.536,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.31,
-      "rsi_14": 30.3,
-      "ret_1w": -0.0406,
-      "ret_1m": -0.2543
+      "mispricing_z": 0.29,
+      "rsi_14": 30.1,
+      "ret_1w": -0.042,
+      "ret_1m": -0.2553
     },
     {
       "symbol": "ETH-USD",
-      "price": 1397.530029,
+      "price": 1401.369995,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.7963,
+      "ann_vol": 0.7978,
       "vol_percentile": 0.62,
       "hurst": 0.578,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 0.99,
-      "rsi_14": 33.0,
-      "ret_1w": -0.0353,
-      "ret_1m": -0.1734
+      "mispricing_z": 1.02,
+      "rsi_14": 33.5,
+      "ret_1w": -0.0326,
+      "ret_1m": -0.1712
     },
     {
       "symbol": "SOL-USD",
-      "price": 55.509998,
+      "price": 55.669998,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9116,
+      "ann_vol": 0.9131,
       "vol_percentile": 0.5,
       "hurst": 0.516,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 0.54,
-      "rsi_14": 30.6,
-      "ret_1w": -0.0308,
-      "ret_1m": -0.2114
+      "mispricing_z": 0.56,
+      "rsi_14": 31.1,
+      "ret_1w": -0.028,
+      "ret_1m": -0.2092
     },
     {
       "symbol": "GC=F",
-      "price": 3696.5,
+      "price": 3697.300049,
       "last_bar": "2026-12-17T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.3242,
+      "ann_vol": 0.3244,
       "vol_percentile": 0.96,
       "hurst": 0.496,
       "character": "near random walk (edges are thin)",
       "mispricing_z": 0.53,
-      "rsi_14": 44.1,
-      "ret_1w": -0.0132,
-      "ret_1m": -0.0434
+      "rsi_14": 44.2,
+      "ret_1w": -0.0129,
+      "ret_1m": -0.0432
     },
     {
       "symbol": "SPCX",
