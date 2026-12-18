@@ -56,8 +56,8 @@ else:
 JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
-# 現行デスク銘柄（日足 desk.yaml の markets.symbols）。2026-12-18: 旧 NVDA 等の残存カードを表示しないための基準。
-CURRENT_SYMBOLS_FALLBACK = ["YM=F", "NQ=F", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "SPCX"]
+# 現行デスク銘柄（日足 desk.yaml の markets.symbols）。2026-12-18: 旧 NVDA 等の残存カードを表示しないための基準。2026-12-18: USDJPY=X / EURUSD=X を追加。
+CURRENT_SYMBOLS_FALLBACK = ["YM=F", "NQ=F", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "SPCX", "USDJPY=X", "EURUSD=X"]
 
 
 def load_current_symbols() -> list[str]:
@@ -95,6 +95,8 @@ SYMBOL_NAMES = {
     "SPCX": "SpaceX",
     "NVDA": "NVIDIA",
     "USDJPY=X": "ドル円",
+    "EURUSD=X": "ユーロドル",
+    "EURUSD": "ユーロドル",
     "USDJPY": "ドル円",
     "SPY": "S&P500 ETF",
     "QQQ": "NASDAQ100 ETF",

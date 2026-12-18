@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-18 12:33:51 JST",
+  "updated_at_jst": "2026-12-18 12:50:04 JST",
   "purpose": "相場観の参考指標（売買ルールではありません）",
   "source": "Yahoo chart API 日足（最新確定足）",
   "method": "EXP-14 因果定義: ER(20) は過去250本(最低100本)の30/70%分位で分類、CUSUM(60,0.5,4.0)、Donchian(20) は前日までの20日高値/安値",
@@ -305,8 +305,94 @@
         "note": "履歴短（参考）"
       },
       "comment": "トレンドレス（レンジ）寄り（履歴短・参考程度）。参考指標"
+    },
+    {
+      "symbol": "USDJPY=X",
+      "display": "USDJPY=X",
+      "ok": true,
+      "bar_date": "2026-12-17",
+      "close": 162.144,
+      "bars": 5696,
+      "dropped_forming_bars": 1,
+      "short_history": false,
+      "er20": {
+        "value": 0.447,
+        "q30": 0.125,
+        "q70": 0.321,
+        "quantile_window": 250,
+        "quantile_min_periods": 100,
+        "state": 1,
+        "label": "トレンド傾向"
+      },
+      "cusum": {
+        "params": "w=60, k=0.5, h=4.0（EXP-14）",
+        "events_total": 75,
+        "direction": -1,
+        "direction_label": "下落",
+        "last_event_date": "2026-09-04",
+        "bars_since_event": 74,
+        "last_reversal_date": "2026-01-26",
+        "bars_since_reversal": 233,
+        "reversal_direction_label": "下落"
+      },
+      "donchian20": {
+        "state": 0,
+        "state_label": "レンジ内",
+        "upper_20": 162.19,
+        "lower_20": 158.545,
+        "last_break_date": "2026-12-02",
+        "last_break_label": "上抜け",
+        "bars_since_break": 11,
+        "structure_direction_label": "上向き",
+        "last_structure_change_date": "2026-12-02",
+        "bars_since_structure_change": 11
+      },
+      "comment": "トレンド強め・CUSUM と Donchian の向きが不一致。参考指標"
+    },
+    {
+      "symbol": "EURUSD=X",
+      "display": "EURUSD=X",
+      "ok": true,
+      "bar_date": "2026-12-17",
+      "close": 1.0672,
+      "bars": 5696,
+      "dropped_forming_bars": 1,
+      "short_history": false,
+      "er20": {
+        "value": 0.442,
+        "q30": 0.161,
+        "q70": 0.354,
+        "quantile_window": 250,
+        "quantile_min_periods": 100,
+        "state": 1,
+        "label": "トレンド傾向"
+      },
+      "cusum": {
+        "params": "w=60, k=0.5, h=4.0（EXP-14）",
+        "events_total": 54,
+        "direction": -1,
+        "direction_label": "下落",
+        "last_event_date": "2026-10-02",
+        "bars_since_event": 54,
+        "last_reversal_date": "2026-02-03",
+        "bars_since_reversal": 227,
+        "reversal_direction_label": "下落"
+      },
+      "donchian20": {
+        "state": -1,
+        "state_label": "下抜け（弱気転換）",
+        "upper_20": 1.1012,
+        "lower_20": 1.0673,
+        "last_break_date": "2026-12-17",
+        "last_break_label": "下抜け",
+        "bars_since_break": 0,
+        "structure_direction_label": "下向き",
+        "last_structure_change_date": "2026-09-17",
+        "bars_since_structure_change": 65
+      },
+      "comment": "トレンド強め・下落方向で一致・直近足で Donchian 下抜け。参考指標"
     }
   ],
-  "ok_count": 7,
-  "elapsed_sec": 0.3
+  "ok_count": 9,
+  "elapsed_sec": 0.5
 }
