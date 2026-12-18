@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-18T02:15:34Z",
+  "engine": "ai-trading-strategy-agents",
+  "settings": {
+    "provider": "offline",
+    "model": "quant-templates-v1",
+    "source": "yahoo",
+    "interval": "1d",
+    "fee_bps": 5.0,
+    "slippage_bps": 5.0,
+    "oos_fraction": 0.3
+  },
+  "strategies": [
+    {
+      "id": "6909ae683cac",
+      "symbol": "NQ=F",
+      "name": "Calm-uptrend carry (SMA100) [new risk management]",
+      "agent": "fair_value_arbitrageur",
+      "rules": {
+        "entry_long": "(close > sma(close,174) and stdev(ret,20) < stdev(ret,174)) and close > sma(close,226)",
+        "exit_long": "close < sma(close,174) or stdev(ret,20) > stdev(ret,174) * 1.375",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": 0.08,
+        "take_profit": null,
+        "max_hold_bars": 40
+      },
+      "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 1.072,
+        "sharpe_out_of_sample": 1.169,
+        "deflated_sharpe": 0.915,
+        "cagr": 0.1544,
+        "max_drawdown": 0.1421,
+        "trades": 49,
+        "win_rate": 0.653,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.0276,
+      "variants": 31
+    }
+  ]
+}

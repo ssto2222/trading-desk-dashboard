@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-18T01:53:05+00:00",
+  "at": "2026-12-18T02:30:14+00:00",
   "equity": 100000.0,
   "peak": 100000.0,
   "drawdown": 0.0,
   "throttle": 1.0,
   "day_pnl": 0.0,
   "current": {
-    "BTC-USD": 0.0
+    "NQ=F": 0.0
   },
   "requested": {
-    "BTC-USD": 0.0
+    "NQ=F": 0.0
   },
   "approved": {
-    "BTC-USD": 0.0
+    "NQ=F": 0.0
   },
   "flags": [],
   "killed": false
