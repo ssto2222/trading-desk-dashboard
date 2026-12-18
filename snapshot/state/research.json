@@ -30,6 +30,28 @@
       "score": 1.0276,
       "sr_per_period": 0.06941394183757041,
       "n_obs": 2530
+    },
+    {
+      "id": "ed4a8c467b71",
+      "symbol": "BTC-USD",
+      "name": "SMA50 pos+slope",
+      "agent": "strategy_researcher",
+      "spec": {
+        "name": "SMA50 pos+slope",
+        "thesis": "Trend-following: enter when close is above SMA50 and SMA50 is rising over 10 bars (trend confirmed), exit when close falls below SMA50. EXP-15 daily candidate.",
+        "agent": "strategy_researcher",
+        "generation": 1,
+        "entry_long": "close > sma(close,50) and rising(sma(close,50),10)",
+        "exit_long": "close < sma(close,50)"
+      },
+      "thesis": "Trend-following: enter when close is above SMA50 and SMA50 is rising over 10 bars (trend confirmed), exit when close falls below SMA50. EXP-15 daily candidate.",
+      "sharpe_is": 1.476,
+      "sharpe_oos": 1.301,
+      "dsr": 1.0,
+      "trades": 64,
+      "score": 1.332,
+      "sr_per_period": 0.07398393092068074,
+      "n_obs": 3943
     }
   ]
 }
