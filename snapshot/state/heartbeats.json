@@ -30,10 +30,10 @@
     "seconds": 0.02
   },
   "scout": {
-    "at": "2026-12-18T12:19:47+00:00",
+    "at": "2026-12-18T13:18:32+00:00",
     "status": "ok",
     "summary": "9 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 0.51
+    "seconds": 0.63
   },
   "research": {
     "at": "2026-12-18T02:15:34+00:00",
