@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-18 08:20 JST",
+ "updated_at_jst": "2026-12-18 09:32 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -215,7 +215,7 @@
    "target": "BTCUSDT / ETHUSDT（Bybit linear perp 4h、Exness 取引前提）",
    "start": "2026-12-17",
    "due": "2027-02-12",
-   "summary": "EXP-16 の上位2候補 BTC 4h EMA50/200 LO と ETH 4h ER20>0.30＋Donchian(20/10) LO を、パラメータ固定・ノーポジからペーパーでフォワード記録中。EXP-16 OOS（Exness base）: BTC 88取引・Sharpe 0.820・累積 +50.2%・MaxDD 17.8%、ETH 48取引・Sharpe 0.641・累積 +42.1%・MaxDD 38.5%。いずれも公式DSR 0.90 未満（0.636 / 0.540）で採用ではない。",
+   "summary": "EXP-16 の上位2候補 BTC 4h EMA50/200 LO と ETH 4h ER20>0.30＋Donchian(20/10) LO を、パラメータ固定・ノーポジからペーパーでフォワード記録中。週次確認（2026-12-18 09:32 JST）時点: 最新確定4h足 2026-12-18 05:00 JST 始値（2026-12-18 09:00 JST 確定）。BTC 終値 44,820.10、EMA50 46,443.11 / EMA200 54,801.27（5本前 EMA50 46,669.02）、トレンド条件 不成立、ポジション フラット、取引 0回、累計損益 +0.00、最大DD 0.00%。ETH 終値 1,437.01、ER20 0.0423、Donchian20 高値 1,508.07 / Donchian10 安値 1,303.38、ポジション フラット、取引 0回、累計損益 +0.00、最大DD 0.00%。EXP-16 OOS（Exness base）: BTC 88取引・Sharpe 0.820・累積 +50.2%・MaxDD 17.8%、ETH 48取引・Sharpe 0.641・累積 +42.1%・MaxDD 38.5%。いずれも公式DSR 0.90 未満（0.636 / 0.540）で採用ではない。",
    "next_action": "定期実行で forward_watch_crypto4h.py の結果を記録し、2027-02-12 に取引数・Exness コスト後の損益・最大DDを確認して再評価。",
    "details": "ルール（EXP-16 と同一、足t終値判定→足t+1始値約定）: BTC は close>EMA50>EMA200 かつ EMA50 が5本前より上昇でロング、条件崩れで決済。ETH は ER(20)>0.30 かつ close>直前20本高値でロング、close<直前10本安値で決済。ロングのみ。コスト片道 Exness base BTC 2.11bps / ETH 4.20bps。初期資金 各100,000。フォワード足は始値時刻が 2026-12-17 00:00 JST 以降の確定4h足。データ: Bybit v5 public kline（category=linear, interval=240）直近400本、未確定足・NaN・0以下・重複を除外。検証: EXP-16 保存データで BTC 全228取引・最終資産 15.686250、ETH 全119取引・最終資産 2.150594 が EXP-16 エンジンと完全一致。スワップ: Exness は初期設定でスワップフリー（暗号資産は全て対象）だが、持ち越しが多いと解除されうる。ペーパー/フォワード監視のみで、注文は出さない。",
    "source": "/workspace/custom-rule-test/bybit-trend-exp16/forward_state.json (script: forward_watch_crypto4h.py, history: forward_history.jsonl, swap: swap_sensitivity.json)",
