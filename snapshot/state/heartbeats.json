@@ -12,28 +12,28 @@
     "seconds": 0.1
   },
   "portfolio": {
-    "at": "2026-12-18T10:49:44+00:00",
+    "at": "2026-12-18T11:46:42+00:00",
     "status": "ok",
     "summary": "2 independent bets (0 merged), 0 active, gross target 0%",
-    "seconds": 0.09
+    "seconds": 0.06
   },
   "risk": {
-    "at": "2026-12-18T10:49:44+00:00",
+    "at": "2026-12-18T11:46:42+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
     "seconds": 0.03
   },
   "execute": {
-    "at": "2026-12-18T10:49:44+00:00",
+    "at": "2026-12-18T11:46:42+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
-    "seconds": 0.02
+    "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-18T10:17:14+00:00",
-    "status": "ok",
-    "summary": "9 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 1.05
+    "at": "2026-12-18T11:19:51+00:00",
+    "status": "error",
+    "summary": "ValueError: Yahoo returned no data for GC=F",
+    "seconds": 11.12
   },
   "research": {
     "at": "2026-12-18T02:15:34+00:00",

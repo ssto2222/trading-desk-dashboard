@@ -33,3 +33,4 @@
 {"at": "2026-12-18T02:15:34+00:00", "agent": "research", "kind": "hunt_done", "message": "3279 tested, 31 passed, 1 sent to Validator"}
 {"at": "2026-12-18T03:49:41+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
 {"at": "2026-12-18T03:49:44+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 327110)"}
+{"at": "2026-12-18T11:19:51+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for GC=F"}
