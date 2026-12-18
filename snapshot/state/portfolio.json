@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T09:49:44+00:00",
+  "at": "2026-12-18T10:49:44+00:00",
   "strategies": [
     {
       "id": "ed4a8c467b71",
@@ -7,7 +7,7 @@
       "name": "SMA50 pos+slope",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.2645
+      "ann_vol": 0.264
     },
     {
       "id": "6909ae683cac",
@@ -15,7 +15,7 @@
       "name": "Calm-uptrend carry (SMA100) [new risk management]",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.1563
+      "ann_vol": 0.1551
     }
   ],
   "merged": [],
@@ -24,6 +24,6 @@
     "NQ=F": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.1388,
-  "scale": 0.864
+  "portfolio_vol_unscaled": 0.1386,
+  "scale": 0.866
 }
