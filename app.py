@@ -56,7 +56,31 @@ else:
 JST = timezone(timedelta(hours=9))
 REFRESH_SEC = 60
 
-SYMBOLS = ["NVDA", "SPCX", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F"]
+# 現行デスク銘柄（日足 desk.yaml の markets.symbols）。2026-12-18: 旧 NVDA 等の残存カードを表示しないための基準。
+CURRENT_SYMBOLS_FALLBACK = ["YM=F", "NQ=F", "BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "SPCX"]
+
+
+def load_current_symbols() -> list[str]:
+    """現行デスク銘柄リスト。ライブ時は desk.yaml の markets.symbols（読むだけ）、
+    スナップショット時（Community Cloud）は固定のフォールバックを使う。"""
+    if MODE == "live":
+        try:
+            cfg = yaml.safe_load((DESK_ROOT / "desk.yaml").read_text()) or {}
+            syms = (cfg.get("markets") or {}).get("symbols") or []
+            syms = [str(x) for x in syms if x]
+            if syms:
+                return syms
+        except Exception:
+            pass
+    return list(CURRENT_SYMBOLS_FALLBACK)
+
+
+CURRENT_SYMBOLS = load_current_symbols()
+SYMBOLS = list(CURRENT_SYMBOLS)
+
+
+def in_current_universe(sym) -> bool:
+    return str(sym) in CURRENT_SYMBOLS
 # 表示用: ティッカーに一般名称を併記する（内部の照合・辞書キー・ソートは元のティッカーのまま）
 SYMBOL_NAMES = {
     "YM=F": "US30 / ダウ先物",
@@ -468,7 +492,7 @@ AGENT_STYLE = {
 AGENT_BY_KEY = {"chief": "Scope", "scout": "Market Scout", "research": "Strategy Researcher",
                 "validate": "Validator", "portfolio": "Portfolio Manager", "risk": "Risk Officer",
                 "execute": "Execution Trader", "supervisor": "デスク本体 (supervisor)"}
-STOCKS_ON_HOLD: set[str] = set()  # 2026-12-17: NVDA の保留を解除（Yahoo の NaN 行を除外する修正済み）
+STOCKS_ON_HOLD: set[str] = set()
 
 
 def esc(v) -> str:
@@ -956,11 +980,11 @@ def tab_overview(d: dict) -> None:
         empty("資産履歴が1点のみのため、グラフはまだ描けません。", "📈")
 
     scout = d["scout"]
-    markets = {m.get("symbol"): m for m in (scout.get("markets") or [])}
+    # 現行デスク銘柄以外（旧 NVDA など）の残存データはカードに出さない
+    markets = {m.get("symbol"): m for m in (scout.get("markets") or []) if in_current_universe(m.get("symbol"))}
     changes = scout.get("changes") or []
     section("銘柄別レジーム", f"Market Scout {to_jst(scout.get('at'))} JST")
-    order = ["BTC-USD", "ETH-USD", "SOL-USD", "GC=F", "NVDA", "SPCX"]
-    order += [s for s in markets if s not in order]
+    order = list(CURRENT_SYMBOLS)
     md('<div class="rg-grid">' + "".join(regime_card(s, markets.get(s)) for s in order) + "</div>")
     md(f'<div style="color:#8A94AD;font-size:.7rem;margin-top:6px">レジーム変化: {len(changes)} 件</div>')
     if changes:
@@ -1694,6 +1718,9 @@ def regime_reference_panel() -> None:
     md('<div class="rgm-ref">※参考指標（売買ルールではありません）</div>')
     doc = read_json(REGIME_SNAPSHOT)
     rows = doc.get("symbols") if isinstance(doc, dict) else None
+    if isinstance(rows, list):
+        # 現行デスク銘柄以外（旧 NVDA など）の残存行は表示しない
+        rows = [r for r in rows if not isinstance(r, dict) or in_current_universe(r.get("symbol"))]
     if not isinstance(rows, list) or not rows:
         empty("参考レジーム指標のスナップショット（regime_snapshot.json）がまだありません。", "🧭")
         return
