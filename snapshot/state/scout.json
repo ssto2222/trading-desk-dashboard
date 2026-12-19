@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T02:22:41+00:00",
+  "at": "2026-12-19T03:22:43+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -33,48 +33,48 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 46228.679688,
+      "price": 46912.691406,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9915,
+      "ann_vol": 1.0065,
       "vol_percentile": 0.92,
-      "hurst": 0.541,
+      "hurst": 0.54,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 1.12,
-      "rsi_14": 35.1,
-      "ret_1w": -0.0285,
-      "ret_1m": -0.2278
+      "mispricing_z": 1.31,
+      "rsi_14": 37.2,
+      "ret_1w": -0.0141,
+      "ret_1m": -0.2164
     },
     {
       "symbol": "ETH-USD",
-      "price": 1545.599976,
+      "price": 1555.630005,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9108,
-      "vol_percentile": 0.74,
+      "ann_vol": 0.9228,
+      "vol_percentile": 0.75,
       "hurst": 0.578,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 2.34,
-      "rsi_14": 48.9,
-      "ret_1w": 0.0518,
-      "ret_1m": -0.0695
+      "mispricing_z": 2.41,
+      "rsi_14": 49.7,
+      "ret_1w": 0.0586,
+      "ret_1m": -0.0635
     },
     {
       "symbol": "SOL-USD",
-      "price": 58.950001,
+      "price": 59.34,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9622,
+      "ann_vol": 0.971,
       "vol_percentile": 0.56,
       "hurst": 0.517,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.23,
-      "rsi_14": 40.7,
-      "ret_1w": 0.0257,
-      "ret_1m": -0.1764
+      "mispricing_z": 1.29,
+      "rsi_14": 41.5,
+      "ret_1w": 0.0325,
+      "ret_1m": -0.171
     },
     {
       "symbol": "GC=F",
@@ -93,18 +93,18 @@
     },
     {
       "symbol": "SPCX",
-      "price": 152.410004,
-      "last_bar": "2026-12-17T00:00:00+00:00",
+      "price": 154.0,
+      "last_bar": "2026-12-18T00:00:00+00:00",
       "trend": "range/transition",
       "vol_regime": "normal",
-      "ann_vol": 0.5875,
-      "vol_percentile": 0.44,
-      "hurst": 0.424,
+      "ann_vol": 0.5693,
+      "vol_percentile": 0.35,
+      "hurst": 0.42,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.81,
-      "rsi_14": 61.5,
-      "ret_1w": 0.0947,
-      "ret_1m": 0.0756
+      "mispricing_z": 1.82,
+      "rsi_14": 62.7,
+      "ret_1w": 0.0638,
+      "ret_1m": 0.0732
     },
     {
       "symbol": "USDJPY=X",
