@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T18:14:43+00:00",
+  "at": "2026-12-19T18:24:58+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -33,33 +33,33 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 47159.988281,
+      "price": 46713.570312,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9962,
+      "ann_vol": 0.989,
       "vol_percentile": 0.92,
-      "hurst": 0.542,
+      "hurst": 0.543,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 1.49,
-      "rsi_14": 38.2,
-      "ret_1w": 0.032,
-      "ret_1m": -0.205
+      "mispricing_z": 1.37,
+      "rsi_14": 36.8,
+      "ret_1w": 0.0223,
+      "ret_1m": -0.2125
     },
     {
       "symbol": "ETH-USD",
-      "price": 1561.140015,
+      "price": 1538.790039,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.8904,
-      "vol_percentile": 0.72,
+      "ann_vol": 0.8822,
+      "vol_percentile": 0.71,
       "hurst": 0.578,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 2.34,
-      "rsi_14": 50.4,
-      "ret_1w": 0.1285,
-      "ret_1m": -0.0516
+      "mispricing_z": 2.19,
+      "rsi_14": 48.5,
+      "ret_1w": 0.1123,
+      "ret_1m": -0.0651
     },
     {
       "symbol": "SOL-USD",
