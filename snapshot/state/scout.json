@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T04:22:45+00:00",
+  "at": "2026-12-19T05:15:07+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -33,18 +33,18 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 46841.089844,
+      "price": 46898.160156,
       "last_bar": "2026-12-19T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 1.0047,
+      "ann_vol": 1.0061,
       "vol_percentile": 0.92,
       "hurst": 0.54,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 1.29,
-      "rsi_14": 36.9,
-      "ret_1w": -0.0156,
-      "ret_1m": -0.2176
+      "mispricing_z": 1.31,
+      "rsi_14": 37.1,
+      "ret_1w": -0.0144,
+      "ret_1m": -0.2166
     },
     {
       "symbol": "ETH-USD",
