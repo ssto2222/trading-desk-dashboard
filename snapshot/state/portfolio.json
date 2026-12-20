@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T00:51:37+00:00",
+  "at": "2026-12-20T02:25:23+00:00",
   "strategies": [
     {
       "id": "4a01ea8e1650",
@@ -10,12 +10,12 @@
       "ann_vol": 0.268
     },
     {
-      "id": "0f02bb2064ac",
+      "id": "94e4219b2c96",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.1423
+      "ann_vol": 0.1406
     }
   ],
   "merged": [
@@ -29,6 +29,6 @@
     "NQ=F": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.1355,
-  "scale": 0.886
+  "portfolio_vol_unscaled": 0.1346,
+  "scale": 0.892
 }

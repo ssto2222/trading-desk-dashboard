@@ -1,40 +1,41 @@
 {
-  "at": "2026-12-19T22:20:47+00:00",
-  "research_run": 7,
+  "at": "2026-12-20T02:25:22+00:00",
+  "research_run": 8,
   "approved": [
     {
-      "id": "0f02bb2064ac",
+      "id": "94e4219b2c96",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
-      "agent": "mean_reversion_sniper",
+      "agent": "evolver",
       "spec": {
         "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
         "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
-        "agent": "mean_reversion_sniper",
-        "generation": 5,
-        "parent_id": "60bdac296a33",
-        "entry_long": "((close > sma(close,175) and stdev(ret,14) < stdev(ret,175)) and close > sma(close,169)) and close > sma(close,100)",
-        "exit_long": "close < sma(close,175) or stdev(ret,14) > stdev(ret,175) * 1.356"
+        "agent": "evolver",
+        "generation": 8,
+        "parent_id": "fa63c1bd8277",
+        "entry_long": "((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)",
+        "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
+        "stop_loss": 0.04
       },
-      "score": 1.207,
+      "score": 1.2596,
       "checks": {
         "trades": {
-          "value": 23,
+          "value": 21,
           "pass": true,
           "needs": ">= 20"
         },
         "sharpe_oos": {
-          "value": 1.177,
+          "value": 1.131,
           "pass": true,
           "needs": ">= 0.5"
         },
         "stress_sharpe": {
-          "value": 1.157,
+          "value": 1.242,
           "pass": true,
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.972,
+          "value": 0.985,
           "pass": true,
           "needs": ">= 0.9"
         },
@@ -44,8 +45,8 @@
           "needs": ">= -2.0"
         }
       },
-      "sharpe_oos": 1.177,
-      "ann_vol": 0.14201655756948225,
+      "sharpe_oos": 1.131,
+      "ann_vol": 0.14006060023580666,
       "returns": [
         0.014573,
         0.004177,
@@ -81,7 +82,8 @@
         -0.017788,
         -0.01393,
         0.02078,
-        -0.001877,
+        0.00758,
+        -0.001146,
         0.0,
         0.0,
         0.0,
@@ -130,9 +132,8 @@
         0.0,
         0.0,
         0.0,
-        -0.006795,
-        0.01683,
-        -0.005502,
+        0.0,
+        -0.0067,
         0.018601,
         0.0002,
         -0.009903,
@@ -163,8 +164,8 @@
         -0.002589,
         -0.004733,
         -0.047945,
-        0.014754,
-        -0.00217,
+        -0.007761,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -214,8 +215,8 @@
         0.0,
         0.0,
         0.0,
-        -0.010316,
-        0.002978,
+        0.0,
+        0.000568,
         -0.009596,
         0.005875,
         0.000435,
@@ -265,8 +266,8 @@
         0.005619,
         -0.013926,
         -0.034774,
-        -0.014246,
-        0.001109,
+        -0.0148,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -310,13 +311,13 @@
         "name": "Calm-uptrend carry (SMA50) [new risk management]",
         "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
         "agent": "seasonality_miner",
-        "generation": 7,
+        "generation": 0,
         "parent_id": "1c9c8db5bd68",
         "entry_long": "close > sma(close,41) and stdev(ret,14) < stdev(ret,143)",
         "exit_long": "close < sma(close,41) or stdev(ret,14) > stdev(ret,143) * 1.79",
         "stop_loss": 0.04
       },
-      "score": 1.7736,
+      "score": 1.7824,
       "checks": {
         "trades": {
           "value": 108,
@@ -334,7 +335,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.935,
+          "value": 0.939,
           "pass": true,
           "needs": ">= 0.9"
         },
