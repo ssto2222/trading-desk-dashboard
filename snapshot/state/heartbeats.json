@@ -30,10 +30,10 @@
     "seconds": 0.02
   },
   "scout": {
-    "at": "2026-12-20T14:18:42+00:00",
-    "status": "ok",
-    "summary": "9 markets read, 0 in uptrend, 0 regime changes",
-    "seconds": 0.08
+    "at": "2026-12-20T15:23:41+00:00",
+    "status": "error",
+    "summary": "ValueError: Yahoo returned no data for USDJPY=X",
+    "seconds": 11.02
   },
   "research": {
     "at": "2026-12-20T02:22:41+00:00",
