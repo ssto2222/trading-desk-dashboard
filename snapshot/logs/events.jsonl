@@ -37,3 +37,4 @@
 {"at": "2026-12-19T02:18:11+00:00", "agent": "research", "kind": "hunt_done", "message": "4284 tested, 84 passed, 2 sent to Validator"}
 {"at": "2026-12-20T02:22:41+00:00", "agent": "research", "kind": "hunt_done", "message": "4241 tested, 119 passed, 2 sent to Validator"}
 {"at": "2026-12-20T15:23:41+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for USDJPY=X"}
+{"at": "2026-12-20T22:21:51+00:00", "agent": "scout", "kind": "regime_change", "message": "USDJPY=X: range/transition/low -> uptrend/low", "symbol": "USDJPY=X"}
