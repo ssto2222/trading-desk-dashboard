@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T09:48:56+00:00",
+  "at": "2026-12-20T11:14:43+00:00",
   "strategies": [
     {
       "id": "4a01ea8e1650",
@@ -7,7 +7,7 @@
       "name": "Calm-uptrend carry (SMA50) [new risk management]",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.268
+      "ann_vol": 0.2651
     },
     {
       "id": "94e4219b2c96",
@@ -29,6 +29,6 @@
     "NQ=F": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.1346,
-  "scale": 0.892
+  "portfolio_vol_unscaled": 0.1302,
+  "scale": 0.922
 }
