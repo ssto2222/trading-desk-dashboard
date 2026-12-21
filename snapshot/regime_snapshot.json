@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-20 21:47:59 JST",
+  "updated_at_jst": "2026-12-21 21:46:26 JST",
   "purpose": "相場観の参考指標（売買ルールではありません）",
   "source": "Yahoo chart API 日足（最新確定足）",
   "method": "EXP-14 因果定義: ER(20) は過去250本(最低100本)の30/70%分位で分類、CUSUM(60,0.5,4.0)、Donchian(20) は前日までの20日高値/安値",
@@ -9,12 +9,12 @@
       "display": "YM=F",
       "ok": true,
       "bar_date": "2026-12-18",
-      "close": 50003.0,
+      "close": 49524.0,
       "bars": 5527,
-      "dropped_forming_bars": 0,
+      "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.078,
+        "value": 0.034,
         "q30": 0.127,
         "q70": 0.267,
         "quantile_window": 250,
@@ -52,18 +52,18 @@
       "display": "NQ=F",
       "ok": true,
       "bar_date": "2026-12-18",
-      "close": 28118.25,
+      "close": 27370.6797,
       "bars": 5534,
-      "dropped_forming_bars": 0,
+      "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.133,
-        "q30": 0.098,
+        "value": 0.072,
+        "q30": 0.097,
         "q70": 0.28,
         "quantile_window": 250,
         "quantile_min_periods": 100,
-        "state": 0,
-        "label": "中間"
+        "state": -1,
+        "label": "トレンドレス（レンジ）"
       },
       "cusum": {
         "params": "w=60, k=0.5, h=4.0（EXP-14）",
@@ -77,31 +77,31 @@
         "reversal_direction_label": "下落"
       },
       "donchian20": {
-        "state": 1,
-        "state_label": "上抜け（強気転換）",
+        "state": 0,
+        "state_label": "レンジ内",
         "upper_20": 27838.0,
         "lower_20": 24976.5,
-        "last_break_date": "2026-12-18",
-        "last_break_label": "上抜け",
-        "bars_since_break": 0,
-        "structure_direction_label": "上向き",
-        "last_structure_change_date": "2026-12-18",
-        "bars_since_structure_change": 0
+        "last_break_date": "2026-11-20",
+        "last_break_label": "下抜け",
+        "bars_since_break": 19,
+        "structure_direction_label": "下向き",
+        "last_structure_change_date": "2026-10-22",
+        "bars_since_structure_change": 40
       },
-      "comment": "トレンド性は中間・CUSUM と Donchian の向きが不一致・直近足で Donchian 上抜け。参考指標"
+      "comment": "トレンドレス（レンジ）寄り・下落方向で一致。参考指標"
     },
     {
       "symbol": "BTC-USD",
       "display": "BTC-USD",
       "ok": true,
-      "bar_date": "2026-12-19",
-      "close": 47046.8398,
-      "bars": 4477,
+      "bar_date": "2026-12-20",
+      "close": 46406.3281,
+      "bars": 4478,
       "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.362,
-        "q30": 0.153,
+        "value": 0.366,
+        "q30": 0.155,
         "q70": 0.411,
         "quantile_window": 250,
         "quantile_min_periods": 100,
@@ -114,9 +114,9 @@
         "direction": 1,
         "direction_label": "上昇",
         "last_event_date": "2026-12-09",
-        "bars_since_event": 10,
+        "bars_since_event": 11,
         "last_reversal_date": "2026-12-09",
-        "bars_since_reversal": 10,
+        "bars_since_reversal": 11,
         "reversal_direction_label": "上昇"
       },
       "donchian20": {
@@ -126,10 +126,10 @@
         "lower_20": 40863.9297,
         "last_break_date": "2026-12-04",
         "last_break_label": "下抜け",
-        "bars_since_break": 15,
+        "bars_since_break": 16,
         "structure_direction_label": "下向き",
         "last_structure_change_date": "2026-10-29",
-        "bars_since_structure_change": 51
+        "bars_since_structure_change": 52
       },
       "comment": "トレンド性は中間・CUSUM と Donchian の向きが不一致。参考指標"
     },
@@ -137,13 +137,13 @@
       "symbol": "ETH-USD",
       "display": "ETH-USD",
       "ok": true,
-      "bar_date": "2026-12-19",
-      "close": 1563.3582,
-      "bars": 3328,
+      "bar_date": "2026-12-20",
+      "close": 1540.1575,
+      "bars": 3329,
       "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.096,
+        "value": 0.127,
         "q30": 0.184,
         "q70": 0.425,
         "quantile_window": 250,
@@ -157,9 +157,9 @@
         "direction": -1,
         "direction_label": "下落",
         "last_event_date": "2026-12-05",
-        "bars_since_event": 14,
+        "bars_since_event": 15,
         "last_reversal_date": "2026-11-13",
-        "bars_since_reversal": 36,
+        "bars_since_reversal": 37,
         "reversal_direction_label": "下落"
       },
       "donchian20": {
@@ -169,10 +169,10 @@
         "lower_20": 1245.5219,
         "last_break_date": "2026-12-05",
         "last_break_label": "下抜け",
-        "bars_since_break": 14,
+        "bars_since_break": 15,
         "structure_direction_label": "下向き",
         "last_structure_change_date": "2026-10-29",
-        "bars_since_structure_change": 51
+        "bars_since_structure_change": 52
       },
       "comment": "トレンドレス（レンジ）寄り・下落方向で一致。参考指標"
     },
@@ -180,13 +180,13 @@
       "symbol": "SOL-USD",
       "display": "SOL-USD",
       "ok": true,
-      "bar_date": "2026-12-19",
-      "close": 60.282,
-      "bars": 2445,
+      "bar_date": "2026-12-20",
+      "close": 59.4429,
+      "bars": 2446,
       "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.263,
+        "value": 0.312,
         "q30": 0.164,
         "q70": 0.422,
         "quantile_window": 250,
@@ -200,9 +200,9 @@
         "direction": -1,
         "direction_label": "下落",
         "last_event_date": "2026-12-04",
-        "bars_since_event": 15,
+        "bars_since_event": 16,
         "last_reversal_date": "2026-11-14",
-        "bars_since_reversal": 35,
+        "bars_since_reversal": 36,
         "reversal_direction_label": "下落"
       },
       "donchian20": {
@@ -212,10 +212,10 @@
         "lower_20": 53.0034,
         "last_break_date": "2026-12-04",
         "last_break_label": "下抜け",
-        "bars_since_break": 15,
+        "bars_since_break": 16,
         "structure_direction_label": "下向き",
         "last_structure_change_date": "2026-10-12",
-        "bars_since_structure_change": 68
+        "bars_since_structure_change": 69
       },
       "comment": "トレンド性は中間・下落方向で一致。参考指標"
     },
@@ -226,7 +226,7 @@
       "bar_date": "2026-12-18",
       "close": 3677.8999,
       "bars": 5522,
-      "dropped_forming_bars": 0,
+      "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
         "value": 0.006,
@@ -313,7 +313,7 @@
       "bar_date": "2026-12-18",
       "close": 161.496,
       "bars": 5697,
-      "dropped_forming_bars": 0,
+      "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
         "value": 0.275,
@@ -353,19 +353,19 @@
       "symbol": "EURUSD=X",
       "display": "EURUSD=X",
       "ok": true,
-      "bar_date": "2026-12-19",
-      "close": 1.0669,
-      "bars": 5698,
-      "dropped_forming_bars": 0,
+      "bar_date": "2026-12-18",
+      "close": 1.0731,
+      "bars": 5697,
+      "dropped_forming_bars": 1,
       "short_history": false,
       "er20": {
-        "value": 0.38,
+        "value": 0.325,
         "q30": 0.161,
         "q70": 0.354,
         "quantile_window": 250,
         "quantile_min_periods": 100,
-        "state": 1,
-        "label": "トレンド傾向"
+        "state": 0,
+        "label": "中間"
       },
       "cusum": {
         "params": "w=60, k=0.5, h=4.0（EXP-14）",
@@ -373,9 +373,9 @@
         "direction": -1,
         "direction_label": "下落",
         "last_event_date": "2026-10-02",
-        "bars_since_event": 56,
+        "bars_since_event": 55,
         "last_reversal_date": "2026-02-03",
-        "bars_since_reversal": 229,
+        "bars_since_reversal": 228,
         "reversal_direction_label": "下落"
       },
       "donchian20": {
@@ -385,14 +385,14 @@
         "lower_20": 1.0668,
         "last_break_date": "2026-12-17",
         "last_break_label": "下抜け",
-        "bars_since_break": 2,
+        "bars_since_break": 1,
         "structure_direction_label": "下向き",
         "last_structure_change_date": "2026-09-17",
-        "bars_since_structure_change": 67
+        "bars_since_structure_change": 66
       },
-      "comment": "トレンド強め・下落方向で一致。参考指標"
+      "comment": "トレンド性は中間・下落方向で一致。参考指標"
     }
   ],
   "ok_count": 9,
-  "elapsed_sec": 0.43
+  "elapsed_sec": 0.46
 }
