@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-21 23:54 JST",
+ "updated_at_jst": "2026-12-22 00:13 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -292,6 +292,24 @@
    "next_action": "本番デスクへの即時採用は見送り（累積616試行DSR 0.5203 < 0.90、および2021年前半BTCの弱さ）。次段階として「4h coreA×ichimoku_bb×3銘柄InvVol（vix_calm / no_macro）」を完全凍結のままペーパー・フォワード（シャドウ記録）で未見実測を積むのが妥当。DXY<=SMA50は2024年(-3.27%)の機会損失が大きく不採用。",
    "details": "データ: Bybit v5 4h(欠損ギャップ0) BTC 2020-03-25〜/ETH 2021-03-15〜/SOL 2021-10-15〜2026-12-21 12:00 UTC、Funding・4h OI・^VIX(1,755行)・DX-Y.NYB(1,754行)。共通長期窓は2021-11-15〜2026-12-21(5.10年/11,175本、OOS>=2025-06-10 16:00 UTC、全特徴量100%非欠損)、3年比較窓は2024-01-01〜2026-12-21(EXP-22と完全一致確認済)、BTC6年拡張は2021-01-01〜2026-12-21(13,083本)。因果性: OHLCV/Funding/OI/VIX/DXYの3分割点未来改変テスト不一致0件(日次マクロは翌UTC日00:00利用可能)。5.10年バスケット(1.5x): no_macro 137tr Full SR 1.0029/OOS 1.2262/3x +57.9%/DD 9.05%/WF 3/3/DSR(N1 0.9901, E23 0.9655, 累積0.4295); vix_calm 120tr Full SR 1.1011/OOS 1.2904/3x +62.9%/DD 9.05%/WF 3/3/DSR(0.9950, 0.9802, 0.5203); dxy_not_surging 66tr Full SR 1.1002/OOS 1.7694/3x +41.9%/DD 9.34%/DSR(0.9957, 0.9822, 0.5198, ただし2024年-3.27%); vix_and_dxy 62tr Full SR 1.0625/DSR(0.9946, 0.9782, 0.4838)。年別(no_macro→vix_calm): 2022 +13.65%→+16.85%, 2023 +9.88%→+9.88%, 2024 +9.16%→+9.16%, 2025 +11.27%→+8.91%, 2026 +11.40%→+12.27%。3年比較窓バスケット: no_macro Full SR 1.0592 > vix_calm 1.0250 > dxy_not_surging 0.9665 > vix_and_dxy 0.8837。BTC6年拡張(no_macro): 64tr Full SR 0.4368, 2021年-20.18%, DD 27.72%, DSR(N1 0.8596, E23 0.8473, 累積0.0563)。",
    "source": "/workspace/custom-rule-test/crypto-long-horizon-macro-exp23/report.md, results.csv, summary.json, run_exp23.py"
+  },
+  {
+   "id": "EXP-24",
+   "status": "進行中",
+   "name": "EXP-23凍結ルール（4h coreA×一目雲＋BB×3銘柄InvVol）完全凍結シャドウ記録（vix_calm / no_macro 並走）",
+   "target": "BTCUSDT / ETHUSDT / SOLUSDT（Bybit v5 4h、OHLCV・Funding・4h OI）＋ ^VIX 日足 ＋ 3銘柄因果InvVolバスケット",
+   "start": "2026-12-22",
+   "due": null,
+   "summary": "ステータス: 進行中（シャドウ記録）。EXP-23 の凍結ルール「4h | coreA (squeeze_bo20 | vol_oi_funding | atr_trail) | LO | ichimoku_bb | BASKET3_InvVol」を、パラメータ・閾値を一切変えずに vix_calm（因果 VIX<25）と no_macro の2バリアント並走でペーパー・フォワード記録中。ベースライン（記録開始）は確定4h足クローズ 2026-12-21 21:00 JST（2026-12-21 12:00 UTC）、フラット開始・資産1.0・フォワード取引0。開始時点: 因果VIX 17.39（2026-12-18 終値、vix_calm 通過）、BTC/ETH/SOL ともエントリーシグナルなし。EXP-23 参照実装とのパリティ検証は不一致0件（5.10年窓 11,175本、直近半年 1,095本）。",
+   "next_action": "4h足確定ごとに run_shadow.py を定期実行して新規確定足を追記（同一足の再実行は何もしない）。エントリー/エグジット発生時と定期確認時に、両バリアントの取引数・コスト1.0x/1.5x後の累積損益・最大DDを EXP-23 のバックテスト水準と照合する。ペーパー/シャドウ記録のみで注文は出さない。",
+   "details": "親実験: EXP-23。ルール（凍結）: 確定足iのシグナル→足i+1始値でロング、初期ストップ=建値-2.0×ATR14[i]、以降 best_high-2.8×ATR14[j] で切り上げるトレール。バスケットは因果InvVol重み（causal_vol 120本・shift(1)）。vix_calm は日次VIX終値を翌UTC日00:00 UTC以降のみ利用する厳密因果フィルタ（VIX<25）。コスト: Exness片道 BTC 2.11bps / ETH 4.20bps / SOL 4.20bps を 1.0x と 1.5x で記録。データ: Bybit v5 public（kline interval=240、funding/history、open-interest intervalTime=4h）と yfinance ^VIX。EXP-23 検証済み履歴を初期キャッシュとし、確定足（bar_close_utc <= now_utc）のみ追加、形成中の足と翌UTC日00:00前のVIX当日値は使わない。初期化時はベースライン足の終値シグナルを採用せず、未見の将来足からのみフォワード成績を記録。検証: verify_parity.py で run_exp23.py と特徴量・シグナル・InvVol重み・銘柄別/バスケットのバー収益（1.0x/1.5x）・足クローズ時点の建玉・約定イベントを比較し、全窓で不一致0件。キャッチアップ（複数足を一括処理／1本ずつ処理）でも参照と資産曲線が完全一致。",
+   "source": "/workspace/custom-rule-test/shadow-exp23/ (script: run_shadow.py, state: state.json, logs: bars_log.csv / trades_log.csv / equity_log.csv, summary: summary.json, status: status.md, parity: verify_parity.py / parity_report.json)",
+   "parent_experiment": "EXP-23",
+   "variants": [
+    "vix_calm",
+    "no_macro"
+   ],
+   "baseline_bar_close_jst": "2026-12-21 21:00 JST"
   }
  ]
 }
