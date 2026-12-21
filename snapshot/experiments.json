@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-22 00:13 JST",
+ "updated_at_jst": "2026-12-22 00:25 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -310,6 +310,18 @@
     "no_macro"
    ],
    "baseline_bar_close_jst": "2026-12-21 21:00 JST"
+  },
+  {
+   "id": "EXP-25",
+   "status": "見送り",
+   "name": "高値安値ブレイク→押し目買い／戻り売り（Break & Retest）短期トレード＋インディケータ・アブレーション",
+   "target": "BTCUSDT / ETHUSDT / SOLUSDT（Bybit 15m・1h、2024-01〜2026-12）＋ GC=F / USDJPY=X / EURUSD=X / NQ=F（yfinance 1h、2024-07-31〜2026-12-21）＋ 因果InvVolバスケット（CRYPTO3 15m/1h、TRAD4 1h）",
+   "start": "2026-12-22",
+   "due": "2026-12-22",
+   "summary": "高値安値ブレイク後のリテスト（W=12本以内、確定足判定→次足始値エントリー）を、N∈{20,48}×7オーバーレイ（base/mtf_adx/vol_profile/rsi_macd/ichimoku_bb/combo_trend_vol/combo_all）×2エグジット（rr25/trail）×3方向（LS/LO/SO）で検証（984系列、Exnessコスト0x/1x/1.5x/3x）。因果性は3分割点の未来改変テストで不一致0件。DSRを除く3ゲート通過は crypto 15m 4/336、crypto 1h 11/336、trad 1h 5/312 だが、公式クラスタDSR(1.5x)は最大でも crypto 15m 0.0722 / crypto 1h 0.6310 / trad 1h 0.2706 で、4ゲート全通過は0件。素のBreak&Retestはコスト前でもほぼ優位性なし（グロス平均±数bps）。上位足トレンド＋ADX（mtf_adx）が最も一貫して改善（base比で92.5%のペアで改善）したが、取引数減少と多重検定により公式DSRは基準未達。",
+   "next_action": "即時適用・シャドウ採用は見送り（公式DSR最大0.631 < 0.90）。相対的に良い crypto 1h ETH N20|combo_trend_vol|trail|LO（35取引、Full SR 1.39、OOS SR 0.83、公式DSR 0.631）や crypto 15m BTC N48|rsi_macd|rr25|LO（77取引、Full SR 1.15、OOS SR 1.35、公式DSR 0.072）は参考記録に留める。",
+   "details": "データ: 15m BTC/ETH=EXP-20キャッシュ、SOL 15m=Bybit v5新規取得、1h crypto=EXP-20/21キャッシュ、trad 1h=EXP-20キャッシュ（yfinance、約2.39年、13,672〜14,727本）。USDJPY/EURUSDは出来高が全て0のため出来高系オーバーレイを除外。3ゲート通過候補: 15m BTC N48|rsi_macd|rr25|LO 77tr Full SR 1.1478/OOS 1.3538/3x +9.9%/+4.2%/DD 4.08%/WF3/3/DSR 0.0722; 1h ETH N20|combo_trend_vol|trail|LO 35tr Full SR 1.3942/OOS 0.8338/3x +36.2%/+3.3%/DD 6.80%/WF3/3/DSR 0.6310; 1h CRYPTO3 N20|combo_all|trail|LO 20tr Full SR 1.0541/OOS 1.7947/DSR 0.3834; GC=F N48|mtf_adx|rr25|LO 101tr(OOS 7) Full SR 1.2577/OOS 0.8264/3x +15.2%/+1.7%/WF3/3/DSR 0.2252。",
+   "source": "/workspace/custom-rule-test/break-retest-shortterm-exp25/report.md, results.csv, summary.json, run_exp25.py, engine.py"
   }
  ]
 }
