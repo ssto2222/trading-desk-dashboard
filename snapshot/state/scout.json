@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T02:23:52+00:00",
+  "at": "2026-12-21T03:23:51+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -137,7 +137,5 @@
       "ret_1m": -0.0257
     }
   ],
-  "changes": [
-    "USDJPY=X: range/transition/low -> uptrend/low"
-  ]
+  "changes": []
 }
