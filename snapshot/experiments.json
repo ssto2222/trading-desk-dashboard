@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-21 23:00 JST",
+ "updated_at_jst": "2026-12-21 23:27 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -256,6 +256,18 @@
    "next_action": "15分足ミドル押し目の採用・フォワードなし。エッジ自体は4h/1dのトレンド方向にあるため、既存の4hトレンド確認順張り（EXP-17・承認済みETH SMA200等）の監視に集中。NQ=Fの15m系を再検証する場合は複数年の15mデータ取得が前提。",
    "details": "データ: BTC/ETH 15m 2024-01-01〜2026-12-21 UTC（各104,215本、2.97年、1h/4h/1dウォームアップ付き）。参考(yfinance 60営業日上限): GC=F/NQ=F 各4,492本(2026-10-12〜12-21)、USDJPY=X 5,622本・EURUSD=X 5,642本(2026-09-28〜12-21)。重複0・NaN0・昇順・確定足のみ。HTF一致: 各HTF確定足でclose>EMA50かつEMA50上向き（ショート逆）、merge_asof backwardで厳密シフト（因果性テスト全6銘柄0件不一致）。15mエントリー: MA傾き同方向＋当足or前足安値<=MA＋陽線でMA上確定→次足始値約定。決済: atr_rr2(SL1.5ATR/TP3.0ATR/24h)とma_trail(SL2.0ATR/MA割れ次足始値/48h)、同一足SL優先。RSI(14) 5モード: no_rsi / deep_le45(<=45) / mid_40_55(40-55) / turn_45_60(45-60かつ上昇) / cross_45(45上抜け)、ショートは100-RSI反転。コスト片道base(bps): BTC 2.11 / ETH 4.20 / GC 2.0 / USDJPY 1.0 / EURUSD 0.8 / NQ 1.5、1.5x・3.0x検証。70/30時系列IS/OOS＋3分割WF。公式DSR: atsa.backtest.metrics(deflated_sharpe+effective_trials corr=0.7)、N_eff(1x) BTC 82 / ETH 91 / BTC+ETH統合172 / GC 52 / USDJPY 52 / EURUSD 56 / NQ 53。RSIバケット(no_rsi基準、平均1x純損益bps): BTC IS 35-45(-23.8)/45-55(-2.8)/55-65(-1.7)/>65(-7.3)、OOS 35-45(+3.7)/45-55(-2.7)/55-65(+1.2)/>65(-12.2)。ETH IS 35-45(-19.5)/45-55(-7.5)/55-65(-3.9)/>65(-28.7)、OOS 35-45(-1.8)/45-55(-5.7)/55-65(-10.8)/>65(-5.6)。",
    "source": "/workspace/custom-rule-test/mtf-15m-middle-ma-exp20/summary.json (scripts: prepare_data.py, run_exp20.py, results: results.csv, rsi_buckets.json, report.md)"
+  },
+  {
+   "id": "EXP-21",
+   "status": "見送り",
+   "name": "仮想通貨 1h/4h 出来高急増＋建玉（OI）・Funding Rate ブレイク検証（240通り）",
+   "target": "BTCUSDT / ETHUSDT / SOLUSDT（Bybit v5 linear perp 1h・4h、約3年）",
+   "start": "2026-12-21",
+   "due": null,
+   "summary": "デスク基準全通過 0/240（最大公式DSR 0.6300 @1.5x / 0.6868 @1x、見送り）。一方、DSR除く3条件（取引数>=20・OOS Sharpe(1.5x)>=0.50・3倍コストFull/OOS黒字）は 27/240 が通過し、15m足（EXP-20）のコスト負け構造から大きく前進。アブレーションでは price_only（3条件通過 0/48、MaxDD中央値59.3%）に対し、出来高＋OI拡大（vol_oi_expand 8/48・MaxDD 33.1%）および出来高＋OI拡大＋非過熱Funding（vol_oi_funding 11/48・MaxDD 31.8%・OOS SR中央値+0.321）が一貫して有効。特にショート脚（過熱ロング崩れの急落）が強く（vol_funding_squeeze ショート中央値 +31.5bps / PF 1.21）、ボラ収縮ブレイク（squeeze_bo20）× ATRトレール（atr_trail）が最良の組み合わせだった。",
+   "next_action": "見送り（DSR 0.90未達）。もし継続するなら、本検証で最も頑健だった「squeeze_bo20 × vol_oi_funding × atr_trail」を1構成に絞って長期（2021〜2026年の5年超）または日足〜4hの低試行単発検証でDSRを再評価する余地あり。",
+   "details": "データ: Bybit v5 公開API（BTC/ETH/SOL 1h各26,052本・4h各6,513本、評価期間 2024-01-01 00:00 UTC〜2026-12-21 12:00 UTC、欠損0、Funding 3,530件・OI 1h 27,517件・OI 4h 7,060件、ウォームアップ2023-11-01〜）。厳密因果（merge_asof backward + 3分割点摂動で先読み不一致0件）。構成: 3銘柄×2時間足(1h/4h)×2トリガー(donchian20/squeeze_bo20)×5アブレーション(price_only/vol_surge/vol_oi_expand/vol_funding_squeeze/vol_oi_funding)×2方向(LS/LO)×2決済(atr_trail/atr_rr3)=240通り。コスト: Exness片道 BTC 2.11bps / ETH 4.20bps / SOL 4.20bps(ETH代理) を 0x/1x/1.5x/3x。70/30 IS/OOS + 3分割WF。公式クラスタDSR(corr=0.7): グローバル240通り N_eff=99(@1.5x)/97(@1x)、銘柄×TF内 N_eff=14〜18。上位ニアミス1位: SOLUSDT 1h donchian20|vol_funding_squeeze|LS|atr_rr3（288取引、IS SR 1.38 / OOS SR 0.79 @1.5x、3x Full +126.2% / OOS +7.1%、MaxDD 37.1%、WF 3/3、公式DSR 0.6300）。2位: BTCUSDT 4h squeeze_bo20|vol_oi_funding|LO|atr_trail（42取引、OOS SR 0.69 @1.5x、3x Full +41.3% / OOS +6.1%、MaxDD 12.7%、WF 3/3、公式DSR 0.4425）。",
+   "source": "/workspace/custom-rule-test/crypto-vol-oi-funding-exp21/report.md, results.csv, summary.json, meta.json"
   }
  ]
 }
