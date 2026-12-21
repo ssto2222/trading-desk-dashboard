@@ -30,10 +30,10 @@
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-21T17:18:35+00:00",
-    "status": "ok",
-    "summary": "9 markets read, 1 in uptrend, 0 regime changes",
-    "seconds": 0.31
+    "at": "2026-12-21T17:28:08+00:00",
+    "status": "error",
+    "summary": "ValueError: Yahoo returned no data for EURUSD=X",
+    "seconds": 21.14
   },
   "research": {
     "at": "2026-12-21T02:20:25+00:00",
