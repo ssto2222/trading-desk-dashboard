@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-18 09:32 JST",
+ "updated_at_jst": "2026-12-21 23:00 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -244,6 +244,18 @@
    "next_action": "採用・フォワードなし。5mピンバー系の追加調整は打ち切り。既存4hトレンド（デスク承認ETH SMA200、EXP-17のBTC EMA50/200等）とEXP-13/17フォワード監視に集中。",
    "details": "Stage1 コスト片道 base BTC 2.11/ETH 4.20bps、stress 2倍。既見期間(2025-12〜2026-12)はEXP-18を再現（BTC 67取引・勝率40.3%・PF1.52、ETH 274取引・PF1.61）。データ: Bybit v5 5m 2024-01-01〜2026-12-17、各203リクエスト、重複0・NaN0・欠損0・昇順・接合部連続。Stage2: Bybit 4h（BTC 14,748本/ETH 12,620本）、50/50 IS/OOS、確定足でシグナル→次足始値、レジーム=日足相当ER(20)>=0.30（4h 6本間隔×20）、実現ボラ(42本)の1095本分位>0.8、CUSUM(60,0.5,4)下方/Donchian20安値割れ後6本オフ。公式DSR=deflated_sharpe+effective_trials（銘柄別とグリッド全体の小さい方）。主なΔ（対単独）: BTC A1 ER -0.435 / A2 高ボラ -0.585 / A3 警戒 -0.006 / B1 スイッチ -0.347 / C1 50/50 -0.577、ETH(SMA200基準) A1 -0.250（MaxDD -7.4pt改善） / A2 -0.454 / A3 -0.040 / B1 -0.899 / C1 -0.628 / C2 SMA200+ERDonchian -0.387。RSI14逆張り単独はOOS Sharpe BTC -0.39 / ETH -0.37。先読みテスト不一致0。",
    "source": "/workspace/custom-rule-test/regime-switch-exp19/summary.json (scripts: fetch_5m_ext.py, stage1_unseen_5m.py, stage2_regime_switch.py, report.md)"
+  },
+  {
+   "id": "EXP-20",
+   "status": "見送り",
+   "name": "長期・中期トレンド一致 × 15m EMA/SMAミドル押し目（3水準20/34/50）＋ 15m RSI(14)タイミング検証",
+   "target": "主検証: BTCUSDT / ETHUSDT（Bybit linear perp 15m 約3年・各104,215本）、参考: GC=F / USDJPY=X / EURUSD=X / NQ=F（yfinance 15m 約70〜84日）",
+   "start": "2026-12-21",
+   "due": "2026-12-21",
+   "summary": "1,440設定（6銘柄×HTF2系統[1d+4h/4h+1h]×EMA/SMA×3水準[20/34/50]×2決済×LO/LS×5 RSIモード）をリークなしで検証（先読み不一致0）。デスク全ゲート（取引数>=20・OOS Sharpe>=0.5・3倍コスト黒字・公式クラスタDSR>=0.90）通過は0件で見送り。BTC/ETH 3年データでは0bpsで280/480件（RSIなし単体は80/96件=83.3%）が正のSharpeを示すが、15mの回転率が高くExnessコスト（1xで23/480件、3x黒字は4/480件、公式DSR最大0.0165）でエッジが消失。3水準比較は50>34>20かつSMA>EMAと一貫して長期・低回転側が優位。RSI(14)はmid_40_55（40〜55帯）が最良でBTC 1d_4h|SMA50|atr_rr2|LO|mid_40_55が564取引・OOS Sharpe 1.29(1x)/0.92(1.5x)・MaxDD 14.2%まで改善したが3xコスト-26.4%・DSR 0.0165で不合格。RSIバケット分解では>65の追いかけがIS/OOS一貫して大幅マイナス、35-45はIS大幅マイナス→OOS反発と不安定。参考60日のNQ=Fはmid_40_55でOOS Sharpe 3.33(1.5x)・3x黒字だが期間70日・DSR 0.6807で判断保留。",
+   "next_action": "15分足ミドル押し目の採用・フォワードなし。エッジ自体は4h/1dのトレンド方向にあるため、既存の4hトレンド確認順張り（EXP-17・承認済みETH SMA200等）の監視に集中。NQ=Fの15m系を再検証する場合は複数年の15mデータ取得が前提。",
+   "details": "データ: BTC/ETH 15m 2024-01-01〜2026-12-21 UTC（各104,215本、2.97年、1h/4h/1dウォームアップ付き）。参考(yfinance 60営業日上限): GC=F/NQ=F 各4,492本(2026-10-12〜12-21)、USDJPY=X 5,622本・EURUSD=X 5,642本(2026-09-28〜12-21)。重複0・NaN0・昇順・確定足のみ。HTF一致: 各HTF確定足でclose>EMA50かつEMA50上向き（ショート逆）、merge_asof backwardで厳密シフト（因果性テスト全6銘柄0件不一致）。15mエントリー: MA傾き同方向＋当足or前足安値<=MA＋陽線でMA上確定→次足始値約定。決済: atr_rr2(SL1.5ATR/TP3.0ATR/24h)とma_trail(SL2.0ATR/MA割れ次足始値/48h)、同一足SL優先。RSI(14) 5モード: no_rsi / deep_le45(<=45) / mid_40_55(40-55) / turn_45_60(45-60かつ上昇) / cross_45(45上抜け)、ショートは100-RSI反転。コスト片道base(bps): BTC 2.11 / ETH 4.20 / GC 2.0 / USDJPY 1.0 / EURUSD 0.8 / NQ 1.5、1.5x・3.0x検証。70/30時系列IS/OOS＋3分割WF。公式DSR: atsa.backtest.metrics(deflated_sharpe+effective_trials corr=0.7)、N_eff(1x) BTC 82 / ETH 91 / BTC+ETH統合172 / GC 52 / USDJPY 52 / EURUSD 56 / NQ 53。RSIバケット(no_rsi基準、平均1x純損益bps): BTC IS 35-45(-23.8)/45-55(-2.8)/55-65(-1.7)/>65(-7.3)、OOS 35-45(+3.7)/45-55(-2.7)/55-65(+1.2)/>65(-12.2)。ETH IS 35-45(-19.5)/45-55(-7.5)/55-65(-3.9)/>65(-28.7)、OOS 35-45(-1.8)/45-55(-5.7)/55-65(-10.8)/>65(-5.6)。",
+   "source": "/workspace/custom-rule-test/mtf-15m-middle-ma-exp20/summary.json (scripts: prepare_data.py, run_exp20.py, results: results.csv, rsi_buckets.json, report.md)"
   }
  ]
 }
