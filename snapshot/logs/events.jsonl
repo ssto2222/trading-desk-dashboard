@@ -42,3 +42,4 @@
 {"at": "2026-12-21T02:20:25+00:00", "agent": "research", "kind": "hunt_done", "message": "4292 tested, 142 passed, 2 sent to Validator"}
 {"at": "2026-12-21T02:23:52+00:00", "agent": "scout", "kind": "regime_change", "message": "USDJPY=X: range/transition/low -> uptrend/low", "symbol": "USDJPY=X"}
 {"at": "2026-12-21T07:23:57+00:00", "agent": "scout", "kind": "regime_change", "message": "USDJPY=X: uptrend/low -> range/transition/low", "symbol": "USDJPY=X"}
+{"at": "2026-12-21T08:23:59+00:00", "agent": "scout", "kind": "regime_change", "message": "USDJPY=X: range/transition/low -> uptrend/low", "symbol": "USDJPY=X"}
