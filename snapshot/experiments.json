@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-21 23:27 JST",
+ "updated_at_jst": "2026-12-21 23:42 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -268,6 +268,18 @@
    "next_action": "見送り（DSR 0.90未達）。もし継続するなら、本検証で最も頑健だった「squeeze_bo20 × vol_oi_funding × atr_trail」を1構成に絞って長期（2021〜2026年の5年超）または日足〜4hの低試行単発検証でDSRを再評価する余地あり。",
    "details": "データ: Bybit v5 公開API（BTC/ETH/SOL 1h各26,052本・4h各6,513本、評価期間 2024-01-01 00:00 UTC〜2026-12-21 12:00 UTC、欠損0、Funding 3,530件・OI 1h 27,517件・OI 4h 7,060件、ウォームアップ2023-11-01〜）。厳密因果（merge_asof backward + 3分割点摂動で先読み不一致0件）。構成: 3銘柄×2時間足(1h/4h)×2トリガー(donchian20/squeeze_bo20)×5アブレーション(price_only/vol_surge/vol_oi_expand/vol_funding_squeeze/vol_oi_funding)×2方向(LS/LO)×2決済(atr_trail/atr_rr3)=240通り。コスト: Exness片道 BTC 2.11bps / ETH 4.20bps / SOL 4.20bps(ETH代理) を 0x/1x/1.5x/3x。70/30 IS/OOS + 3分割WF。公式クラスタDSR(corr=0.7): グローバル240通り N_eff=99(@1.5x)/97(@1x)、銘柄×TF内 N_eff=14〜18。上位ニアミス1位: SOLUSDT 1h donchian20|vol_funding_squeeze|LS|atr_rr3（288取引、IS SR 1.38 / OOS SR 0.79 @1.5x、3x Full +126.2% / OOS +7.1%、MaxDD 37.1%、WF 3/3、公式DSR 0.6300）。2位: BTCUSDT 4h squeeze_bo20|vol_oi_funding|LO|atr_trail（42取引、OOS SR 0.69 @1.5x、3x Full +41.3% / OOS +6.1%、MaxDD 12.7%、WF 3/3、公式DSR 0.4425）。",
    "source": "/workspace/custom-rule-test/crypto-vol-oi-funding-exp21/report.md, results.csv, summary.json, meta.json"
+  },
+  {
+   "id": "EXP-22",
+   "status": "完了",
+   "name": "EXP-21核＋MACD・BB・一目均衡表オーバーレイ＆3銘柄バスケット DSR改善検証（単体216＋バスケット144＝360通り）",
+   "target": "BTCUSDT / ETHUSDT / SOLUSDT（単体＋3銘柄バスケット EW/InvVol）・1h/4h",
+   "start": "2026-12-21",
+   "due": null,
+   "summary": "公式クラスタDSR(>=0.90)込みの全通過は単体0/216・バスケット0/144で見送り。ただし3条件通過（>=20取引・OOS SR>=0.5・3x黒字）は単体68/216（31.5%）・バスケット63/144（43.8%）へ大幅改善。4h Core A（squeeze_bo20×vol_oi_funding×atr_trail）では厳密因果の一目雲＋BB拡大（ichimoku_bb）が最も効き、3銘柄InvVolバスケットでFull SR 1.059・OOS SR 1.240・MaxDD 9.05%・WF 3/3、EXP-22バスケット内DSR 0.8810(@1.5x)/0.8996(@1x)まで到達（ただしEXP-21+22累積プールN_eff=116では0.4936）。単体1位はSOLUSDT 1h Core B SO macd（DSR EXP22 0.7723 / 累積0.6462）。",
+   "next_action": "見送り（DSR 0.90未達）。0.90突破の現実解は「4h Core A × ichimoku_bb × 3銘柄InvVolバスケット（またはBTC単体）」の1本に事前登録で絞り、評価期間を5年以上（2021〜2026年）へ拡張した低試行検証を行うか、マクロレジーム（VIX/DXY）を1条件だけ重ねてSharpeを1.4〜1.6帯へ押し上げること。",
+   "details": "データ: EXP-21と同一のBybit v5 BTC/ETH/SOL 1h(26,052本)・4h(6,513本)、2024-01-01〜2026-12-21 UTC、Exness片道コスト(BTC 2.11bps / ETH・SOL 4.20bps) 0x/1x/1.5x/3x、70/30 IS/OOS＋3分割WF。因果性検証: 3分割点摂動でMACD(12,26,9)・BB(20,2.0)・厳密因果一目均衡表(9,26,52, 雲shift(26), 因果遅行線close[t]>close[t-26])・shift(1) InvVol重みの先読み不一致0件。アブレーション(バスケット16構成中央値): base Full SR 0.320/OOS 0.473/DD 20.2%/3条件4件 → ichimoku_kumo 0.568/0.742/17.0%/10件 → ichimoku_bb 0.625/0.659/15.6%/9件（MACD単体はブレイク足で既に同方向のため効果微小、ichimoku_bb_macdはichimoku_bbとほぼ重複）。公式DSR N_eff: 単体EXP22=22(累積112)、バスケットEXP22=7(累積116)。バスケット1位: 4h coreA LO ichimoku_bb InvVol(80取引, Full SR 1.059, OOS SR 1.240@1.5x/1.257@1x, 3x Full +31.8%/OOS +8.2%, DD 9.05%, WF 3/3, DSR EXP22 0.8810@1.5x/0.8996@1x, 累積0.4936)。単体1位: SOLUSDT 1h coreB SO macd(174取引, Full SR 1.328, OOS SR 1.063@1.5x, 3x Full +132.7%/OOS +14.1%, DD 28.16%, WF 3/3, DSR EXP22 0.7723, 累積0.6462)。単体Core A1位: BTCUSDT 4h coreA LO ichimoku_bb(31取引, Full SR 1.216, OOS SR 1.691@1.5x, 3x Full +50.1%/OOS +14.8%, DD 10.47%, WF 3/3, DSR EXP22 0.7329, 累積0.5961)。",
+   "source": "/workspace/custom-rule-test/crypto-tech-overlays-exp22/report.md, results_single.csv, results_basket.csv, summary.json, meta.json"
   }
  ]
 }
