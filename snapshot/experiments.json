@@ -1,7 +1,7 @@
 {
  "title": "試行・検証管理",
  "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
- "updated_at_jst": "2026-12-21 23:42 JST",
+ "updated_at_jst": "2026-12-21 23:54 JST",
  "status_groups": {
   "active": [
    "進行中",
@@ -280,6 +280,18 @@
    "next_action": "見送り（DSR 0.90未達）。0.90突破の現実解は「4h Core A × ichimoku_bb × 3銘柄InvVolバスケット（またはBTC単体）」の1本に事前登録で絞り、評価期間を5年以上（2021〜2026年）へ拡張した低試行検証を行うか、マクロレジーム（VIX/DXY）を1条件だけ重ねてSharpeを1.4〜1.6帯へ押し上げること。",
    "details": "データ: EXP-21と同一のBybit v5 BTC/ETH/SOL 1h(26,052本)・4h(6,513本)、2024-01-01〜2026-12-21 UTC、Exness片道コスト(BTC 2.11bps / ETH・SOL 4.20bps) 0x/1x/1.5x/3x、70/30 IS/OOS＋3分割WF。因果性検証: 3分割点摂動でMACD(12,26,9)・BB(20,2.0)・厳密因果一目均衡表(9,26,52, 雲shift(26), 因果遅行線close[t]>close[t-26])・shift(1) InvVol重みの先読み不一致0件。アブレーション(バスケット16構成中央値): base Full SR 0.320/OOS 0.473/DD 20.2%/3条件4件 → ichimoku_kumo 0.568/0.742/17.0%/10件 → ichimoku_bb 0.625/0.659/15.6%/9件（MACD単体はブレイク足で既に同方向のため効果微小、ichimoku_bb_macdはichimoku_bbとほぼ重複）。公式DSR N_eff: 単体EXP22=22(累積112)、バスケットEXP22=7(累積116)。バスケット1位: 4h coreA LO ichimoku_bb InvVol(80取引, Full SR 1.059, OOS SR 1.240@1.5x/1.257@1x, 3x Full +31.8%/OOS +8.2%, DD 9.05%, WF 3/3, DSR EXP22 0.8810@1.5x/0.8996@1x, 累積0.4936)。単体1位: SOLUSDT 1h coreB SO macd(174取引, Full SR 1.328, OOS SR 1.063@1.5x, 3x Full +132.7%/OOS +14.1%, DD 28.16%, WF 3/3, DSR EXP22 0.7723, 累積0.6462)。単体Core A1位: BTCUSDT 4h coreA LO ichimoku_bb(31取引, Full SR 1.216, OOS SR 1.691@1.5x, 3x Full +50.1%/OOS +14.8%, DD 10.47%, WF 3/3, DSR EXP22 0.7329, 累積0.5961)。",
    "source": "/workspace/custom-rule-test/crypto-tech-overlays-exp22/report.md, results_single.csv, results_basket.csv, summary.json, meta.json"
+  },
+  {
+   "id": "EXP-23",
+   "status": "完了（次段階へ）",
+   "name": "EXP-22凍結ルール（4h coreA×一目雲＋BB）の5.1年長期検証＋因果VIX/DXYマクロフィルタ",
+   "target": "BTCUSDT / ETHUSDT / SOLUSDT（Bybit v5 4h 2020〜2026）＋ 3銘柄因果InvVolバスケット ＋ ^VIX / DX-Y.NYB",
+   "start": "2026-12-21",
+   "due": "2026-12-21",
+   "summary": "EXP-22最上位ルール（4h squeeze_bo20|vol_oi_funding|atr_trail|LO|ichimoku_bb）を再調整ゼロで凍結し、①5.10年長期検証（2021-11〜2026-12）と②厳密因果VIX/DXYフィルタ（4モード）を検証。3銘柄因果InvVolバスケットはno_macroで137取引・Full SR 1.00(1.5x)・OOS SR 1.23・3x Full +57.9%/OOS +15.4%・MaxDD 9.05%・WF 3/3、さらに2022年ベア相場(+13.65%)含む2022〜2026の5年連続プラスを達成。vix_calm(VIX<25)でFull SR 1.10・OOS SR 1.29・2022年+16.85%(DD 3.89%)へ改善。事前登録(N=1)DSR 0.9950・EXP-23内(N_eff=6)DSR 0.9802で全4ゲート通過したが、EXP-21+22+23累積616系列(N_eff=119)では最大DSR 0.5203(1x 0.5622)で未達。またBTC単体の2021年通年拡張(6年)では2021年が-20.18%と崩れたため、本番採用はせずペーパー・フォワード監視候補とする。",
+   "next_action": "本番デスクへの即時採用は見送り（累積616試行DSR 0.5203 < 0.90、および2021年前半BTCの弱さ）。次段階として「4h coreA×ichimoku_bb×3銘柄InvVol（vix_calm / no_macro）」を完全凍結のままペーパー・フォワード（シャドウ記録）で未見実測を積むのが妥当。DXY<=SMA50は2024年(-3.27%)の機会損失が大きく不採用。",
+   "details": "データ: Bybit v5 4h(欠損ギャップ0) BTC 2020-03-25〜/ETH 2021-03-15〜/SOL 2021-10-15〜2026-12-21 12:00 UTC、Funding・4h OI・^VIX(1,755行)・DX-Y.NYB(1,754行)。共通長期窓は2021-11-15〜2026-12-21(5.10年/11,175本、OOS>=2025-06-10 16:00 UTC、全特徴量100%非欠損)、3年比較窓は2024-01-01〜2026-12-21(EXP-22と完全一致確認済)、BTC6年拡張は2021-01-01〜2026-12-21(13,083本)。因果性: OHLCV/Funding/OI/VIX/DXYの3分割点未来改変テスト不一致0件(日次マクロは翌UTC日00:00利用可能)。5.10年バスケット(1.5x): no_macro 137tr Full SR 1.0029/OOS 1.2262/3x +57.9%/DD 9.05%/WF 3/3/DSR(N1 0.9901, E23 0.9655, 累積0.4295); vix_calm 120tr Full SR 1.1011/OOS 1.2904/3x +62.9%/DD 9.05%/WF 3/3/DSR(0.9950, 0.9802, 0.5203); dxy_not_surging 66tr Full SR 1.1002/OOS 1.7694/3x +41.9%/DD 9.34%/DSR(0.9957, 0.9822, 0.5198, ただし2024年-3.27%); vix_and_dxy 62tr Full SR 1.0625/DSR(0.9946, 0.9782, 0.4838)。年別(no_macro→vix_calm): 2022 +13.65%→+16.85%, 2023 +9.88%→+9.88%, 2024 +9.16%→+9.16%, 2025 +11.27%→+8.91%, 2026 +11.40%→+12.27%。3年比較窓バスケット: no_macro Full SR 1.0592 > vix_calm 1.0250 > dxy_not_surging 0.9665 > vix_and_dxy 0.8837。BTC6年拡張(no_macro): 64tr Full SR 0.4368, 2021年-20.18%, DD 27.72%, DSR(N1 0.8596, E23 0.8473, 累積0.0563)。",
+   "source": "/workspace/custom-rule-test/crypto-long-horizon-macro-exp23/report.md, results.csv, summary.json, run_exp23.py"
   }
  ]
 }
