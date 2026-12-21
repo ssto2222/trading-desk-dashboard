@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-20T22:20:59+00:00",
-  "research_run": 8,
+  "at": "2026-12-21T02:32:43+00:00",
+  "research_run": 9,
   "approved": [
     {
       "id": "94e4219b2c96",
@@ -11,13 +11,13 @@
         "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
         "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
         "agent": "evolver",
-        "generation": 8,
+        "generation": 0,
         "parent_id": "fa63c1bd8277",
         "entry_long": "((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)",
         "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
         "stop_loss": 0.04
       },
-      "score": 1.2596,
+      "score": 1.262,
       "checks": {
         "trades": {
           "value": 21,
@@ -25,17 +25,17 @@
           "needs": ">= 20"
         },
         "sharpe_oos": {
-          "value": 1.131,
+          "value": 1.137,
           "pass": true,
           "needs": ">= 0.5"
         },
         "stress_sharpe": {
-          "value": 1.242,
+          "value": 1.241,
           "pass": true,
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.985,
+          "value": 0.986,
           "pass": true,
           "needs": ">= 0.9"
         },
@@ -45,10 +45,9 @@
           "needs": ">= -2.0"
         }
       },
-      "sharpe_oos": 1.131,
-      "ann_vol": 0.14006060023580666,
+      "sharpe_oos": 1.137,
+      "ann_vol": 0.14003354830929077,
       "returns": [
-        0.014573,
         0.004177,
         0.02226,
         0.004671,
@@ -299,6 +298,7 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ]
     },
@@ -317,7 +317,7 @@
         "exit_long": "close < sma(close,41) or stdev(ret,14) > stdev(ret,143) * 1.79",
         "stop_loss": 0.04
       },
-      "score": 1.7824,
+      "score": 1.8172,
       "checks": {
         "trades": {
           "value": 108,
@@ -335,7 +335,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.939,
+          "value": 0.957,
           "pass": true,
           "needs": ">= 0.9"
         },
