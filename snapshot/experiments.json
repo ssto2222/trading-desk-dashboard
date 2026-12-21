@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-22 00:33:22 JST",
+  "updated_at_jst": "2026-12-22 00:43:49 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -339,6 +339,18 @@
         "/workspace/custom-rule-test/chart-patterns-exp26/summary.json",
         "/workspace/custom-rule-test/chart-patterns-exp26/report.md"
       ]
+    },
+    {
+      "id": "EXP-27",
+      "status": "見送り",
+      "name": "逆三尊・アダム＆イブ底（出来高確認／上位足順張り）を凍結EXP-23ベースラインのロング補助確認として組み込む検証",
+      "target": "BTC/ETH/SOL 4h 5.10年＋BASKET3_InvVol（no_macro / vix_calm）＋ 二次検証 TRAD4（GC/USDJPY/EURUSD/NQ 4h 約2.35年）",
+      "start": "2026-12-22",
+      "due": "2026-12-22",
+      "summary": "凍結EXP-23ルール（4h coreA×一目雲＋BB、LO）に、EXP-26の因果検出器による逆三尊／アダム＆イブ底を補助確認として3通り（AND_filter・Confluence_sizing 1.0/1.5＆0.8/1.4〔素・レバレッジ調整〕・OR_secondary）で組み込み、pat_raw／vol∨mtf／vol∧mtf × L=18/36で検証（Crypto 256系列＋Trad 160系列）。3分割点未来摂動テスト不一致0件、ベースラインはEXP-23と完全一致（BASKET3 no_macro 137取引・Full SR 1.0029、vix_calm 120取引・Full SR 1.1011）。BASKET3の補助組み込み62系列でOOS SRがベースラインを上回ったものは0件。AND_filterは取引が減りOOS SRが0.0〜0.16へ崩壊。Confluence_sizing×vol∧mtfのみFull SRを押上げ（no_macro最大1.0964、vix_calm最大1.1729）たが、OOS SRは低下（1.2262→1.0873、1.2904→1.1405）、MaxDDも拡大（9.05%→10.29%／10.10%）、改善は2023〜2024年に偏り2026年は悪化。OR_secondaryはバスケットでFull/OOSとも悪化（SOL単体のみ改善）。Trad AND vol∧mtfの見かけの改善はFXの出来高ゼロで取引が消えGC+NQ 38取引（OOS 6件）になった結果。累積DSR（EXP-21+22+23+27=872系列、N_eff=123）は最大0.5530（Crypto）／0.7310（Trad参照）で0.90未達。",
+      "next_action": "補助組み込みはいずれも並行シャドウ枠を設けるほどの優位性なし。EXP-24の凍結シャドウ（vix_calm / no_macro）をシンプルなまま継続する。",
+      "details": "保存先: /workspace/custom-rule-test/pattern-confluence-exp27/（report.md, results_crypto_5y.csv, results_crypto_3y.csv, results_trad_4h.csv, yearly_basket_c15.csv, summary.json, run_exp27.py, exp27_lib.py）。補助シグナルはシグナル足を含むL本以内の確定パターン。サイズ調整は銘柄ごとに時間加重グロスエクスポージャーをベースラインに一致。shadow-exp23（EXP-24）はSHA-256で未変更を確認。",
+      "source": "/workspace/custom-rule-test/pattern-confluence-exp27/report.md"
     }
   ]
 }
