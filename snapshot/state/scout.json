@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T18:50:14+00:00",
+  "at": "2026-12-21T19:17:49+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -123,18 +123,18 @@
     },
     {
       "symbol": "EURUSD=X",
-      "price": 1.069862,
+      "price": 1.070435,
       "last_bar": "2026-12-21T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.0705,
+      "ann_vol": 0.0704,
       "vol_percentile": 0.6,
       "hurst": 0.522,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.66,
-      "rsi_14": 31.9,
-      "ret_1w": -0.008,
-      "ret_1m": -0.0247
+      "mispricing_z": -0.61,
+      "rsi_14": 32.3,
+      "ret_1w": -0.0075,
+      "ret_1m": -0.0242
     }
   ],
   "changes": []
