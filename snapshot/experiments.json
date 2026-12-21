@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-22 00:43:49 JST",
+  "updated_at_jst": "2026-12-22 01:51:09 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -351,6 +351,27 @@
       "next_action": "補助組み込みはいずれも並行シャドウ枠を設けるほどの優位性なし。EXP-24の凍結シャドウ（vix_calm / no_macro）をシンプルなまま継続する。",
       "details": "保存先: /workspace/custom-rule-test/pattern-confluence-exp27/（report.md, results_crypto_5y.csv, results_crypto_3y.csv, results_trad_4h.csv, yearly_basket_c15.csv, summary.json, run_exp27.py, exp27_lib.py）。補助シグナルはシグナル足を含むL本以内の確定パターン。サイズ調整は銘柄ごとに時間加重グロスエクスポージャーをベースラインに一致。shadow-exp23（EXP-24）はSHA-256で未変更を確認。",
       "source": "/workspace/custom-rule-test/pattern-confluence-exp27/report.md"
+    },
+    {
+      "id": "EXP-28",
+      "status": "進行中",
+      "name": "DSR不問・短期ペーパー検証枠：EXP-25 1h ETH ブレイク＆リテスト（combo_trend_vol・トレール）と 15m BTC ブレイク＆リテスト（rsi_macd・RR2.5）の完全凍結シャドウ記録",
+      "target": "ETHUSDT 1h（＋4h 上位足）/ BTCUSDT 15m（＋1h・4h 上位足）、Bybit v5 linear 確定足",
+      "start": "2026-12-22",
+      "due": null,
+      "summary": "ステータス: 進行中（DSR不問・短期ペーパー検証枠）。EXP-20/21/22/25/26 の保存済み結果から、仮想通貨の短期（15m/1h）で DSR を除く3ゲート（取引>=20、OOS SR(1.5x)>=0.50、3xコストで Full・OOS ともプラス）を通過した候補を比較。1h は EXP-25 1h ETHUSDT | N20 | combo_trend_vol | trail | LO（35取引・0.98回/月、Full SR 1.3942、OOS SR 0.8338、WF 3/3、MaxDD 6.80%）を、EXP-22 1h SOLUSDT | coreB | SO | macd（174取引、Full SR 1.3282、OOS SR 1.0625、WF 3/3、MaxDD 28.16%）より Full SR と MaxDD で優位として選定。15m は EXP-25 15m BTCUSDT | N48 | rsi_macd | rr25 | LO（77取引・2.16回/月、Full SR 1.1478、OOS SR 1.3538、WF 3/3、MaxDD 4.08%）を選定。2トラックを完全凍結で並走記録中。ベースライン（記録開始）: 1h ETH 確定足クローズ 2026-12-22 01:00 JST、15m BTC 確定足クローズ 2026-12-22 01:45 JST。両トラックともフラット開始・資産1.0・フォワード取引0、開始時点でロングシグナルなし。EXP-25 参照エンジンとのパリティ検証は不一致 0 件（1h 26,052本・15m 104,215本）。DSR は不問のため多重検定による過学習リスクが高く、採用判断ではなく未見フォワードでの検証目的。",
+      "next_action": "確定足ごとに run_shadow.py を定期実行して新規確定足を時系列順に追記（同一足の再実行は追記なし）。エントリー/エグジット発生時に取引数・コスト1.0x/1.5x後の累積損益・最大DDを EXP-25 バックテスト水準と照合する。ペーパー/シャドウ記録のみで注文は出さない。EXP-24 の凍結シャドウとは独立。",
+      "details": "選定基準: 3ゲート通過かつ Full SR(1.5x) を第一基準に、OOS SR(1.5x)・WF・MaxDD・取引頻度で比較。ルール（凍結、EXP-25 engine.py をバイト同一コピー）: 高値ブレイク後 W=12本以内のリテスト確定足でシグナル→次足始値でロング。1h ETH: N20、combo_trend_vol（4h EMA50>EMA200 かつ ADX14>20、ブレイク足出来高>1.5×直前20本平均 かつ リテスト足出来高<1.0×同平均）、trail（初期SL 建値-1.5ATR、best_high-2.5ATR トレール）。15m BTC: N48、rsi_macd（40<=RSI14<=60 かつ MACDヒストグラム>0）、rr25（SL 1.5ATR / TP 3.75ATR）。コスト: Exness片道 BTC 2.11bps / ETH 4.20bps、1.0x と 1.5x を記録。初期化時はベースライン足の終値シグナルを採用せず、未見の将来足からのみ記録。",
+      "source": "/workspace/custom-rule-test/shadow-shortterm-exp28/ (script: run_shadow.py, engine: engine.py, state: state.json, logs: bars_log.csv / trades_log.csv / equity_log.csv, summary: summary.json, status: status.md, parity: verify_parity.py / parity_report.json)",
+      "parent_experiment": "EXP-25",
+      "tracks": [
+        "T1H_ETH: 1h ETHUSDT | N20 | combo_trend_vol | trail | LO",
+        "T15M_BTC: 15m BTCUSDT | N48 | rsi_macd | rr25 | LO"
+      ],
+      "baseline_bar_close_jst": {
+        "T1H_ETH": "2026-12-22 01:00 JST",
+        "T15M_BTC": "2026-12-22 01:45 JST"
+      }
     }
   ]
 }
