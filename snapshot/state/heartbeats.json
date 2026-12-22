@@ -1,9 +1,9 @@
 {
   "chief": {
-    "at": "2026-12-22T12:43:40+00:00",
+    "at": "2026-12-22T21:36:44+00:00",
     "status": "ok",
     "summary": "brief written, 0 items need a decision",
-    "seconds": 0.0
+    "seconds": 0.02
   },
   "validate": {
     "at": "2026-12-22T16:24:50+00:00",
@@ -12,28 +12,28 @@
     "seconds": 0.04
   },
   "portfolio": {
-    "at": "2026-12-22T20:52:39+00:00",
+    "at": "2026-12-22T22:15:32+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.06
+    "seconds": 0.05
   },
   "risk": {
-    "at": "2026-12-22T20:52:39+00:00",
+    "at": "2026-12-22T22:15:32+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-    "seconds": 0.02
+    "seconds": 0.03
   },
   "execute": {
-    "at": "2026-12-22T20:52:39+00:00",
+    "at": "2026-12-22T22:15:32+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-22T20:14:50+00:00",
+    "at": "2026-12-22T22:15:32+00:00",
     "status": "ok",
     "summary": "9 markets read, 1 in uptrend, 0 regime changes",
-    "seconds": 0.38
+    "seconds": 0.13
   },
   "research": {
     "at": "2026-12-22T02:15:09+00:00",
