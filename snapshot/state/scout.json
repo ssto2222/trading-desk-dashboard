@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T03:18:10+00:00",
+  "at": "2026-12-22T03:20:44+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -137,7 +137,5 @@
       "ret_1m": -0.0256
     }
   ],
-  "changes": [
-    "SPCX: range/transition/normal -> range/transition/low"
-  ]
+  "changes": []
 }
