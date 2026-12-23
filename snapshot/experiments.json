@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-23 19:35:41 JST",
+  "updated_at_jst": "2026-12-23 19:54:48 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -384,6 +384,18 @@
       "next_action": "ピンバー単体・形状重み付けは短期売買の根拠として採用しない。EXP-24 / EXP-28 のシャドウ記録は継続。",
       "details": "因果定義: 確定足 t の OHLC と ATR14（Wilder、t まで）。主評価は open[t+1]→close[t+H]、参考 close[t]→close[t+H]（差は平均 +0.04pp）。重み感度 W_raw / W_score / W_score² で結論不変。IS は期間の前70%、OOS は後30%。p値は正規近似の名目値（窓重複あり）。",
       "source": "/workspace/custom-rule-test/pinbar-weighted-prob-exp29/ (report.md, summary.json, summary_by_tf.csv, quartile_breakdown.csv, factor_ablation.csv, weight_sensitivity.csv, is_oos_split.csv, data_inventory.csv, causality_test.json, run_exp29.py, pinbar_lib.py, fetch_data.py)"
+    },
+    {
+      "id": "EXP-30",
+      "status": "見送り",
+      "name": "短期エントリータイミング2系統検証：ピンバー2段階エントリー（即成行/ヒゲ半値指値/高安値ブレイク逆指値）とスイープ＋出来高急増＋VWAP奪還（BTCUSDT / GC=F × 15m・5m）",
+      "target": "BTCUSDT（Bybit）15m/5m、GC=F（yfinance）15m/5m（EXP-29検証済みCSV再利用）",
+      "start": "2026-12-23",
+      "due": null,
+      "summary": "ステータス: 見送り。公式4ゲート通過 0/360（Track A 0/72、Track B 0/288）。DSR除く3ゲート通過 4、公式クラスタDSR(1.5x)最大 0.0000、N=1参考DSR最大 0.9761。Track A: ヒゲ半値指値A1が即成行A0を上回ったのは 8/24組（平均差 -0.76bps）、高安値ブレイクA2は 14/24組（平均差 +0.42bps、15mでは 10/12 だが5mでは 4/12 で再現せず）。ネット(1x)プラスは 2/72（GC 15m A2 H20のみ、IS/OOS不安定）。Track B: 15m H=20では BTC/GC とも15/24バリアントがネットプラスだが、5mではほぼ全滅。3ゲート通過4系列（BTC 15m vwap_day N12 RVOL1.5 with_trend H20 など）も公式クラスタDSR 0で不合格。先読み摂動テストは4系列×3分割で不一致0件。",
+      "next_action": "両系統とも短期エントリータイミング指標として採用しない。EXP-24 / EXP-28 のシャドウ記録は継続。",
+      "details": "1h MTF（ADX14>=20 かつ EMA20/EMA50）は足tの確定時刻以前に閉じた1h足のみ使用。出口は固定H=10/20とATR管理（SL1.5/TP2.5ATR、時間切れ20本、同一足SL/TP同時到達はSL優先、途中約定の約定足TPは不許可）。コスト往復 BTC 4.22bps / GC 4.00bps。GC 5mの出来高0は41本（0.306%）。",
+      "source": "/workspace/custom-rule-test/entry-timing-exp30/ (report.md, summary.json, results_track_a.csv, results_track_b.csv, results_all.csv, causality_test.json, run_meta.json, diag_dsr.json, exp30_lib.py, run_exp30.py)"
     }
   ]
 }
