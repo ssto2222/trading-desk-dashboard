@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-22T22:24:52+00:00",
-  "research_run": 10,
+  "at": "2026-12-23T02:33:29+00:00",
+  "research_run": 11,
   "approved": [
     {
       "id": "94e4219b2c96",
@@ -17,7 +17,7 @@
         "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
         "stop_loss": 0.04
       },
-      "score": 1.2582,
+      "score": 1.2634,
       "checks": {
         "trades": {
           "value": 21,
@@ -35,7 +35,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.983,
+          "value": 0.987,
           "pass": true,
           "needs": ">= 0.9"
         },
@@ -317,7 +317,7 @@
         "exit_long": "close < sma(close,41) or stdev(ret,14) > stdev(ret,143) * 1.79",
         "stop_loss": 0.04
       },
-      "score": 1.8352,
+      "score": 1.8328,
       "checks": {
         "trades": {
           "value": 108,
@@ -335,7 +335,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.966,
+          "value": 0.968,
           "pass": true,
           "needs": ">= 0.9"
         },

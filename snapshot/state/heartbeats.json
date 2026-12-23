@@ -6,39 +6,39 @@
     "seconds": 0.02
   },
   "validate": {
-    "at": "2026-12-22T22:24:52+00:00",
+    "at": "2026-12-23T02:33:29+00:00",
     "status": "ok",
     "summary": "3 approved, 0 rejected of 3 candidates",
-    "seconds": 0.43
+    "seconds": 0.21
   },
   "portfolio": {
-    "at": "2026-12-23T01:16:32+00:00",
+    "at": "2026-12-23T02:52:04+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.66
+    "seconds": 0.05
   },
   "risk": {
-    "at": "2026-12-23T01:16:32+00:00",
+    "at": "2026-12-23T02:52:04+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
     "seconds": 0.03
   },
   "execute": {
-    "at": "2026-12-23T01:16:32+00:00",
+    "at": "2026-12-23T02:52:04+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-23T01:16:33+00:00",
+    "at": "2026-12-23T02:21:23+00:00",
     "status": "ok",
     "summary": "9 markets read, 1 in uptrend, 0 regime changes",
-    "seconds": 0.32
+    "seconds": 0.44
   },
   "research": {
-    "at": "2026-12-22T02:15:09+00:00",
+    "at": "2026-12-23T02:16:55+00:00",
     "status": "ok",
-    "summary": "4289 strategies tested, 133 passed the gate, 2 distinct candidates",
-    "seconds": 31.58
+    "summary": "4246 strategies tested, 143 passed the gate, 2 distinct candidates",
+    "seconds": 30.6
   }
 }

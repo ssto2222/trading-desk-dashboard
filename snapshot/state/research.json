@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-22T02:15:09+00:00",
-  "run_id": 10,
-  "tested": 4289,
-  "winners": 133,
-  "seconds": 31.44,
-  "report": ".desk/reports/research/run_0010.md",
+  "at": "2026-12-23T02:16:55+00:00",
+  "run_id": 11,
+  "tested": 4246,
+  "winners": 143,
+  "seconds": 30.51,
+  "report": ".desk/reports/research/run_0011.md",
   "candidates": [
     {
       "id": "94e4219b2c96",
@@ -23,12 +23,12 @@
       },
       "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
       "sharpe_is": 1.366,
-      "sharpe_oos": 1.152,
-      "dsr": 0.983,
+      "sharpe_oos": 1.151,
+      "dsr": 0.987,
       "trades": 21,
-      "score": 1.2582,
-      "sr_per_period": 0.08192571054660144,
-      "n_obs": 2573
+      "score": 1.2634,
+      "sr_per_period": 0.08190969426861254,
+      "n_obs": 2574
     },
     {
       "id": "4a01ea8e1650",
@@ -46,13 +46,13 @@
         "stop_loss": 0.04
       },
       "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
-      "sharpe_is": 2.175,
-      "sharpe_oos": 1.293,
-      "dsr": 0.966,
+      "sharpe_is": 2.179,
+      "sharpe_oos": 1.28,
+      "dsr": 0.968,
       "trades": 108,
-      "score": 1.8352,
-      "sr_per_period": 0.1019242787870199,
-      "n_obs": 3864
+      "score": 1.8328,
+      "sr_per_period": 0.10191095880352698,
+      "n_obs": 3865
     },
     {
       "id": "ed4a8c467b71",

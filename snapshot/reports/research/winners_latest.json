@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:15:09Z",
+  "generated_at": "2026-12-23T02:16:55Z",
   "engine": "ai-trading-strategy-agents",
   "settings": {
     "provider": "offline",
@@ -28,17 +28,17 @@
       "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
       "signal_now": "FLAT",
       "metrics": {
-        "sharpe_in_sample": 2.175,
-        "sharpe_out_of_sample": 1.293,
-        "deflated_sharpe": 0.966,
-        "cagr": 1.0478,
+        "sharpe_in_sample": 2.179,
+        "sharpe_out_of_sample": 1.28,
+        "deflated_sharpe": 0.968,
+        "cagr": 1.0474,
         "max_drawdown": 0.3436,
         "trades": 108,
         "win_rate": 0.269,
         "walk_forward_positive": 1.0
       },
-      "score": 1.8352,
-      "variants": 21
+      "score": 1.8328,
+      "variants": 26
     },
     {
       "id": "94e4219b2c96",
@@ -58,16 +58,16 @@
       "signal_now": "FLAT",
       "metrics": {
         "sharpe_in_sample": 1.366,
-        "sharpe_out_of_sample": 1.152,
-        "deflated_sharpe": 0.983,
-        "cagr": 0.188,
+        "sharpe_out_of_sample": 1.151,
+        "deflated_sharpe": 0.987,
+        "cagr": 0.1879,
         "max_drawdown": 0.1275,
         "trades": 21,
         "win_rate": 0.619,
         "walk_forward_positive": 1.0
       },
-      "score": 1.2582,
-      "variants": 112
+      "score": 1.2634,
+      "variants": 117
     }
   ]
 }

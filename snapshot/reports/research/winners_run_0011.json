@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-23T02:16:55Z",
+  "engine": "ai-trading-strategy-agents",
+  "settings": {
+    "provider": "offline",
+    "model": "quant-templates-v1",
+    "source": "yahoo",
+    "interval": "1d",
+    "fee_bps": 5.0,
+    "slippage_bps": 5.0,
+    "oos_fraction": 0.3
+  },
+  "strategies": [
+    {
+      "id": "4a01ea8e1650",
+      "symbol": "BTC-USD",
+      "name": "Calm-uptrend carry (SMA50) [new risk management]",
+      "agent": "seasonality_miner",
+      "rules": {
+        "entry_long": "close > sma(close,41) and stdev(ret,14) < stdev(ret,143)",
+        "exit_long": "close < sma(close,41) or stdev(ret,14) > stdev(ret,143) * 1.79",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": 0.04,
+        "take_profit": null,
+        "max_hold_bars": null
+      },
+      "thesis": "Evolved from a leader: new risk management. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 2.179,
+        "sharpe_out_of_sample": 1.28,
+        "deflated_sharpe": 0.968,
+        "cagr": 1.0474,
+        "max_drawdown": 0.3436,
+        "trades": 108,
+        "win_rate": 0.269,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.8328,
+      "variants": 26
+    },
+    {
+      "id": "94e4219b2c96",
+      "symbol": "NQ=F",
+      "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
+      "agent": "evolver",
+      "rules": {
+        "entry_long": "((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)",
+        "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": 0.04,
+        "take_profit": null,
+        "max_hold_bars": null
+      },
+      "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 1.366,
+        "sharpe_out_of_sample": 1.151,
+        "deflated_sharpe": 0.987,
+        "cagr": 0.1879,
+        "max_drawdown": 0.1275,
+        "trades": 21,
+        "win_rate": 0.619,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.2634,
+      "variants": 117
+    }
+  ]
+}
