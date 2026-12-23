@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-22 01:51:09 JST",
+  "updated_at_jst": "2026-12-23 19:35:41 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -372,6 +372,18 @@
         "T1H_ETH": "2026-12-22 01:00 JST",
         "T15M_BTC": "2026-12-22 01:45 JST"
       }
+    },
+    {
+      "id": "EXP-29",
+      "status": "見送り",
+      "name": "ピンバー形状重み付けによる発生後の上昇・下落確率調査（BTCUSDT / GC=F × 1m・5m・15m）",
+      "target": "BTCUSDT（Bybit v5 linear）1m/5m/15m、GC=F（yfinance）1m/5m/15m",
+      "start": "2026-12-23",
+      "due": null,
+      "summary": "ステータス: 見送り。確定足のみで判定した下ヒゲ／上ヒゲピンバー（ヒゲ>=50%、実体<=35%、反対ヒゲ<=25%、rng>=0.3ATR14）について、形状スコア（ヒゲ比率0.30・実体0.20・終値位置/反対ヒゲ0.20・ATR突出度0.20・色一致0.10、W_raw=0.2+0.8×スコア）で重み付けし、次足始値→H本後終値（H=1,3,5,10,20）の上昇・下落確率を無条件ベースラインと比較。データ: BTC 1m 64,799本（2026-11-08〜12-23）、5m 51,839本（2026-06-26〜12-23）、15m 104,393本（2024-01-01〜12-23）、GC 1m 8,554本（2026-12-15〜12-23）、5m 13,399本（2026-10-14〜12-23）、15m 4,938本（2026-10-07〜12-23、既存キャッシュ前方結合）。先読み摂動テストは6系列×3分割で不一致0件。方向エッジ（無加重）は -6.71〜+3.19pp、プラスは60セル中15セルのみ。形状重み付けでも確率はほぼ不変、形状スコア四分位 Q1→Q4 に単調な改善なし（Q4−Q1 平均 -0.54pp）。形状要素はいずれも相関 |0.02| 未満。グロス平均の最大 +5.34bps で、Exness 1x 往復コスト（BTC 4.22bps / GC 4.00bps）控除後にネットプラスは GC 上ヒゲ H=20 の2セル（5m +0.29bps、15m +1.34bps）のみ、IS/OOS で符号が揃わず不安定。",
+      "next_action": "ピンバー単体・形状重み付けは短期売買の根拠として採用しない。EXP-24 / EXP-28 のシャドウ記録は継続。",
+      "details": "因果定義: 確定足 t の OHLC と ATR14（Wilder、t まで）。主評価は open[t+1]→close[t+H]、参考 close[t]→close[t+H]（差は平均 +0.04pp）。重み感度 W_raw / W_score / W_score² で結論不変。IS は期間の前70%、OOS は後30%。p値は正規近似の名目値（窓重複あり）。",
+      "source": "/workspace/custom-rule-test/pinbar-weighted-prob-exp29/ (report.md, summary.json, summary_by_tf.csv, quartile_breakdown.csv, factor_ablation.csv, weight_sensitivity.csv, is_oos_split.csv, data_inventory.csv, causality_test.json, run_exp29.py, pinbar_lib.py, fetch_data.py)"
     }
   ]
 }
