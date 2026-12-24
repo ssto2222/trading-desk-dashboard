@@ -1805,6 +1805,10 @@ DISC_CSS = """
 .dz-wait { color:#A9B3CC; border-color: rgba(138,148,173,0.4); background: rgba(138,148,173,0.10); }
 .dz-bo-long { color:#9CC4FF; border-color: rgba(108,140,255,0.7); background: rgba(108,140,255,0.20); }
 .dz-bo-short { color:#F0A6FF; border-color: rgba(197,92,255,0.65); background: rgba(197,92,255,0.18); }
+.dz-surge { color:#FFD27A; border-color: rgba(255,159,67,0.85); background: rgba(255,122,40,0.24); margin-left:6px; }
+.dz-surge-box { border:1px solid rgba(255,159,67,0.75); background: rgba(255,122,40,0.16); color:#FFD9A6;
+                border-radius:10px; padding:6px 10px; font-size:.78rem; font-weight:700; margin: 0 0 8px; }
+.dz-v.surge { color:#FFB35C; }
 .dz-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:8px; }
 .dz-item { background: rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:6px 8px; min-width:0; }
 .dz-l { color:#8A94AD; font-size:.64rem; }
@@ -1831,7 +1835,10 @@ _DZ_BO_JA = {
 _DZ_GOLD = ("XAUTUSDT", "GC=F")
 _DZ_STATE_SHORT = {"SIGNAL_LONG": "LONGシグナル", "SIGNAL_SHORT": "SHORTシグナル", "WATCH_LONG": "条件接近（WATCH）",
                    "WATCH_SHORT": "条件接近（WATCH）", "BREAKOUT_LONG": "ブレイクアウト LONG",
-                   "BREAKOUT_SHORT": "ブレイクアウト SHORT", "WAIT": "待機（見送り）"}
+                   "BREAKOUT_SHORT": "ブレイクアウト SHORT", "WAIT": "待機（見送り）",
+                   "VOL_SURGE_UP": "出来高急増（陽線）", "VOL_SURGE_DOWN": "出来高急増（陰線）"}
+# 出来高急増アラート（2026-12-24 追加）。しきい値はスナップショットの vol_surge_threshold を優先し、無ければこの既定値。
+_DZ_VOL_SURGE_DEFAULT = 2.0
 
 
 def _dz_badge(state: str) -> str:
@@ -1898,12 +1905,25 @@ def _dz_card(sym: str, s: dict) -> None:
     htf = L.get("htf") or {}
     fr = s.get("freshness") or {}
     state = L.get("state", "WAIT")
-    head = (f'<div class="dz-top"><span class="dz-name">{esc(s.get("label", sym))}</span>{_dz_badge(state)}</div>')
+    try:
+        vs_thr = float(s.get("vol_surge_threshold") or _DZ_VOL_SURGE_DEFAULT)
+    except Exception:
+        vs_thr = _DZ_VOL_SURGE_DEFAULT
+    try:
+        rv = float(L.get("rvol20"))
+        surge = bool(L.get("vol_surge")) if "vol_surge" in L else rv >= vs_thr
+    except Exception:
+        rv, surge = None, False
+    surge_badge = (f'<span class="dz-badge dz-surge">🔊 出来高急増 RVOL {_num(rv, 2)} ≥ {vs_thr:g}</span>' if surge else "")
+    head = (f'<div class="dz-top"><span class="dz-name">{esc(s.get("label", sym))}</span>'
+            f'<span>{_dz_badge(state)}{surge_badge}</span></div>')
     items = [
         ("最新確定15分足", f'{_s(L.get("bar_close_jst"))} JST', f'足開始 {_s(L.get("bar_open_jst"))}'),
         ("終値", _dz_price(L.get("close"), sym), f'高値 {_dz_price(L.get("high"), sym)} ／ 安値 {_dz_price(L.get("low"), sym)}'),
         ("日次VWAP (UTC区切り)", _dz_price(L.get("day_vwap"), sym), ""),
-        ("RVOL(20)", _num(L.get("rvol20"), 2), "基準 1.5"),
+        ("RVOL(20)", _num(L.get("rvol20"), 2), f"基準 1.5 ／ 急増 {vs_thr:g}"),
+        ("前足出来高比", _num(L.get("vol_prev_ratio"), 2) + "倍" if L.get("vol_prev_ratio") is not None else "—",
+         f'当足 {_num(L.get("volume"), 1)} ／ 前足 {_num(L.get("prev_volume"), 1)}'),
         ("EMA20 / EMA50", f'{_dz_price(L.get("ema20"), sym)} / {_dz_price(L.get("ema50"), sym)}', ""),
         ("ATR(14)", _dz_price(L.get("atr14"), sym), ""),
         ("12本高値 / 安値", f'{_dz_price(L.get("prev12_high"), sym)} / {_dz_price(L.get("prev12_low"), sym)}', "直前12本"),
@@ -1911,8 +1931,14 @@ def _dz_card(sym: str, s: dict) -> None:
         ("データ鮮度", {"ok": "最新", "market_closed": "市場クローズ", "stale": "停滞"}.get(fr.get("status"), "—"),
          f'{_num(fr.get("age_minutes"), 0)}分前に確定'),
     ]
-    grid = "".join(f'<div class="dz-item"><div class="dz-l">{esc(a)}</div><div class="dz-v">{esc(b)}</div>'
+    grid = "".join(f'<div class="dz-item"><div class="dz-l">{esc(a)}</div>'
+                   f'<div class="dz-v{" surge" if surge and a == "RVOL(20)" else ""}">{esc(b)}</div>'
                    + (f'<div class="dz-l">{esc(c)}</div>' if c else "") + "</div>" for a, b, c in items)
+    surge_box = ""
+    if surge:
+        candle = "陽線" if L.get("candle", "UP" if (L.get("close") or 0) >= (L.get("open") or 0) else "DOWN") == "UP" else "陰線"
+        surge_box = (f'<div class="dz-surge-box">🔊 出来高急増アラート（VOL_SURGE）: RVOL(20) {_num(rv, 2)} が '
+                     f'しきい値 {vs_thr:g} 以上（{candle}・前足出来高比 {_num(L.get("vol_prev_ratio"), 2)}倍）</div>')
     note = ""
     if L.get("missing_condition_ja"):
         note = f'<div class="dz-note">⚠ {esc(L.get("missing_condition_ja"))} が未達です。</div>'
@@ -1949,7 +1975,7 @@ def _dz_card(sym: str, s: dict) -> None:
     fresh = ""
     if fr.get("status") in ("market_closed", "stale"):
         fresh = f'<div class="dz-note">⚠ {esc(fr.get("message"))}</div>'
-    md(f'<div class="dz-card">{head}<div class="dz-grid">{grid}</div>{note}{chk}'
+    md(f'<div class="dz-card">{head}{surge_box}<div class="dz-grid">{grid}</div>{note}{chk}'
        f'<div class="dz-note">上位足の内訳: {htf_txt}</div>{aux}{fresh}'
        f'{_dz_levels(L.get("reference_levels") or {}, sym)}'
        f'<div class="dz-note">※ ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨。水準は最新確定足ベースの参考値です。</div></div>')
@@ -1985,6 +2011,12 @@ def _dz_chart(sym: str, s: dict) -> None:
             fig.add_trace(go.Scatter(x=m["t"], y=m[col], mode="markers", name=_s(stt),
                                      marker=dict(color=color, size=10 if stt.startswith(("SIGNAL", "BREAKOUT")) else 7, symbol=symbol),
                                      hovertemplate=f"{stt} " + "%{x|%m/%d %H:%M}<extra></extra>"))
+    if "vol_surge" in df.columns:
+        vs = df[df["vol_surge"].fillna(False).astype(bool)]
+        if len(vs):
+            fig.add_trace(go.Scatter(x=vs["t"], y=vs["high"], mode="markers", name="VOL_SURGE（出来高急増）",
+                                     marker=dict(color="#FF9F43", size=11, symbol="star"),
+                                     hovertemplate="出来高急増 %{x|%m/%d %H:%M}<extra></extra>"))
     _style_fig(fig, height=340)
     fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.08, x=0, font=dict(size=10)),
                       xaxis_rangeslider_visible=False)
@@ -2014,6 +2046,10 @@ def tab_discretionary() -> None:
               '4条件すべて＝シグナル（SIGNAL）、3条件＝条件接近（WATCH）。<br>'
               '② ブレイクアウト型: 終値が直近12本高値を上抜け（SHORTは安値を下抜け） ＋ RVOL(20)≥1.2 ＋ 日次VWAPの上（SHORTは下） ＋ EMA20/EMA50順張り '
               '→ BREAKOUT LONG / SHORT。上位足の環境認識は参考フィルタです。<br>'
+              f'③ <b>出来高急増アラート（VOL_SURGE）:</b> 確定15分足の RVOL(20)（直前20本平均出来高比）が '
+              f'<b>{_num(doc.get("vol_surge_threshold") or _DZ_VOL_SURGE_DEFAULT, 1)}</b> 以上で警告。'
+              '陽線なら VOL_SURGE_UP、陰線なら VOL_SURGE_DOWN。SIGNAL / BREAKOUT / WATCH とは独立した通知対象で、'
+              '同じ足でそれらが新規に出ている場合は1件にまとめ「出来高急増」フラグで示します。<br>'
               '※ EXP-29/30 はデスク基準（DSR等）を満たさず「見送り」となった検証です。優位性が確認された手法ではないため、裁量判断の参考としてのみ使ってください。<br>'
               'データ: BTC = Bybit BTCUSDT ／ ゴールド = Bybit XAUTUSDT（テザーゴールド1オンス連動の無期限、24時間取引）。現物 XAUUSD とは数ドル程度の乖離があります。'
               + ("<br>⚠ " + esc(" ／ ".join(warns)) if warns else "") + "</div>")
@@ -2025,14 +2061,14 @@ def tab_discretionary() -> None:
         with col:
             _dz_card(sym, doc["symbols"][sym])
 
-    section("直近12時間（48本）の15分足", "ローソク足＋日次VWAP＋EMA20/50＋12本高安値バンド・▲▼＝シグナル、◆＝ブレイクアウト、○＝WATCH")
+    section("直近12時間（48本）の15分足", "ローソク足＋日次VWAP＋EMA20/50＋12本高安値バンド・▲▼＝シグナル、◆＝ブレイクアウト、○＝WATCH、★＝出来高急増")
     cols = st.columns(len(syms)) if syms else []
     for col, sym in zip(cols, syms):
         with col:
             md(f'<div class="dz-note"><b>{esc(doc["symbols"][sym].get("label", sym))}</b>（横軸は足の開始時刻 JST）</div>')
             _dz_chart(sym, doc["symbols"][sym])
 
-    section("直近72時間のシグナル履歴", "SIGNAL / BREAKOUT / WATCH とゴールド補助ピンバー")
+    section("直近72時間のシグナル履歴", "SIGNAL / BREAKOUT / WATCH・出来高急増（VOL_SURGE）とゴールド補助ピンバー")
     evs = []
     for sym in syms:
         evs += doc["symbols"][sym].get("recent_signals_72h") or []
@@ -2044,33 +2080,48 @@ def tab_discretionary() -> None:
                           f'LONG {c.get("SIGNAL_LONG", 0)} ／ SHORT {c.get("SIGNAL_SHORT", 0)}'
                           f' ／ BREAKOUT {int(c.get("BREAKOUT_LONG", 0)) + int(c.get("BREAKOUT_SHORT", 0))}'
                           f' ／ WATCH {int(c.get("WATCH_LONG", 0)) + int(c.get("WATCH_SHORT", 0))}'
-                          + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym in _DZ_GOLD else "")))
+                          + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym in _DZ_GOLD else "")
+                          + (f' ／ 出来高急増 {int(c.get("VOL_SURGE", 0))}' if "VOL_SURGE" in c else "")))
     if counts:
         md(f'<div class="kpis kpis3">{"".join(counts)}</div>')
-    show_watch = st.checkbox("WATCH（条件接近）も表示", value=False, key="dz_show_watch")
+    fc1, fc2 = st.columns(2)
+    with fc1:
+        show_watch = st.checkbox("WATCH（条件接近）も表示", value=False, key="dz_show_watch")
+    with fc2:
+        show_surge = st.checkbox("出来高急増（VOL_SURGE）も表示", value=True, key="dz_show_surge")
     if not show_watch:
         evs = [e for e in evs if not str(e.get("state", "")).startswith("WATCH")]
+    if not show_surge:
+        evs = [e for e in evs if e.get("kind") != "vol_surge"]
     evs.sort(key=lambda e: (e.get("bar_open_ms", 0), e.get("symbol", "")), reverse=True)
     if not evs:
         empty("直近72時間に表示対象のシグナルはありません。", "🕒")
     else:
-        head = ["確定時刻 (JST)", "銘柄", "種別", "方向", "終値", "日次VWAP", "RVOL(20)", "上位足環境", "参考損切り幅"]
+        head = ["確定時刻 (JST)", "銘柄", "種別", "方向", "終値", "日次VWAP", "RVOL(20)", "前足出来高比", "上位足環境", "参考損切り幅"]
         rows = []
         for e in evs:
             stt = str(e.get("state", ""))
-            tone = "pos" if stt.endswith("LONG") else ("neg" if stt.endswith("SHORT") else "neutral")
-            kind = ("補助ピンバー" if e.get("kind") == "aux_pinbar" else
+            is_vs = e.get("kind") == "vol_surge" or stt.startswith("VOL_SURGE")
+            tone = ("neutral" if is_vs else "pos" if stt.endswith("LONG") or stt == "VOL_SURGE_UP"
+                    else ("neg" if stt.endswith("SHORT") else "neutral"))
+            kind = ("出来高急増 VOL_SURGE" if is_vs else
+                    "補助ピンバー" if e.get("kind") == "aux_pinbar" else
                     "メイン SIGNAL" if stt.startswith("SIGNAL") else
                     "ブレイクアウト" if stt.startswith("BREAKOUT") else "メイン WATCH")
+            label = _s(e.get("state_ja"), stt)
+            if e.get("vol_surge") and not is_vs:
+                label += " ＋🔊出来高急増"
+            vpr = f'{_num(e.get("vol_prev_ratio"), 2)}倍' if e.get("vol_prev_ratio") is not None else "—"
             stop = f'{_num(e.get("stop_distance_pct"), 3)}%' if e.get("stop_distance_pct") is not None else "—"
             rows.append(
                 f'<tr><td class="nw">{esc(_s(e.get("bar_close_jst")))}</td>'
                 f'<td class="nw">{esc(_s(e.get("symbol")))}</td>'
                 f'<td class="nw">{esc(kind)}</td>'
-                f'<td class="nw">{pill(_s(e.get("state_ja"), stt), tone)}</td>'
+                f'<td class="nw">{pill(label, tone)}</td>'
                 f'<td class="nw">{_dz_price(e.get("close"), e.get("symbol"))}</td>'
                 f'<td class="nw">{_dz_price(e.get("day_vwap"), e.get("symbol"))}</td>'
-                f'<td class="nw">{_num(e.get("rvol20"), 2)}</td>'
+                f'<td class="nw">{_num(e.get("rvol20"), 2)}{" 🔊" if e.get("vol_surge") else ""}</td>'
+                f'<td class="nw">{esc(vpr)}</td>'
                 f'<td class="nw">{esc(_s(e.get("htf_bias_ja")))}</td>'
                 f'<td class="nw">{esc(stop)}</td></tr>')
         md(EXP_CSS + '<div class="exp-wrap"><table class="exp"><thead><tr>' + "".join(f"<th>{h}</th>" for h in head)
