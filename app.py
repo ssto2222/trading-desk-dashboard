@@ -1803,6 +1803,8 @@ DISC_CSS = """
 .dz-short { color:#FF9AA2; border-color: rgba(255,99,112,0.55); background: rgba(255,99,112,0.14); }
 .dz-watch { color:#F8D48A; border-color: rgba(245,184,75,0.55); background: rgba(245,184,75,0.14); }
 .dz-wait { color:#A9B3CC; border-color: rgba(138,148,173,0.4); background: rgba(138,148,173,0.10); }
+.dz-bo-long { color:#9CC4FF; border-color: rgba(108,140,255,0.7); background: rgba(108,140,255,0.20); }
+.dz-bo-short { color:#F0A6FF; border-color: rgba(197,92,255,0.65); background: rgba(197,92,255,0.18); }
 .dz-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:8px; }
 .dz-item { background: rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:6px 8px; min-width:0; }
 .dz-l { color:#8A94AD; font-size:.64rem; }
@@ -1820,14 +1822,21 @@ _DZ_COND_JA = {
     "LONG": {"sweep": "直近12本安値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより上で確定", "trend": "EMA20 > EMA50"},
     "SHORT": {"sweep": "直近12本高値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより下で確定", "trend": "EMA20 < EMA50"},
 }
+# ブレイクアウト型（攻め仕様 2026-12-24）の条件ラベル
+_DZ_BO_JA = {
+    "LONG": {"break": "直近12本高値を終値で上抜け", "rvol": "RVOL(20) ≥ 1.2", "vwap": "日次VWAPより上で確定", "trend": "EMA20 > EMA50"},
+    "SHORT": {"break": "直近12本安値を終値で下抜け", "rvol": "RVOL(20) ≥ 1.2", "vwap": "日次VWAPより下で確定", "trend": "EMA20 < EMA50"},
+}
 # ゴールド: XAUTUSDT（Bybit）。切替前スナップショットの GC=F も同じ扱いで表示する。
 _DZ_GOLD = ("XAUTUSDT", "GC=F")
 _DZ_STATE_SHORT = {"SIGNAL_LONG": "LONGシグナル", "SIGNAL_SHORT": "SHORTシグナル", "WATCH_LONG": "条件接近（WATCH）",
-                   "WATCH_SHORT": "条件接近（WATCH）", "WAIT": "待機（見送り）"}
+                   "WATCH_SHORT": "条件接近（WATCH）", "BREAKOUT_LONG": "ブレイクアウト LONG",
+                   "BREAKOUT_SHORT": "ブレイクアウト SHORT", "WAIT": "待機（見送り）"}
 
 
 def _dz_badge(state: str) -> str:
-    cls = {"SIGNAL_LONG": "dz-long", "SIGNAL_SHORT": "dz-short", "WATCH_LONG": "dz-watch", "WATCH_SHORT": "dz-watch"}.get(state, "dz-wait")
+    cls = {"SIGNAL_LONG": "dz-long", "SIGNAL_SHORT": "dz-short", "WATCH_LONG": "dz-watch", "WATCH_SHORT": "dz-watch",
+           "BREAKOUT_LONG": "dz-bo-long", "BREAKOUT_SHORT": "dz-bo-short"}.get(state, "dz-wait")
     label = _DZ_STATE_SHORT.get(state, state)
     if state == "WATCH_LONG":
         label += " LONG"
@@ -1851,6 +1860,16 @@ def _dz_checklist(conds: dict, side: str) -> str:
     for k in ("sweep", "rvol", "vwap", "trend"):
         ok = bool(conds.get(k))
         lines.append(f'<div>{"✅" if ok else "⬜"} {esc(_DZ_COND_JA[side][k])}</div>')
+    return "".join(lines)
+
+
+def _dz_bo_checklist(conds: dict, side: str) -> str:
+    if not conds:
+        return '<div class="dz-note">指標のウォームアップ中</div>'
+    lines = []
+    for k in ("break", "rvol", "vwap", "trend"):
+        ok = bool(conds.get(k))
+        lines.append(f'<div>{"✅" if ok else "⬜"} {esc(_DZ_BO_JA[side][k])}</div>')
     return "".join(lines)
 
 
@@ -1899,6 +1918,17 @@ def _dz_card(sym: str, s: dict) -> None:
         note = f'<div class="dz-note">⚠ {esc(L.get("missing_condition_ja"))} が未達です。</div>'
     chk = (f'<div class="dz-chk"><div class="hd">LONG条件 {esc(L.get("long_met", 0))}/4</div>{_dz_checklist(L.get("conditions_long") or {}, "LONG")}'
            f'<div class="hd" style="margin-top:4px">SHORT条件 {esc(L.get("short_met", 0))}/4</div>{_dz_checklist(L.get("conditions_short") or {}, "SHORT")}</div>')
+    if "breakout_conditions_long" in L:
+        chk += (f'<div class="dz-chk" style="margin-top:6px;border-top:1px dashed rgba(255,255,255,0.08);padding-top:4px">'
+                f'<div class="hd">ブレイクアウト LONG条件（攻め仕様） {esc(L.get("breakout_long_met", 0))}/4</div>'
+                f'{_dz_bo_checklist(L.get("breakout_conditions_long") or {}, "LONG")}'
+                f'<div class="hd" style="margin-top:4px">ブレイクアウト SHORT条件（攻め仕様） {esc(L.get("breakout_short_met", 0))}/4</div>'
+                f'{_dz_bo_checklist(L.get("breakout_conditions_short") or {}, "SHORT")}</div>')
+    if str(state).startswith("BREAKOUT"):
+        note = ('<div class="dz-note">🚀 ブレイクアウト型が成立しています（終値で直近12本高安値を抜け＋RVOL≥1.2＋VWAP＋EMA順張り）。'
+                '下の参考水準（エントリー・損切り・利確1.5R/2R・20本タイムストップ）を参照してください。</div>')
+    elif str(state).startswith("WATCH"):
+        note += '<div class="dz-note">👀 攻め仕様では WATCH（3/4条件）も通知対象です。</div>'
     htf_txt = ""
     if htf:
         if sym == "BTCUSDT":
@@ -1946,13 +1976,14 @@ def _dz_chart(sym: str, s: dict) -> None:
                              hovertemplate="EMA20 %{y:,.2f}<extra></extra>"))
     fig.add_trace(go.Scatter(x=df["t"], y=df["ema50"], mode="lines", line=dict(color="#C58CFF", width=1.5), name="EMA50",
                              hovertemplate="EMA50 %{y:,.2f}<extra></extra>"))
-    marks = df[df["state"].isin(["SIGNAL_LONG", "SIGNAL_SHORT", "WATCH_LONG", "WATCH_SHORT"])]
+    marks = df[df["state"].isin(["SIGNAL_LONG", "SIGNAL_SHORT", "WATCH_LONG", "WATCH_SHORT", "BREAKOUT_LONG", "BREAKOUT_SHORT"])]
     for stt, color, symbol, col in (("SIGNAL_LONG", "#34C78A", "triangle-up", "low"), ("SIGNAL_SHORT", "#FF6370", "triangle-down", "high"),
+                                    ("BREAKOUT_LONG", "#6C8CFF", "diamond", "low"), ("BREAKOUT_SHORT", "#C55CFF", "diamond", "high"),
                                     ("WATCH_LONG", "#F5B84B", "circle-open", "low"), ("WATCH_SHORT", "#F5B84B", "circle-open", "high")):
         m = marks[marks["state"] == stt]
         if len(m):
             fig.add_trace(go.Scatter(x=m["t"], y=m[col], mode="markers", name=_s(stt),
-                                     marker=dict(color=color, size=10 if stt.startswith("SIGNAL") else 7, symbol=symbol),
+                                     marker=dict(color=color, size=10 if stt.startswith(("SIGNAL", "BREAKOUT")) else 7, symbol=symbol),
                                      hovertemplate=f"{stt} " + "%{x|%m/%d %H:%M}<extra></extra>"))
     _style_fig(fig, height=340)
     fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.08, x=0, font=dict(size=10)),
@@ -1963,7 +1994,7 @@ def _dz_chart(sym: str, s: dict) -> None:
 
 def tab_discretionary() -> None:
     md(DISC_CSS)
-    section("🎯 裁量トレード監視", "15分足の参考シグナル（BTCUSDT / XAUTUSDT）・自動発注なし")
+    section("🎯 裁量トレード監視", "15分足の参考シグナル（BTCUSDT / XAUTUSDT）・攻め仕様・自動発注なし")
     doc = read_json(DISC_SIGNALS)
     if not isinstance(doc, dict) or not doc.get("symbols"):
         empty("裁量シグナルのスナップショット（discretionary_signals.json）がまだありません。", "🎯")
@@ -1977,8 +2008,12 @@ def tab_discretionary() -> None:
         warns.append(f"{sym}: データ取得エラー {e}")
     banner = (f'<div class="dz-banner{" dz-warn" if warns else ""}"><b>15分足 裁量トレード参考シグナル</b> · 自動発注はしません（表示のみ） · '
               f'最終更新 <b>{esc(_s(doc.get("generated_at_jst")))} JST</b><br>'
-              '判定: 直近12本スイープ ＋ RVOL(20)≥1.5 ＋ 日次VWAP奪還/維持 ＋ 15分足EMA20/EMA50順張り（EXP-30 Track B 系）。'
-              '4条件すべて＝シグナル、3条件＝条件接近（WATCH）。上位足の環境認識は参考フィルタです。<br>'
+              '<b>攻め仕様（2026-12-24〜）:</b> WATCH（3/4条件）も通知対象 ＋ ブレイクアウト型を追加。'
+              '優先順位は SIGNAL ＞ BREAKOUT ＞ WATCH ＞ 待機。<br>'
+              '① スイープ＋VWAP回復型: 直近12本スイープ ＋ RVOL(20)≥1.5 ＋ 日次VWAP奪還/維持 ＋ 15分足EMA20/EMA50順張り（EXP-30 Track B 系）。'
+              '4条件すべて＝シグナル（SIGNAL）、3条件＝条件接近（WATCH）。<br>'
+              '② ブレイクアウト型: 終値が直近12本高値を上抜け（SHORTは安値を下抜け） ＋ RVOL(20)≥1.2 ＋ 日次VWAPの上（SHORTは下） ＋ EMA20/EMA50順張り '
+              '→ BREAKOUT LONG / SHORT。上位足の環境認識は参考フィルタです。<br>'
               '※ EXP-29/30 はデスク基準（DSR等）を満たさず「見送り」となった検証です。優位性が確認された手法ではないため、裁量判断の参考としてのみ使ってください。<br>'
               'データ: BTC = Bybit BTCUSDT ／ ゴールド = Bybit XAUTUSDT（テザーゴールド1オンス連動の無期限、24時間取引）。現物 XAUUSD とは数ドル程度の乖離があります。'
               + ("<br>⚠ " + esc(" ／ ".join(warns)) if warns else "") + "</div>")
@@ -1990,14 +2025,14 @@ def tab_discretionary() -> None:
         with col:
             _dz_card(sym, doc["symbols"][sym])
 
-    section("直近12時間（48本）の15分足", "ローソク足＋日次VWAP＋EMA20/50＋12本高安値バンド・▲▼＝シグナル、○＝WATCH")
+    section("直近12時間（48本）の15分足", "ローソク足＋日次VWAP＋EMA20/50＋12本高安値バンド・▲▼＝シグナル、◆＝ブレイクアウト、○＝WATCH")
     cols = st.columns(len(syms)) if syms else []
     for col, sym in zip(cols, syms):
         with col:
             md(f'<div class="dz-note"><b>{esc(doc["symbols"][sym].get("label", sym))}</b>（横軸は足の開始時刻 JST）</div>')
             _dz_chart(sym, doc["symbols"][sym])
 
-    section("直近72時間のシグナル履歴", "SIGNAL / WATCH とゴールド補助ピンバー")
+    section("直近72時間のシグナル履歴", "SIGNAL / BREAKOUT / WATCH とゴールド補助ピンバー")
     evs = []
     for sym in syms:
         evs += doc["symbols"][sym].get("recent_signals_72h") or []
@@ -2006,7 +2041,9 @@ def tab_discretionary() -> None:
         c = doc["symbols"][sym].get("counts_72h") or {}
         counts.append(kpi(doc["symbols"][sym].get("label", sym),
                           f'SIGNAL {int(c.get("SIGNAL_LONG", 0)) + int(c.get("SIGNAL_SHORT", 0))} 件',
-                          f'LONG {c.get("SIGNAL_LONG", 0)} ／ SHORT {c.get("SIGNAL_SHORT", 0)} ／ WATCH {int(c.get("WATCH_LONG", 0)) + int(c.get("WATCH_SHORT", 0))}'
+                          f'LONG {c.get("SIGNAL_LONG", 0)} ／ SHORT {c.get("SIGNAL_SHORT", 0)}'
+                          f' ／ BREAKOUT {int(c.get("BREAKOUT_LONG", 0)) + int(c.get("BREAKOUT_SHORT", 0))}'
+                          f' ／ WATCH {int(c.get("WATCH_LONG", 0)) + int(c.get("WATCH_SHORT", 0))}'
                           + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym in _DZ_GOLD else "")))
     if counts:
         md(f'<div class="kpis kpis3">{"".join(counts)}</div>')
@@ -2022,7 +2059,9 @@ def tab_discretionary() -> None:
         for e in evs:
             stt = str(e.get("state", ""))
             tone = "pos" if stt.endswith("LONG") else ("neg" if stt.endswith("SHORT") else "neutral")
-            kind = "補助ピンバー" if e.get("kind") == "aux_pinbar" else ("メイン SIGNAL" if stt.startswith("SIGNAL") else "メイン WATCH")
+            kind = ("補助ピンバー" if e.get("kind") == "aux_pinbar" else
+                    "メイン SIGNAL" if stt.startswith("SIGNAL") else
+                    "ブレイクアウト" if stt.startswith("BREAKOUT") else "メイン WATCH")
             stop = f'{_num(e.get("stop_distance_pct"), 3)}%' if e.get("stop_distance_pct") is not None else "—"
             rows.append(
                 f'<tr><td class="nw">{esc(_s(e.get("bar_close_jst")))}</td>'
