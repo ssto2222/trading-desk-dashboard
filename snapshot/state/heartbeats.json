@@ -12,28 +12,28 @@
     "seconds": 0.03
   },
   "portfolio": {
-    "at": "2026-12-24T20:07:08+00:00",
+    "at": "2026-12-24T21:04:30+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.06
+    "seconds": 0.08
   },
   "risk": {
-    "at": "2026-12-24T20:07:08+00:00",
+    "at": "2026-12-24T21:04:30+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-    "seconds": 0.02
+    "seconds": 0.03
   },
   "execute": {
-    "at": "2026-12-24T20:07:08+00:00",
+    "at": "2026-12-24T21:04:30+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
     "seconds": 0.01
   },
   "scout": {
-    "at": "2026-12-24T19:51:26+00:00",
-    "status": "ok",
-    "summary": "9 markets read, 1 in uptrend, 0 regime changes",
-    "seconds": 1.56
+    "at": "2026-12-24T20:52:57+00:00",
+    "status": "error",
+    "summary": "ValueError: Yahoo returned no data for SOL-USD",
+    "seconds": 10.95
   },
   "research": {
     "at": "2026-12-24T02:14:37+00:00",

@@ -57,3 +57,4 @@
 {"at": "2026-12-23T12:22:01+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 104885)"}
 {"at": "2026-12-24T02:14:37+00:00", "agent": "research", "kind": "hunt_done", "message": "4237 tested, 137 passed, 2 sent to Validator"}
 {"at": "2026-12-24T07:28:38+00:00", "agent": "scout", "kind": "regime_change", "message": "BTC-USD: downtrend/high -> downtrend/normal", "symbol": "BTC-USD"}
+{"at": "2026-12-24T20:52:57+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for SOL-USD"}
