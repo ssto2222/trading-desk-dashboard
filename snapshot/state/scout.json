@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T20:20:31+00:00",
+  "at": "2026-12-24T22:21:40+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -33,48 +33,48 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 48337.78125,
+      "price": 48541.859375,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.7538,
+      "ann_vol": 0.7568,
       "vol_percentile": 0.77,
       "hurst": 0.55,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.83,
-      "rsi_14": 45.2,
-      "ret_1w": 0.0274,
-      "ret_1m": -0.0838
+      "mispricing_z": 1.87,
+      "rsi_14": 45.7,
+      "ret_1w": 0.0318,
+      "ret_1m": -0.08
     },
     {
       "symbol": "ETH-USD",
-      "price": 1532.839966,
+      "price": 1548.189941,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.7398,
+      "ann_vol": 0.7413,
       "vol_percentile": 0.54,
       "hurst": 0.579,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.74,
-      "rsi_14": 48.6,
-      "ret_1w": -0.0195,
-      "ret_1m": -0.0485
+      "mispricing_z": 1.83,
+      "rsi_14": 50.0,
+      "ret_1w": -0.0097,
+      "ret_1m": -0.039
     },
     {
       "symbol": "SOL-USD",
-      "price": 59.810001,
+      "price": 61.029999,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.6813,
-      "vol_percentile": 0.25,
+      "ann_vol": 0.692,
+      "vol_percentile": 0.26,
       "hurst": 0.518,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.3,
-      "rsi_14": 44.9,
-      "ret_1w": -0.0078,
-      "ret_1m": -0.1306
+      "mispricing_z": 1.45,
+      "rsi_14": 47.6,
+      "ret_1w": 0.0124,
+      "ret_1m": -0.1129
     },
     {
       "symbol": "GC=F",
@@ -108,33 +108,33 @@
     },
     {
       "symbol": "USDJPY=X",
-      "price": 161.929001,
+      "price": 161.953995,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "uptrend",
       "vol_regime": "low",
-      "ann_vol": 0.0367,
+      "ann_vol": 0.0368,
       "vol_percentile": 0.02,
       "hurst": 0.501,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.48,
-      "rsi_14": 65.6,
-      "ret_1w": -0.0013,
-      "ret_1m": 0.0167
+      "mispricing_z": 0.51,
+      "rsi_14": 65.8,
+      "ret_1w": -0.0012,
+      "ret_1m": 0.0169
     },
     {
       "symbol": "EURUSD=X",
-      "price": 1.071008,
+      "price": 1.069976,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.067,
-      "vol_percentile": 0.54,
+      "ann_vol": 0.0667,
+      "vol_percentile": 0.53,
       "hurst": 0.525,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.17,
-      "rsi_14": 35.0,
-      "ret_1w": 0.0036,
-      "ret_1m": -0.023
+      "mispricing_z": -0.28,
+      "rsi_14": 33.8,
+      "ret_1w": 0.0026,
+      "ret_1m": -0.0239
     }
   ],
   "changes": []
