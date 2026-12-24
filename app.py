@@ -1779,6 +1779,275 @@ def regime_reference_panel() -> None:
        '<br>※ 表は横にスクロールできます</div>')
 
 
+# ---------------------------------------------------------------- 裁量トレード監視（15分足・参考シグナル）
+if MODE == "live":
+    DISC_SIGNALS = APP_DIR / "data" / "discretionary_signals.json"
+    DISC_HISTORY = APP_DIR / "data" / "discretionary_signal_history.jsonl"
+else:
+    DISC_SIGNALS = SNAPSHOT / "discretionary_signals.json"
+    DISC_HISTORY = SNAPSHOT / "discretionary_signal_history.jsonl"
+
+DISC_CSS = """
+<style>
+.dz-banner { border-radius:14px; padding:10px 14px; border:1px solid rgba(108,140,255,0.35);
+             background: linear-gradient(180deg, rgba(108,140,255,0.10), rgba(255,255,255,0.02)); margin: 2px 0 10px;
+             color:#C9D2EA; font-size:.78rem; line-height:1.55; }
+.dz-banner b { color:#EEF2FF; }
+.dz-warn { border-color: rgba(245,184,75,0.55) !important; background: linear-gradient(180deg, rgba(245,184,75,0.12), rgba(255,255,255,0.02)) !important; }
+.dz-card { border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:12px 14px; margin: 2px 0 8px;
+           background: rgba(255,255,255,0.03); }
+.dz-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.dz-name { font-weight:700; color:#F3F6FF; font-size:1.0rem; }
+.dz-badge { display:inline-block; border-radius:999px; padding:4px 12px; font-weight:700; font-size:.82rem; border:1px solid; }
+.dz-long { color:#7BE0B0; border-color: rgba(52,199,138,0.55); background: rgba(52,199,138,0.14); }
+.dz-short { color:#FF9AA2; border-color: rgba(255,99,112,0.55); background: rgba(255,99,112,0.14); }
+.dz-watch { color:#F8D48A; border-color: rgba(245,184,75,0.55); background: rgba(245,184,75,0.14); }
+.dz-wait { color:#A9B3CC; border-color: rgba(138,148,173,0.4); background: rgba(138,148,173,0.10); }
+.dz-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:8px; }
+.dz-item { background: rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:6px 8px; min-width:0; }
+.dz-l { color:#8A94AD; font-size:.64rem; }
+.dz-v { color:#F3F6FF; font-weight:700; font-size:.86rem; margin-top:1px; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.dz-chk { font-size:.76rem; line-height:1.7; color:#C9D2EA; }
+.dz-chk .hd { color:#8A94AD; font-size:.68rem; font-weight:600; }
+.dz-lv { font-size:.74rem; line-height:1.6; color:#C9D2EA; margin-top:6px; border-top:1px dashed rgba(255,255,255,0.08); padding-top:6px; }
+.dz-lv b { color:#EEF2FF; }
+.dz-note { color:#8A94AD; font-size:.68rem; line-height:1.5; margin-top:4px; }
+@media (max-width: 760px) { .dz-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
+"""
+
+_DZ_COND_JA = {
+    "LONG": {"sweep": "直近12本安値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより上で確定", "trend": "EMA20 > EMA50"},
+    "SHORT": {"sweep": "直近12本高値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより下で確定", "trend": "EMA20 < EMA50"},
+}
+_DZ_STATE_SHORT = {"SIGNAL_LONG": "LONGシグナル", "SIGNAL_SHORT": "SHORTシグナル", "WATCH_LONG": "条件接近（WATCH）",
+                   "WATCH_SHORT": "条件接近（WATCH）", "WAIT": "待機（見送り）"}
+
+
+def _dz_badge(state: str) -> str:
+    cls = {"SIGNAL_LONG": "dz-long", "SIGNAL_SHORT": "dz-short", "WATCH_LONG": "dz-watch", "WATCH_SHORT": "dz-watch"}.get(state, "dz-wait")
+    label = _DZ_STATE_SHORT.get(state, state)
+    if state == "WATCH_LONG":
+        label += " LONG"
+    elif state == "WATCH_SHORT":
+        label += " SHORT"
+    return f'<span class="dz-badge {cls}">{esc(label)}</span>'
+
+
+def _dz_price(v, sym: str) -> str:
+    try:
+        x = float(v)
+    except Exception:
+        return "—"
+    return f"{x:,.1f}" if sym == "BTCUSDT" else f"{x:,.2f}"
+
+
+def _dz_checklist(conds: dict, side: str) -> str:
+    if not conds:
+        return '<div class="dz-note">指標のウォームアップ中</div>'
+    lines = []
+    for k in ("sweep", "rvol", "vwap", "trend"):
+        ok = bool(conds.get(k))
+        lines.append(f'<div>{"✅" if ok else "⬜"} {esc(_DZ_COND_JA[side][k])}</div>')
+    return "".join(lines)
+
+
+def _dz_levels(lv: dict, sym: str) -> str:
+    if not lv:
+        return ""
+    out = []
+    for side, x in lv.items():
+        ja = "ロング" if side == "LONG" else "ショート"
+        cands = x.get("stop_candidates") or {}
+        cand_txt = " ／ ".join(
+            f'{esc(k)} {_dz_price(v.get("price"), sym)}（{_num(v.get("distance_pct"), 3)}%）' for k, v in cands.items())
+        out.append(
+            f'<div class="dz-lv"><b>{ja}の場合</b><br>'
+            f'入り方: {esc(x.get("entry_method"))} → 基準 {_dz_price(x.get("entry_trigger"), sym)}<br>'
+            f'損切り候補: {cand_txt}<br>'
+            f'参考損切り: <b>{_dz_price(x.get("stop_reference"), sym)}</b>（{esc(x.get("stop_reference_basis"))}・{_num(x.get("stop_distance_pct"), 3)}%）'
+            f' ／ 近い方の損切りなら 1.5R {_dz_price(x.get("tp_1_5r_near_stop"), sym)}・2R {_dz_price(x.get("tp_2r_near_stop"), sym)}<br>'
+            f'利確: 1.5R <b>{_dz_price(x.get("tp_1_5r"), sym)}</b> ／ 2.0R <b>{_dz_price(x.get("tp_2r"), sym)}</b>'
+            f' ／ 時間決済: {esc(x.get("time_stop_bars"))}本（{_num(x.get("time_stop_hours"), 0)}時間）</div>')
+    return "".join(out)
+
+
+def _dz_card(sym: str, s: dict) -> None:
+    L = s.get("latest") or {}
+    htf = L.get("htf") or {}
+    fr = s.get("freshness") or {}
+    state = L.get("state", "WAIT")
+    head = (f'<div class="dz-top"><span class="dz-name">{esc(s.get("label", sym))}</span>{_dz_badge(state)}</div>')
+    items = [
+        ("最新確定15分足", f'{_s(L.get("bar_close_jst"))} JST', f'足開始 {_s(L.get("bar_open_jst"))}'),
+        ("終値", _dz_price(L.get("close"), sym), f'高値 {_dz_price(L.get("high"), sym)} ／ 安値 {_dz_price(L.get("low"), sym)}'),
+        ("日次VWAP (UTC区切り)", _dz_price(L.get("day_vwap"), sym), ""),
+        ("RVOL(20)", _num(L.get("rvol20"), 2), "基準 1.5"),
+        ("EMA20 / EMA50", f'{_dz_price(L.get("ema20"), sym)} / {_dz_price(L.get("ema50"), sym)}', ""),
+        ("ATR(14)", _dz_price(L.get("atr14"), sym), ""),
+        ("12本高値 / 安値", f'{_dz_price(L.get("prev12_high"), sym)} / {_dz_price(L.get("prev12_low"), sym)}', "直前12本"),
+        (f'上位足 {_s(htf.get("timeframe"), "")}', _s(htf.get("bias_ja")), f'{_s(htf.get("bar_open_jst"))}'),
+        ("データ鮮度", {"ok": "最新", "market_closed": "市場クローズ", "stale": "停滞"}.get(fr.get("status"), "—"),
+         f'{_num(fr.get("age_minutes"), 0)}分前に確定'),
+    ]
+    grid = "".join(f'<div class="dz-item"><div class="dz-l">{esc(a)}</div><div class="dz-v">{esc(b)}</div>'
+                   + (f'<div class="dz-l">{esc(c)}</div>' if c else "") + "</div>" for a, b, c in items)
+    note = ""
+    if L.get("missing_condition_ja"):
+        note = f'<div class="dz-note">⚠ {esc(L.get("missing_condition_ja"))} が未達です。</div>'
+    chk = (f'<div class="dz-chk"><div class="hd">LONG条件 {esc(L.get("long_met", 0))}/4</div>{_dz_checklist(L.get("conditions_long") or {}, "LONG")}'
+           f'<div class="hd" style="margin-top:4px">SHORT条件 {esc(L.get("short_met", 0))}/4</div>{_dz_checklist(L.get("conditions_short") or {}, "SHORT")}</div>')
+    htf_txt = ""
+    if htf:
+        if sym == "BTCUSDT":
+            htf_txt = (f'EMA50 {_dz_price(htf.get("ema50"), sym)} ／ EMA200 {_dz_price(htf.get("ema200"), sym)} ／ '
+                       f'EMA50傾き {"上向き" if htf.get("ema50_slope_up") else "下向き"} ／ ER(20) {_num(htf.get("er20"), 3)} ／ '
+                       f'Donchian(20)位置 {_num(htf.get("donchian20_pos"), 2)}')
+        else:
+            htf_txt = (f'EMA50 {_dz_price(htf.get("ema50"), sym)} ／ EMA200 {_dz_price(htf.get("ema200"), sym)} ／ '
+                       f'雲 {_dz_price(htf.get("cloud_bottom"), sym)}〜{_dz_price(htf.get("cloud_top"), sym)}（{esc(_s(htf.get("cloud_position")))}） ／ '
+                       f'ER(20) {_num(htf.get("er20"), 3)}')
+    aux = ""
+    if sym == "GC=F":
+        a = L.get("aux_pinbar_signal") or {}
+        sig = a.get("signal")
+        aux = (f'<div class="dz-note">補助: EMA20反発ピンバー（EXP-29・参考 N=71）: '
+               f'<b>{"ロング点灯" if sig == "LONG" else ("ショート点灯" if sig == "SHORT" else "なし")}</b>'
+               f'（下ヒゲ比率 {_num(a.get("lower_wick_ratio"), 2)} ／ 上ヒゲ比率 {_num(a.get("upper_wick_ratio"), 2)}）</div>')
+    fresh = ""
+    if fr.get("status") in ("market_closed", "stale"):
+        fresh = f'<div class="dz-note">⚠ {esc(fr.get("message"))}</div>'
+    md(f'<div class="dz-card">{head}<div class="dz-grid">{grid}</div>{note}{chk}'
+       f'<div class="dz-note">上位足の内訳: {htf_txt}</div>{aux}{fresh}'
+       f'{_dz_levels(L.get("reference_levels") or {}, sym)}'
+       f'<div class="dz-note">※ ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨。水準は最新確定足ベースの参考値です。</div></div>')
+
+
+def _dz_chart(sym: str, s: dict) -> None:
+    rows = s.get("chart_48") or []
+    if not rows:
+        empty("チャート用データがありません。", "📉")
+        return
+    df = pd.DataFrame(rows)
+    df["t"] = pd.to_datetime(df["t_jst"])
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=df["t"], y=df["prev12_high"], mode="lines", line=dict(color="rgba(138,148,173,0.55)", width=1, dash="dot"),
+                             name="12本高値", hovertemplate="12本高値 %{y:,.2f}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=df["t"], y=df["prev12_low"], mode="lines", line=dict(color="rgba(138,148,173,0.55)", width=1, dash="dot"),
+                             fill="tonexty", fillcolor="rgba(138,148,173,0.06)", name="12本安値",
+                             hovertemplate="12本安値 %{y:,.2f}<extra></extra>"))
+    fig.add_trace(go.Candlestick(x=df["t"], open=df["open"], high=df["high"], low=df["low"], close=df["close"], name="15分足",
+                                 increasing_line_color="#34C78A", decreasing_line_color="#FF6370", showlegend=False))
+    fig.add_trace(go.Scatter(x=df["t"], y=df["day_vwap"], mode="lines", line=dict(color="#F5B84B", width=1.8), name="日次VWAP",
+                             hovertemplate="VWAP %{y:,.2f}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=df["t"], y=df["ema20"], mode="lines", line=dict(color=ACCENT, width=1.5), name="EMA20",
+                             hovertemplate="EMA20 %{y:,.2f}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=df["t"], y=df["ema50"], mode="lines", line=dict(color="#C58CFF", width=1.5), name="EMA50",
+                             hovertemplate="EMA50 %{y:,.2f}<extra></extra>"))
+    marks = df[df["state"].isin(["SIGNAL_LONG", "SIGNAL_SHORT", "WATCH_LONG", "WATCH_SHORT"])]
+    for stt, color, symbol, col in (("SIGNAL_LONG", "#34C78A", "triangle-up", "low"), ("SIGNAL_SHORT", "#FF6370", "triangle-down", "high"),
+                                    ("WATCH_LONG", "#F5B84B", "circle-open", "low"), ("WATCH_SHORT", "#F5B84B", "circle-open", "high")):
+        m = marks[marks["state"] == stt]
+        if len(m):
+            fig.add_trace(go.Scatter(x=m["t"], y=m[col], mode="markers", name=_s(stt),
+                                     marker=dict(color=color, size=10 if stt.startswith("SIGNAL") else 7, symbol=symbol),
+                                     hovertemplate=f"{stt} " + "%{x|%m/%d %H:%M}<extra></extra>"))
+    _style_fig(fig, height=340)
+    fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.08, x=0, font=dict(size=10)),
+                      xaxis_rangeslider_visible=False)
+    fig.update_xaxes(tickformat="%m/%d %H:%M")
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False}, key=f"dz_chart_{sym}")
+
+
+def tab_discretionary() -> None:
+    md(DISC_CSS)
+    section("🎯 裁量トレード監視", "15分足の参考シグナル（BTCUSDT / GC=F）・自動発注なし")
+    doc = read_json(DISC_SIGNALS)
+    if not isinstance(doc, dict) or not doc.get("symbols"):
+        empty("裁量シグナルのスナップショット（discretionary_signals.json）がまだありません。", "🎯")
+        return
+    warns = []
+    for sym, s in doc["symbols"].items():
+        fr = s.get("freshness") or {}
+        if fr.get("status") in ("market_closed", "stale"):
+            warns.append(f'{s.get("label", sym)}: {fr.get("message")}')
+    for sym, e in (doc.get("errors") or {}).items():
+        warns.append(f"{sym}: データ取得エラー {e}")
+    banner = (f'<div class="dz-banner{" dz-warn" if warns else ""}"><b>15分足 裁量トレード参考シグナル</b> · 自動発注はしません（表示のみ） · '
+              f'最終更新 <b>{esc(_s(doc.get("generated_at_jst")))} JST</b><br>'
+              '判定: 直近12本スイープ ＋ RVOL(20)≥1.5 ＋ 日次VWAP奪還/維持 ＋ 15分足EMA20/EMA50順張り（EXP-30 Track B 系）。'
+              '4条件すべて＝シグナル、3条件＝条件接近（WATCH）。上位足の環境認識は参考フィルタです。<br>'
+              '※ EXP-29/30 はデスク基準（DSR等）を満たさず「見送り」となった検証です。優位性が確認された手法ではないため、裁量判断の参考としてのみ使ってください。'
+              + ("<br>⚠ " + esc(" ／ ".join(warns)) if warns else "") + "</div>")
+    md(banner)
+
+    syms = [s for s in ("BTCUSDT", "GC=F") if s in doc["symbols"]]
+    cols = st.columns(len(syms)) if syms else []
+    for col, sym in zip(cols, syms):
+        with col:
+            _dz_card(sym, doc["symbols"][sym])
+
+    section("直近12時間（48本）の15分足", "ローソク足＋日次VWAP＋EMA20/50＋12本高安値バンド・▲▼＝シグナル、○＝WATCH")
+    cols = st.columns(len(syms)) if syms else []
+    for col, sym in zip(cols, syms):
+        with col:
+            md(f'<div class="dz-note"><b>{esc(doc["symbols"][sym].get("label", sym))}</b>（横軸は足の開始時刻 JST）</div>')
+            _dz_chart(sym, doc["symbols"][sym])
+
+    section("直近72時間のシグナル履歴", "SIGNAL / WATCH とゴールド補助ピンバー")
+    evs = []
+    for sym in syms:
+        evs += doc["symbols"][sym].get("recent_signals_72h") or []
+    counts = []
+    for sym in syms:
+        c = doc["symbols"][sym].get("counts_72h") or {}
+        counts.append(kpi(doc["symbols"][sym].get("label", sym),
+                          f'SIGNAL {int(c.get("SIGNAL_LONG", 0)) + int(c.get("SIGNAL_SHORT", 0))} 件',
+                          f'LONG {c.get("SIGNAL_LONG", 0)} ／ SHORT {c.get("SIGNAL_SHORT", 0)} ／ WATCH {int(c.get("WATCH_LONG", 0)) + int(c.get("WATCH_SHORT", 0))}'
+                          + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym == "GC=F" else "")))
+    if counts:
+        md(f'<div class="kpis kpis3">{"".join(counts)}</div>')
+    show_watch = st.checkbox("WATCH（条件接近）も表示", value=False, key="dz_show_watch")
+    if not show_watch:
+        evs = [e for e in evs if not str(e.get("state", "")).startswith("WATCH")]
+    evs.sort(key=lambda e: (e.get("bar_open_ms", 0), e.get("symbol", "")), reverse=True)
+    if not evs:
+        empty("直近72時間に表示対象のシグナルはありません。", "🕒")
+    else:
+        head = ["確定時刻 (JST)", "銘柄", "種別", "方向", "終値", "日次VWAP", "RVOL(20)", "上位足環境", "参考損切り幅"]
+        rows = []
+        for e in evs:
+            stt = str(e.get("state", ""))
+            tone = "pos" if stt.endswith("LONG") else ("neg" if stt.endswith("SHORT") else "neutral")
+            kind = "補助ピンバー" if e.get("kind") == "aux_pinbar" else ("メイン SIGNAL" if stt.startswith("SIGNAL") else "メイン WATCH")
+            stop = f'{_num(e.get("stop_distance_pct"), 3)}%' if e.get("stop_distance_pct") is not None else "—"
+            rows.append(
+                f'<tr><td class="nw">{esc(_s(e.get("bar_close_jst")))}</td>'
+                f'<td class="nw">{esc(_s(e.get("symbol")))}</td>'
+                f'<td class="nw">{esc(kind)}</td>'
+                f'<td class="nw">{pill(_s(e.get("state_ja"), stt), tone)}</td>'
+                f'<td class="nw">{_dz_price(e.get("close"), e.get("symbol"))}</td>'
+                f'<td class="nw">{_dz_price(e.get("day_vwap"), e.get("symbol"))}</td>'
+                f'<td class="nw">{_num(e.get("rvol20"), 2)}</td>'
+                f'<td class="nw">{esc(_s(e.get("htf_bias_ja")))}</td>'
+                f'<td class="nw">{esc(stop)}</td></tr>')
+        md(EXP_CSS + '<div class="exp-wrap"><table class="exp"><thead><tr>' + "".join(f"<th>{h}</th>" for h in head)
+           + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
+           '<div style="color:#5C6786;font-size:.66rem;margin:-2px 0 6px">※ 表は横にスクロールできます。確定時刻＝シグナル足の終了時刻（JST）</div>')
+
+    with st.expander("📌 裁量トレードの要点リマインダー"):
+        md('<div class="sc"><div class="sc-reason">'
+           '<ul style="margin:0;padding-left:18px;line-height:1.8">'
+           '<li><b>15分足で判断する。</b>5分足・1分足はコスト負けしやすく、EXP-30 でも5mはほぼ再現しなかったため見送り。</li>'
+           '<li><b>ピンバー単体は根拠にしない</b>（EXP-29 で方向エッジなし）。ゴールドの EMA20反発ピンバーは参考表示のみ（N=71）。</li>'
+           '<li><b>ヒゲ半値への指値は非推奨</b>（EXP-30 Track A で逆選択により悪化）。入るならシグナル足の高値/安値ブレイクか次足成行。</li>'
+           '<li><b>損切りは先に決める。</b>スイープ安値/高値の外側か 1.5×ATR のうち遠い方を基本に、近い方との差も確認。</li>'
+           '<li><b>20本＝5時間で区切る。</b>利確 1.5R / 2.0R に届かなくても時間決済。</li>'
+           '<li>上位足が逆方向（例: 日足が下降優位のときのロング）のときはサイズを落とすか見送る。</li>'
+           '<li>このタブは参考シグナルのみ。<b>自動発注は一切しません。</b></li>'
+           '</ul></div></div>')
+
+
 # ---------------------------------------------------------------- main
 st.set_page_config(page_title="Trading Desk ダッシュボード", page_icon="📈", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -1790,7 +2059,7 @@ inject_css()
 def body() -> None:
     d = load_all()
     render_header(d)
-    t1, t2, t3, t4, t5 = st.tabs(["概要", "決定事項", "やり取り", "リスク", "試行・検証管理"])
+    t1, t2, t3, t4, t5, t6 = st.tabs(["概要", "決定事項", "やり取り", "リスク", "試行・検証管理", "🎯 裁量トレード監視"])
     with t1:
         tab_overview(d)
     with t2:
@@ -1801,6 +2070,8 @@ def body() -> None:
         tab_risk(d)
     with t5:
         tab_experiments()
+    with t6:
+        tab_discretionary()
     c1, c2, _ = st.columns([1, 1, 3])
     if c1.button("↻ 今すぐ更新", width="stretch"):
         st.rerun(scope="fragment")

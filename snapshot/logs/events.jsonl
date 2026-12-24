@@ -54,3 +54,5 @@
 {"at": "2026-12-22T03:18:10+00:00", "agent": "scout", "kind": "regime_change", "message": "SPCX: range/transition/normal -> range/transition/low", "symbol": "SPCX"}
 {"at": "2026-12-23T02:16:55+00:00", "agent": "research", "kind": "hunt_done", "message": "4246 tested, 143 passed, 2 sent to Validator"}
 {"at": "2026-12-23T10:19:12+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 19580)"}
+{"at": "2026-12-23T12:22:01+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 104885)"}
+{"at": "2026-12-24T02:14:37+00:00", "agent": "research", "kind": "hunt_done", "message": "4237 tested, 137 passed, 2 sent to Validator"}
