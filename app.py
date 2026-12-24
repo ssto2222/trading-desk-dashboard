@@ -1820,6 +1820,8 @@ _DZ_COND_JA = {
     "LONG": {"sweep": "直近12本安値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより上で確定", "trend": "EMA20 > EMA50"},
     "SHORT": {"sweep": "直近12本高値スイープ", "rvol": "RVOL(20) ≥ 1.5", "vwap": "日次VWAPより下で確定", "trend": "EMA20 < EMA50"},
 }
+# ゴールド: XAUTUSDT（Bybit）。切替前スナップショットの GC=F も同じ扱いで表示する。
+_DZ_GOLD = ("XAUTUSDT", "GC=F")
 _DZ_STATE_SHORT = {"SIGNAL_LONG": "LONGシグナル", "SIGNAL_SHORT": "SHORTシグナル", "WATCH_LONG": "条件接近（WATCH）",
                    "WATCH_SHORT": "条件接近（WATCH）", "WAIT": "待機（見送り）"}
 
@@ -1908,7 +1910,7 @@ def _dz_card(sym: str, s: dict) -> None:
                        f'雲 {_dz_price(htf.get("cloud_bottom"), sym)}〜{_dz_price(htf.get("cloud_top"), sym)}（{esc(_s(htf.get("cloud_position")))}） ／ '
                        f'ER(20) {_num(htf.get("er20"), 3)}')
     aux = ""
-    if sym == "GC=F":
+    if sym in _DZ_GOLD:
         a = L.get("aux_pinbar_signal") or {}
         sig = a.get("signal")
         aux = (f'<div class="dz-note">補助: EMA20反発ピンバー（EXP-29・参考 N=71）: '
@@ -1961,7 +1963,7 @@ def _dz_chart(sym: str, s: dict) -> None:
 
 def tab_discretionary() -> None:
     md(DISC_CSS)
-    section("🎯 裁量トレード監視", "15分足の参考シグナル（BTCUSDT / GC=F）・自動発注なし")
+    section("🎯 裁量トレード監視", "15分足の参考シグナル（BTCUSDT / XAUTUSDT）・自動発注なし")
     doc = read_json(DISC_SIGNALS)
     if not isinstance(doc, dict) or not doc.get("symbols"):
         empty("裁量シグナルのスナップショット（discretionary_signals.json）がまだありません。", "🎯")
@@ -1977,11 +1979,12 @@ def tab_discretionary() -> None:
               f'最終更新 <b>{esc(_s(doc.get("generated_at_jst")))} JST</b><br>'
               '判定: 直近12本スイープ ＋ RVOL(20)≥1.5 ＋ 日次VWAP奪還/維持 ＋ 15分足EMA20/EMA50順張り（EXP-30 Track B 系）。'
               '4条件すべて＝シグナル、3条件＝条件接近（WATCH）。上位足の環境認識は参考フィルタです。<br>'
-              '※ EXP-29/30 はデスク基準（DSR等）を満たさず「見送り」となった検証です。優位性が確認された手法ではないため、裁量判断の参考としてのみ使ってください。'
+              '※ EXP-29/30 はデスク基準（DSR等）を満たさず「見送り」となった検証です。優位性が確認された手法ではないため、裁量判断の参考としてのみ使ってください。<br>'
+              'データ: BTC = Bybit BTCUSDT ／ ゴールド = Bybit XAUTUSDT（テザーゴールド1オンス連動の無期限、24時間取引）。現物 XAUUSD とは数ドル程度の乖離があります。'
               + ("<br>⚠ " + esc(" ／ ".join(warns)) if warns else "") + "</div>")
     md(banner)
 
-    syms = [s for s in ("BTCUSDT", "GC=F") if s in doc["symbols"]]
+    syms = [s for s in ("BTCUSDT",) + _DZ_GOLD if s in doc["symbols"]]
     cols = st.columns(len(syms)) if syms else []
     for col, sym in zip(cols, syms):
         with col:
@@ -2004,7 +2007,7 @@ def tab_discretionary() -> None:
         counts.append(kpi(doc["symbols"][sym].get("label", sym),
                           f'SIGNAL {int(c.get("SIGNAL_LONG", 0)) + int(c.get("SIGNAL_SHORT", 0))} 件',
                           f'LONG {c.get("SIGNAL_LONG", 0)} ／ SHORT {c.get("SIGNAL_SHORT", 0)} ／ WATCH {int(c.get("WATCH_LONG", 0)) + int(c.get("WATCH_SHORT", 0))}'
-                          + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym == "GC=F" else "")))
+                          + (f' ／ 補助ピンバー {c.get("AUX_PINBAR", 0)}' if sym in _DZ_GOLD else "")))
     if counts:
         md(f'<div class="kpis kpis3">{"".join(counts)}</div>')
     show_watch = st.checkbox("WATCH（条件接近）も表示", value=False, key="dz_show_watch")
