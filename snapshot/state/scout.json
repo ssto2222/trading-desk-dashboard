@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-24T05:28:37+00:00",
+  "at": "2026-12-24T06:28:37+00:00",
   "markets": [
     {
       "symbol": "YM=F",
-      "price": 50642.0,
+      "price": 50651.0,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "range/transition",
       "vol_regime": "high",
@@ -11,14 +11,14 @@
       "vol_percentile": 0.8,
       "hurst": 0.371,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 0.99,
-      "rsi_14": 53.8,
-      "ret_1w": 0.0341,
-      "ret_1m": 0.0116
+      "mispricing_z": 1.0,
+      "rsi_14": 53.9,
+      "ret_1w": 0.0343,
+      "ret_1m": 0.0118
     },
     {
       "symbol": "NQ=F",
-      "price": 28160.5,
+      "price": 28161.75,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
@@ -29,67 +29,67 @@
       "mispricing_z": 1.81,
       "rsi_14": 57.4,
       "ret_1w": 0.0283,
-      "ret_1m": 0.0717
+      "ret_1m": 0.0718
     },
     {
       "symbol": "BTC-USD",
-      "price": 47382.328125,
+      "price": 47796.808594,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.9619,
-      "vol_percentile": 0.9,
+      "ann_vol": 0.9611,
+      "vol_percentile": 0.89,
       "hurst": 0.549,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 1.65,
-      "rsi_14": 42.1,
-      "ret_1w": 0.0367,
-      "ret_1m": -0.1951
+      "mispricing_z": 1.74,
+      "rsi_14": 43.0,
+      "ret_1w": 0.0458,
+      "ret_1m": -0.1881
     },
     {
       "symbol": "ETH-USD",
-      "price": 1538.51001,
+      "price": 1545.579956,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9186,
+      "ann_vol": 0.9185,
       "vol_percentile": 0.75,
       "hurst": 0.579,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.83,
-      "rsi_14": 49.0,
-      "ret_1w": 0.0157,
-      "ret_1m": -0.0647
+      "mispricing_z": 1.87,
+      "rsi_14": 49.6,
+      "ret_1w": 0.0203,
+      "ret_1m": -0.0604
     },
     {
       "symbol": "SOL-USD",
-      "price": 59.400002,
+      "price": 59.610001,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.9785,
+      "ann_vol": 0.9779,
       "vol_percentile": 0.57,
       "hurst": 0.518,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.26,
-      "rsi_14": 43.8,
-      "ret_1w": 0.0296,
-      "ret_1m": -0.1568
+      "mispricing_z": 1.29,
+      "rsi_14": 44.1,
+      "ret_1w": 0.0332,
+      "ret_1m": -0.1538
     },
     {
       "symbol": "GC=F",
-      "price": 3662.399902,
+      "price": 3669.600098,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
-      "ann_vol": 0.2408,
+      "ann_vol": 0.242,
       "vol_percentile": 0.9,
       "hurst": 0.5,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.64,
-      "rsi_14": 44.2,
-      "ret_1w": -0.0193,
-      "ret_1m": 0.0282
+      "mispricing_z": 0.69,
+      "rsi_14": 44.8,
+      "ret_1w": -0.0174,
+      "ret_1m": 0.0302
     },
     {
       "symbol": "SPCX",
@@ -108,22 +108,22 @@
     },
     {
       "symbol": "USDJPY=X",
-      "price": 161.828003,
+      "price": 161.867996,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "uptrend",
       "vol_regime": "low",
-      "ann_vol": 0.0365,
+      "ann_vol": 0.0366,
       "vol_percentile": 0.02,
       "hurst": 0.501,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.37,
-      "rsi_14": 64.8,
-      "ret_1w": -0.0019,
-      "ret_1m": 0.0161
+      "mispricing_z": 0.42,
+      "rsi_14": 65.1,
+      "ret_1w": -0.0017,
+      "ret_1m": 0.0164
     },
     {
       "symbol": "EURUSD=X",
-      "price": 1.068833,
+      "price": 1.069061,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
@@ -131,10 +131,10 @@
       "vol_percentile": 0.53,
       "hurst": 0.525,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.39,
-      "rsi_14": 33.0,
-      "ret_1w": 0.0016,
-      "ret_1m": -0.025
+      "mispricing_z": -0.37,
+      "rsi_14": 33.1,
+      "ret_1w": 0.0018,
+      "ret_1m": -0.0248
     }
   ],
   "changes": []

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T05:59:01+00:00",
+  "at": "2026-12-24T06:53:36+00:00",
   "strategies": [
     {
       "id": "4a01ea8e1650",
@@ -29,6 +29,6 @@
     "NQ=F": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.1253,
-  "scale": 0.958
+  "portfolio_vol_unscaled": 0.1319,
+  "scale": 0.91
 }
