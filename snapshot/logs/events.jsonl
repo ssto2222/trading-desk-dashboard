@@ -60,3 +60,4 @@
 {"at": "2026-12-24T20:52:57+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for SOL-USD"}
 {"at": "2026-12-25T02:05:22+00:00", "agent": "research", "kind": "hunt_done", "message": "4333 tested, 133 passed, 2 sent to Validator"}
 {"at": "2026-12-25T02:55:55+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for GC=F"}
+{"at": "2026-12-25T20:19:21+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for SOL-USD"}
