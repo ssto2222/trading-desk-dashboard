@@ -1,39 +1,39 @@
 {
   "chief": {
-    "at": "2026-12-25T21:33:47+00:00",
+    "at": "2026-12-26T12:47:46+00:00",
     "status": "ok",
-    "summary": "brief written, 0 items need a decision",
+    "summary": "brief written, 1 items need a decision",
     "seconds": 0.0
   },
   "validate": {
-    "at": "2026-12-26T06:23:14+00:00",
+    "at": "2026-12-26T12:24:13+00:00",
     "status": "ok",
     "summary": "3 approved, 0 rejected of 3 candidates",
-    "seconds": 0.03
+    "seconds": 0.53
   },
   "portfolio": {
-    "at": "2026-12-26T11:53:40+00:00",
+    "at": "2026-12-26T12:54:15+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.1
+    "seconds": 0.04
   },
   "risk": {
-    "at": "2026-12-26T11:53:40+00:00",
+    "at": "2026-12-26T12:54:15+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-    "seconds": 0.03
-  },
-  "execute": {
-    "at": "2026-12-26T11:53:40+00:00",
-    "status": "ok",
-    "summary": "0 fills, equity $100,000, 0 open positions",
     "seconds": 0.02
   },
-  "scout": {
-    "at": "2026-12-26T11:23:10+00:00",
+  "execute": {
+    "at": "2026-12-26T12:54:15+00:00",
     "status": "ok",
-    "summary": "9 markets read, 1 in uptrend, 0 regime changes",
-    "seconds": 2.53
+    "summary": "0 fills, equity $100,000, 0 open positions",
+    "seconds": 0.01
+  },
+  "scout": {
+    "at": "2026-12-26T12:27:10+00:00",
+    "status": "error",
+    "summary": "ValueError: Yahoo returned no data for USDJPY=X",
+    "seconds": 11.04
   },
   "research": {
     "at": "2026-12-26T02:09:03+00:00",

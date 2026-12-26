@@ -1,5 +1,7 @@
 {
-  "at": "2026-12-25T21:33:47+00:00",
-  "brief": ".desk/reports/brief-2026-12-25-2133.md",
-  "decisions": []
+  "at": "2026-12-26T12:47:46+00:00",
+  "brief": ".desk/reports/brief-2026-12-26-1247.md",
+  "decisions": [
+    "scout agent error: ValueError: Yahoo returned no data for USDJPY=X"
+  ]
 }
