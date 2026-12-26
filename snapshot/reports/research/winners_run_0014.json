@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-26T02:09:03Z",
+  "engine": "ai-trading-strategy-agents",
+  "settings": {
+    "provider": "offline",
+    "model": "quant-templates-v1",
+    "source": "yahoo",
+    "interval": "1d",
+    "fee_bps": 5.0,
+    "slippage_bps": 5.0,
+    "oos_fraction": 0.3
+  },
+  "strategies": [
+    {
+      "id": "ef678d99abaf",
+      "symbol": "BTC-USD",
+      "name": "Calm-uptrend carry (SMA50) [re-tuned parameters]",
+      "agent": "evolver",
+      "rules": {
+        "entry_long": "(((((close > sma(close,44) and stdev(ret,14) < stdev(ret,146)) and close > sma(close,79)) and close > sma(close,79)) and close > sma(close,79)) and close > sma(close,79)) and close > sma(close,79)",
+        "exit_long": "close < sma(close,44) or stdev(ret,14) > stdev(ret,146) * 1.65",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": 0.06,
+        "take_profit": null,
+        "max_hold_bars": 40
+      },
+      "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 2.165,
+        "sharpe_out_of_sample": 1.33,
+        "deflated_sharpe": 0.967,
+        "cagr": 0.9055,
+        "max_drawdown": 0.2939,
+        "trades": 89,
+        "win_rate": 0.382,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.8517,
+      "variants": 27
+    },
+    {
+      "id": "067e5bbbcaef",
+      "symbol": "NQ=F",
+      "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
+      "agent": "momentum_hunter",
+      "rules": {
+        "entry_long": "((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,100)) and close > sma(close,200)",
+        "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
+        "entry_short": null,
+        "exit_short": null,
+        "stop_loss": 0.04,
+        "take_profit": null,
+        "max_hold_bars": null
+      },
+      "thesis": "Evolved from a leader: added SMA200 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
+      "signal_now": "FLAT",
+      "metrics": {
+        "sharpe_in_sample": 1.331,
+        "sharpe_out_of_sample": 1.177,
+        "deflated_sharpe": 0.986,
+        "cagr": 0.1864,
+        "max_drawdown": 0.1275,
+        "trades": 20,
+        "win_rate": 0.6,
+        "walk_forward_positive": 1.0
+      },
+      "score": 1.2619,
+      "variants": 122
+    }
+  ]
+}

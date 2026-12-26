@@ -1,34 +1,29 @@
 {
-  "at": "2026-12-26T01:55:22+00:00",
+  "at": "2026-12-26T02:10:27+00:00",
   "strategies": [
     {
-      "id": "4a01ea8e1650",
+      "id": "ef678d99abaf",
       "symbol": "BTC-USD",
-      "name": "Calm-uptrend carry (SMA50) [new risk management]",
+      "name": "Calm-uptrend carry (SMA50) [re-tuned parameters]",
       "weight": 0.3,
       "signal": 0,
-      "ann_vol": 0.2555
+      "ann_vol": 0.245
     },
     {
-      "id": "94e4219b2c96",
+      "id": "067e5bbbcaef",
       "symbol": "NQ=F",
-      "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
+      "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
       "weight": 0.3,
       "signal": 0,
       "ann_vol": 0.138
     }
   ],
-  "merged": [
-    {
-      "id": "ed4a8c467b71",
-      "into": "4a01ea8e1650"
-    }
-  ],
+  "merged": [],
   "targets": {
     "BTC-USD": 0.0,
     "NQ=F": 0.0
   },
   "vol_target": 0.12,
-  "portfolio_vol_unscaled": 0.1236,
-  "scale": 0.971
+  "portfolio_vol_unscaled": 0.1241,
+  "scale": 0.967
 }
