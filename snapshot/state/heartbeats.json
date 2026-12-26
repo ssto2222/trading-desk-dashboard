@@ -12,22 +12,22 @@
     "seconds": 0.03
   },
   "portfolio": {
-    "at": "2026-12-26T01:24:22+00:00",
+    "at": "2026-12-26T01:40:22+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.8
-  },
-  "risk": {
-    "at": "2026-12-26T01:24:22+00:00",
-    "status": "ok",
-    "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
     "seconds": 0.1
   },
+  "risk": {
+    "at": "2026-12-26T01:40:22+00:00",
+    "status": "ok",
+    "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
+    "seconds": 0.04
+  },
   "execute": {
-    "at": "2026-12-26T01:24:22+00:00",
+    "at": "2026-12-26T01:40:22+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
-    "seconds": 0.03
+    "seconds": 0.01
   },
   "scout": {
     "at": "2026-12-26T01:19:52+00:00",
