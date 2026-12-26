@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T07:22:38+00:00",
+  "at": "2026-12-26T08:22:41+00:00",
   "markets": [
     {
       "symbol": "YM=F",
@@ -33,48 +33,48 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 49001.730469,
+      "price": 49142.808594,
       "last_bar": "2026-12-26T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.6594,
+      "ann_vol": 0.6578,
       "vol_percentile": 0.69,
       "hurst": 0.551,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.77,
-      "rsi_14": 47.0,
-      "ret_1w": 0.0893,
-      "ret_1m": 0.1391
+      "mispricing_z": 1.79,
+      "rsi_14": 47.3,
+      "ret_1w": 0.0924,
+      "ret_1m": 0.1424
     },
     {
       "symbol": "ETH-USD",
-      "price": 1559.670044,
+      "price": 1566.449951,
       "last_bar": "2026-12-26T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.62,
-      "vol_percentile": 0.37,
+      "ann_vol": 0.6173,
+      "vol_percentile": 0.36,
       "hurst": 0.579,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.71,
-      "rsi_14": 50.7,
-      "ret_1w": 0.0498,
-      "ret_1m": 0.1746
+      "mispricing_z": 1.75,
+      "rsi_14": 51.3,
+      "ret_1w": 0.0544,
+      "ret_1m": 0.1797
     },
     {
       "symbol": "SOL-USD",
-      "price": 59.810001,
+      "price": 59.849998,
       "last_bar": "2026-12-26T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "low",
-      "ann_vol": 0.6012,
+      "ann_vol": 0.6007,
       "vol_percentile": 0.16,
       "hurst": 0.518,
       "character": "mean-reverting (fade extremes)",
       "mispricing_z": 1.21,
-      "rsi_14": 45.1,
-      "ret_1w": 0.0311,
-      "ret_1m": 0.0578
+      "rsi_14": 45.2,
+      "ret_1w": 0.0318,
+      "ret_1m": 0.0585
     },
     {
       "symbol": "GC=F",
@@ -137,7 +137,5 @@
       "ret_1m": -0.0262
     }
   ],
-  "changes": [
-    "SOL-USD: downtrend/normal -> downtrend/low"
-  ]
+  "changes": []
 }
