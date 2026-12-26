@@ -102,5 +102,13 @@
     "tested": 4333,
     "winners": 133,
     "status": "ok"
+  },
+  {
+    "id": 14,
+    "started_at": "2026-12-26T02:08:32Z",
+    "finished_at": null,
+    "tested": 0,
+    "winners": 0,
+    "status": "running"
   }
 ]
