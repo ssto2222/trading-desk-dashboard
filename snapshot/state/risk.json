@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T19:22:25+00:00",
+  "at": "2026-12-27T19:54:52+00:00",
   "equity": 100000.0,
   "peak": 100000.0,
   "drawdown": 0.0,
@@ -18,7 +18,7 @@
     "NQ=F": 0.0
   },
   "flags": [
-    "NQ=F data 91h old, reduce-only"
+    "NQ=F data 92h old, reduce-only"
   ],
   "killed": false
 }
