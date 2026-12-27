@@ -93,3 +93,4 @@
 {"at": "2026-12-27T07:40:19+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 80h old, reduce-only"}
 {"at": "2026-12-27T07:56:01+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 80h old, reduce-only"}
 {"at": "2026-12-27T08:11:20+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 80h old, reduce-only"}
+{"at": "2026-12-27T08:26:21+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 80h old, reduce-only"}
