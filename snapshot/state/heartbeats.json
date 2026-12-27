@@ -1,6 +1,6 @@
 {
   "chief": {
-    "at": "2026-12-27T12:47:51+00:00",
+    "at": "2026-12-27T21:30:01+00:00",
     "status": "ok",
     "summary": "brief written, 0 items need a decision",
     "seconds": 0.0
@@ -12,22 +12,22 @@
     "seconds": 0.06
   },
   "portfolio": {
-    "at": "2026-12-27T21:13:00+00:00",
+    "at": "2026-12-27T21:28:01+00:00",
     "status": "ok",
     "summary": "2 independent bets (1 merged), 0 active, gross target 0%",
-    "seconds": 0.56
+    "seconds": 0.05
   },
   "risk": {
-    "at": "2026-12-27T21:13:00+00:00",
+    "at": "2026-12-27T21:28:01+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 1 flags",
-    "seconds": 0.04
+    "seconds": 0.03
   },
   "execute": {
-    "at": "2026-12-27T21:13:00+00:00",
+    "at": "2026-12-27T21:28:01+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
-    "seconds": 0.02
+    "seconds": 0.01
   },
   "scout": {
     "at": "2026-12-27T21:17:51+00:00",
