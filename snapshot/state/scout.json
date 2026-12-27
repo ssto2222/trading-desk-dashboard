@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-27T17:47:25+00:00",
+  "at": "2026-12-27T18:24:09+00:00",
   "markets": [
     {
       "symbol": "YM=F",
-      "price": 50857.0,
+      "price": 50880.0,
       "last_bar": "2026-12-24T00:00:00+00:00",
       "trend": "range/transition",
       "vol_regime": "high",
-      "ann_vol": 0.1858,
+      "ann_vol": 0.186,
       "vol_percentile": 0.8,
       "hurst": 0.371,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.18,
-      "rsi_14": 55.3,
-      "ret_1w": 0.0385,
-      "ret_1m": 0.0159
+      "mispricing_z": 1.2,
+      "rsi_14": 55.5,
+      "ret_1w": 0.039,
+      "ret_1m": 0.0164
     },
     {
       "symbol": "NQ=F",
