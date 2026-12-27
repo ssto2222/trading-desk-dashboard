@@ -103,3 +103,6 @@
 {"at": "2026-12-27T10:16:57+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 82h old, reduce-only"}
 {"at": "2026-12-27T10:41:50+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 83h old, reduce-only"}
 {"at": "2026-12-27T10:56:53+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 83h old, reduce-only"}
+{"at": "2026-12-27T11:19:55+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 83h old, reduce-only"}
+{"at": "2026-12-27T11:38:32+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 84h old, reduce-only"}
+{"at": "2026-12-27T11:57:19+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 84h old, reduce-only"}
