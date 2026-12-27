@@ -71,3 +71,6 @@
 {"at": "2026-12-27T01:11:40+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 73h old, reduce-only"}
 {"at": "2026-12-27T01:42:16+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 74h old, reduce-only"}
 {"at": "2026-12-27T02:05:56+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 74h old, reduce-only"}
+{"at": "2026-12-27T02:06:26+00:00", "agent": "research", "kind": "hunt_done", "message": "4285 tested, 138 passed, 2 sent to Validator"}
+{"at": "2026-12-27T02:21:00+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 74h old, reduce-only"}
+{"at": "2026-12-27T02:39:20+00:00", "agent": "risk", "kind": "limit", "message": "NQ=F data 75h old, reduce-only"}
