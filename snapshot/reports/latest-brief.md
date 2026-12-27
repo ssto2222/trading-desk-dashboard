@@ -1,4 +1,4 @@
-# Desk Brief | 2026-12-26 21:34 UTC
+# Desk Brief | 2026-12-27 12:47 UTC
 
 **Equity** $100,000 | **Today** +0.00% | **Drawdown** 0.0% | **Risk throttle** 1.00
 
@@ -8,28 +8,28 @@
 ## Team
 | Agent | Status | Last run | Summary |
 |---|---|---|---|
-| scout | ok | 10m ago | 9 markets read, 1 in uptrend, 0 regime changes |
-| research | ok | 19.4h ago | 4301 strategies tested, 149 passed the gate, 2 distinct candidates |
-| validate | ok | 3.2h ago | 3 approved, 0 rejected of 3 candidates |
-| portfolio | ok | 9m ago | 2 independent bets (1 merged), 0 active, gross target 0% |
-| risk | ok | 9m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags |
-| execute | ok | 9m ago | 0 fills, equity $100,000, 0 open positions |
+| scout | ok | 13m ago | 9 markets read, 1 in uptrend, 0 regime changes |
+| research | ok | 10.7h ago | 4285 strategies tested, 138 passed the gate, 2 distinct candidates |
+| validate | ok | 23m ago | 3 approved, 0 rejected of 3 candidates |
+| portfolio | ok | 13m ago | 2 independent bets (1 merged), 0 active, gross target 0% |
+| risk | ok | 13m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 1 flags |
+| execute | ok | 13m ago | 0 fills, equity $100,000, 0 open positions |
 
 ## Markets (Market Scout)
 | Market | Trend | Volatility | Hurst | RSI | 1M |
 |---|---|---|---|---|---|
-| YM=F | range/transition | high | 0.371 | 55.5 | +1.6% |
-| NQ=F | downtrend | high | 0.466 | 58.1 | +7.6% |
-| BTC-USD | downtrend | normal | 0.551 | 47.7 | +14.5% |
-| ETH-USD | downtrend | normal | 0.579 | 51.8 | +18.4% |
-| SOL-USD | downtrend | low | 0.518 | 45.4 | +6.0% |
-| GC=F | downtrend | high | 0.501 | 42.9 | +2.4% |
+| YM=F | range/transition | high | 0.371 | 55.3 | +1.6% |
+| NQ=F | downtrend | high | 0.466 | 57.9 | +7.5% |
+| BTC-USD | downtrend | normal | 0.551 | 49.0 | +7.1% |
+| ETH-USD | downtrend | normal | 0.579 | 53.5 | +11.2% |
+| SOL-USD | downtrend | low | 0.518 | 46.3 | -1.5% |
+| GC=F | downtrend | high | 0.501 | 43.3 | +2.5% |
 | SPCX | range/transition | low | 0.417 | 62.2 | +23.3% |
 | USDJPY=X | uptrend | low | 0.501 | 64.6 | +1.6% |
 | EURUSD=X | downtrend | normal | 0.525 | 32.1 | -2.6% |
 
 ## Research and validation
-- Strategy Researcher: 4301 strategies tested, 149 passed the 7-test gate, 3 candidates sent on
+- Strategy Researcher: 4285 strategies tested, 138 passed the 7-test gate, 3 candidates sent on
 - Validator: 3 approved, 0 rejected at 1.5x costs
 
 ## Portfolio (Portfolio Manager + Risk Officer)
