@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-23 19:54:48 JST",
+  "updated_at_jst": "2026-12-29 07:38:01 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -396,6 +396,42 @@
       "next_action": "両系統とも短期エントリータイミング指標として採用しない。EXP-24 / EXP-28 のシャドウ記録は継続。",
       "details": "1h MTF（ADX14>=20 かつ EMA20/EMA50）は足tの確定時刻以前に閉じた1h足のみ使用。出口は固定H=10/20とATR管理（SL1.5/TP2.5ATR、時間切れ20本、同一足SL/TP同時到達はSL優先、途中約定の約定足TPは不許可）。コスト往復 BTC 4.22bps / GC 4.00bps。GC 5mの出来高0は41本（0.306%）。",
       "source": "/workspace/custom-rule-test/entry-timing-exp30/ (report.md, summary.json, results_track_a.csv, results_track_b.csv, results_all.csv, causality_test.json, run_meta.json, diag_dsr.json, exp30_lib.py, run_exp30.py)"
+    },
+    {
+      "id": "EXP-31",
+      "status": "監視中",
+      "name": "学習期限後ホールドアウト最終試験（2026-10-01以降のデータで Validator 承認済み3戦略を評価）",
+      "target": "Validator 承認済み3戦略: 6e3054c4d401（NQ=F）、ef678d99abaf（BTC-USD）、ed4a8c467b71（BTC-USD）、日足",
+      "start": "2026-12-29",
+      "due": null,
+      "summary": "ステータス: 監視中（判定保留）。X投稿のガイド由来。2026-10-01〜2026-12-28（BTC 89本、NQ 61本）を最終試験とし、Validator と同じ1.5倍コスト（fee 7.5bps + slippage 7.5bps）でデスクのエンジンを再計算。再計算した OOS Sharpe は validated.json と一致（1.156 / 1.181 / 1.276）。ホールドアウト: 6e3054c4d401 Sharpe -2.6097、リターン -8.43%、取引1（10/1時点で保有中、11/2に決済）、同期間の買い持ち -8.14%。ef678d99abaf Sharpe -1.4767、リターン -4.96%、取引2（10/3〜10/17、10/19〜10/23）。ed4a8c467b71 Sharpe -0.7705、リターン -2.83%、取引1（10/1時点で保有中、10/23に決済）。BTC の買い持ちは同期間 -41.86%。3本とも損失だが、取引が1〜2回・約3か月しかなく、合否は判定保留。",
+      "next_action": "ホールドアウトの取引が各戦略5回以上たまるまで記録を続け、たまった時点で合否を判定する。デスクの採用・除外は変えない。",
+      "details": "注意: 3戦略は 2026-12-28 までのデータで選定・検証されており、2026-10-01 以降は実際には選定時に見えている期間。ガイドの『学習期限より後』とは違い、真の未見データではない。指示どおり未見として扱ったが、結果は参考値。取引数はエンジンのポジション変化から数えた。",
+      "source": "/workspace/custom-rule-test/paper-ideas/ (run_paper_ideas.py, results.json, report.md, COACH_RULES.md, coach_log.jsonl)"
+    },
+    {
+      "id": "EXP-32",
+      "status": "進行中",
+      "name": "Coach 運用ルール：週に1か所だけ変更し、変更内容と結果を記録する",
+      "target": "日次デスク（/workspace/grok-bot-trader）と 4h デスクの運用手順",
+      "start": "2026-12-29",
+      "due": null,
+      "summary": "ステータス: 進行中。X投稿のガイド由来の運用ルール。変更は週1か所まで、変更なしの週も可。変更前後は同じ銘柄・期間・コスト（1.5倍）で OOS Sharpe、取引数、最大DD、DSR、2026-10-01 以降のホールドアウトで比較する。採用の目安は5項目（OOS Sharpe 改善、取引20以上、DSR 0.90以上、ホールドアウト非悪化、フォワード4週間）。記録先は coach_log.jsonl で、初回行（2026-W53、変更なし）を記録済み。ルーティンは作成していない。案: 月曜 09:00 JST に提案、日曜 21:00 JST に判定。",
+      "next_action": "毎週のルーティンを作るかはユーザーが決める。作る場合は COACH_RULES.md のプロンプト案を使う。デスクへの反映は人間の承認後のみ。",
+      "details": "Coach は desk.yaml の risk: と portfolio:、execution.broker、src/ を変更しない。変更して再検証するたびに EXP-33 の試行回数に1を足す。",
+      "source": "/workspace/custom-rule-test/paper-ideas/COACH_RULES.md, /workspace/custom-rule-test/paper-ideas/coach_log.jsonl"
+    },
+    {
+      "id": "EXP-33",
+      "status": "完了",
+      "name": "試行回数に応じた合格ライン：t>3 を2回（全期間と OOS）の基準と DSR 基準の比較",
+      "target": "Validator 承認済み3戦略、および最新リサーチ run 16 でゲートを通過した121本",
+      "start": "2026-12-29",
+      "due": null,
+      "summary": "ステータス: 完了。t = 平均 / (標準偏差/√n) = 年率Sharpe × √年数（1.5倍コスト、エンジンの日次リターン）。承認済み3本: 6e3054c4d401 全期間 t 4.0504 / IS 3.5208 / OOS 2.0193、ef678d99abaf 全期間 6.2579 / IS 5.9312 / OOS 2.1063、ed4a8c467b71 全期間 4.6019 / IS 4.0287 / OOS 2.3016。3本とも全期間は t>3 だが OOS は t>3 に届かず、『t>3 を2回』は 0/3 通過。DSR 基準（0.90以上）では 3/3 通過。run 16 のゲート通過121本でも、DSR 0.90以上は 121/121、全期間 t>3 は 121/121、OOS t>3 は 0/121（OOS の t は 0.897〜2.1796）、『t>3 を2回』は 0/121。IS と OOS の組でも 0/121。",
+      "next_action": "公式基準は DSR >= 0.90 のまま変えない。t>3 を2回は参考の厳しい基準として記録する。OOS が約3年しかないため、t>3 には OOS の年率Sharpe が約 3/√3 ≈ 1.73 以上必要になる点に注意。",
+      "details": "全期間は OOS を含むので、全期間と OOS は独立した2回の検証ではない。独立に近い組として IS と OOS も計算した。参考: 1人で100回検証した場合の偽陽性率 1-0.95^100 ≈ 0.994。run 16 の tested は 4305。",
+      "source": "/workspace/custom-rule-test/paper-ideas/ (run_paper_ideas.py, results.json, report.md, COACH_RULES.md, coach_log.jsonl)"
     }
   ]
 }
