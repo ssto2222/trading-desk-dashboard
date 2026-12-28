@@ -122,9 +122,9 @@
   {
     "id": 16,
     "started_at": "2026-12-28T02:00:11Z",
-    "finished_at": null,
-    "tested": 0,
-    "winners": 0,
-    "status": "running"
+    "finished_at": "2026-12-28T02:09:38Z",
+    "tested": 4305,
+    "winners": 121,
+    "status": "ok"
   }
 ]

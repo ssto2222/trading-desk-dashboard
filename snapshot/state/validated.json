@@ -1,23 +1,23 @@
 {
-  "at": "2026-12-28T00:25:15+00:00",
-  "research_run": 15,
+  "at": "2026-12-28T02:25:50+00:00",
+  "research_run": 16,
   "approved": [
     {
-      "id": "067e5bbbcaef",
+      "id": "6e3054c4d401",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
-      "agent": "momentum_hunter",
+      "agent": "evolver",
       "spec": {
         "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
         "thesis": "Evolved from a leader: added SMA200 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
-        "agent": "momentum_hunter",
+        "agent": "evolver",
         "generation": 0,
-        "parent_id": "3ccef426e42f",
-        "entry_long": "((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,100)) and close > sma(close,200)",
+        "parent_id": "f6f81b8b9fb9",
+        "entry_long": "(((((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)",
         "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
         "stop_loss": 0.04
       },
-      "score": 1.26,
+      "score": 1.2608,
       "checks": {
         "trades": {
           "value": 20,
@@ -35,7 +35,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.984,
+          "value": 0.987,
           "pass": true,
           "needs": ">= 0.9"
         },
@@ -318,7 +318,7 @@
         "stop_loss": 0.06,
         "max_hold_bars": 40
       },
-      "score": 1.8243,
+      "score": 1.7948,
       "checks": {
         "trades": {
           "value": 89,
@@ -336,7 +336,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.971,
+          "value": 0.956,
           "pass": true,
           "needs": ">= 0.9"
         },
