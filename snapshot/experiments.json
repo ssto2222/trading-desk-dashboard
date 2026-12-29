@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-29 20:39 JST",
+  "updated_at_jst": "2026-12-29 21:01 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -480,6 +480,18 @@
       "next_action": "3万円→3千万円を大相場1回で狙う設定は採用しない。日次のチャンス判定 check_chance.py はフォワード観察の候補。2026-12-28確定日足ではチャンス条件の新規点灯なし。エンジンと通知は変更なし。",
       "details": "大相場: 反転50%ジグザグで+100%以上の上昇5回、-50%以下の下落8回。初期損切り2ATR、2ATR進んだら建値、増し玉は建値以上の損切りで1ATRごと最大3回。保有コスト基本0、年10/20/30%と管理手数料で感度確認。判定: /workspace/btc-big-trend-exp37/check_chance.py",
       "source": "/workspace/btc-big-trend-exp37/ (report_ja.md, SPEC.md, engine.py, analyze.py, capital.py, restart.py, mc.py, check_chance.py)"
+    },
+    {
+      "id": "EXP-38",
+      "status": "完了",
+      "name": "M15 高値圏からの急落初動ショート（EMA9/21・一目の雲下抜け・ADX上昇・上値切り下がり/レンジ下限割れ）ショート専用",
+      "target": "ゴールド（Bybit XAUTUSDT 15分足 2025-04-03〜2026-12-29）、BTC（Bybit BTCUSDT 15分足 2024-01-01〜2026-12-29）、補助 Yahoo GC=F 15分足",
+      "start": "2026-12-29",
+      "due": null,
+      "summary": "ステータス: 完了・見送り。2026-12-29のスクショの赤丸局面（高値圏で上値切り下げ→短期MAが長期MAを下抜け→雲下抜け→ADX上昇、−DI>+DI）をショート専用ルール化。共通条件: EMA9<EMA21、終値<雲下限、ADXが3本前より上昇かつ>=20、−DI−+DI>=5。S1 雲下抜け＋（上値切り下がりまたは直前16本安値割れ）、S2 S1＋RVOL>=1.5、S3 レンジ下限割れ＋上値切り下がり、S4 状態開始。損切り HH8/ATR1.5、出口 1.5R/2R/トレール/BB−2σ、次足始値、往復コスト ゴールド4.00bps・BTC 4.22bps、IS前70%/OOS後30%。OOS期待値bps: ゴールド S1 HH8 TP15 -22.115（50件）、S1 ATR TP15 -11.438（52件）、32通りすべてマイナス。BTC S1 HH8 TP15 +1.221（76件、IS +1.669）、S1 ATR TP15 +9.163（77件、IS -0.706）、S1 ATR TRAIL +12.058（77件、IS -3.554）。プール S1 HH8 TP15 -8.039（126件）、S1 ATR TRAIL +3.819（129件、IS -3.756）。IS選択はゴールド S2 HH8 TP20（OOS -21.664）、BTC S2 ATR BB（OOS -7.068）、プール S2 HH8 TRAIL（OOS -1.406）。ウォークフォワードはゴールド -4.959、BTC -0.317、プール -2.438bps。DSRは累積1,244試行で最大0.0068。",
+      "next_action": "採用しない。ゴールドはOOS全滅、BTCのS1はOOSプラスだがISがほぼゼロでWFもマイナス、DSRも基準未満のため見送り。15分足エンジンと通知は変更なし。",
+      "details": "12/29: ゴールドは19:30開始足の雲下抜けでADX 18.60<20のためS1不成立。19:45開始足でS4成立、20:00始値3581.43でエントリー（HH8損切り3604.40、1.5R 3546.97、2R 3535.49）。急落後の戻りでのエントリー。BTCは17:45と18:30開始足でS1、20:00開始足でS3（20:15始値48203.2）。時間帯: BTC S1 HH8 TP15の00-06時JSTは73件+32.481bpsだが、ゴールド同時間帯は-3.529bpsで再現せず、事後区分のため採用しない。スクショのADX 51.04はBybit XAUTUSDTの計算値（20:30足27.32）と一致しない。試行数: 32通り×3対象（ゴールド、BTC、プール）=96。累計1,148+96=1,244。",
+      "source": "/workspace/gold-m15-short-exp38/ (report_ja.md, SPEC.md, results_grid.csv, trades.csv, dsr.csv, dsr_meta.json, walkforward.csv, walkforward_pool.csv, hours.csv, sessions.csv, event_1229.json, backtest.py, analyze.py, wf_hours.py)"
     }
   ]
 }
