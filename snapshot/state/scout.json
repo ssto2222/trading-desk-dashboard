@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-29T13:18:45+00:00",
+  "at": "2026-12-29T13:53:38+00:00",
   "markets": [
     {
       "symbol": "YM=F",
-      "price": 50800.0,
+      "price": 50789.0,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
@@ -11,10 +11,10 @@
       "vol_percentile": 0.8,
       "hurst": 0.371,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.14,
-      "rsi_14": 54.8,
-      "ret_1w": 0.0118,
-      "ret_1m": -0.0004
+      "mispricing_z": 1.13,
+      "rsi_14": 54.6,
+      "ret_1w": 0.0116,
+      "ret_1m": -0.0006
     },
     {
       "symbol": "NQ=F",
@@ -33,52 +33,52 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 48334.851562,
+      "price": 48272.800781,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5881,
+      "ann_vol": 0.5886,
       "vol_percentile": 0.6,
       "hurst": 0.553,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.47,
-      "rsi_14": 45.0,
-      "ret_1w": -0.0173,
-      "ret_1m": 0.0219
+      "mispricing_z": 1.46,
+      "rsi_14": 44.8,
+      "ret_1w": -0.0186,
+      "ret_1m": 0.0206
     },
     {
       "symbol": "ETH-USD",
-      "price": 1548.790039,
+      "price": 1547.280029,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5721,
+      "ann_vol": 0.5727,
       "vol_percentile": 0.3,
       "hurst": 0.579,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.44,
-      "rsi_14": 49.2,
-      "ret_1w": -0.0072,
-      "ret_1m": 0.084
+      "mispricing_z": 1.43,
+      "rsi_14": 49.0,
+      "ret_1w": -0.0082,
+      "ret_1m": 0.0829
     },
     {
       "symbol": "SOL-USD",
-      "price": 59.560001,
+      "price": 59.5,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "low",
-      "ann_vol": 0.5462,
+      "ann_vol": 0.5464,
       "vol_percentile": 0.1,
       "hurst": 0.519,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.11,
-      "rsi_14": 44.6,
-      "ret_1w": -0.0277,
-      "ret_1m": -0.0015
+      "mispricing_z": 1.1,
+      "rsi_14": 44.5,
+      "ret_1w": -0.0287,
+      "ret_1m": -0.0025
     },
     {
       "symbol": "GC=F",
-      "price": 3602.100098,
+      "price": 3603.0,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "high",
@@ -86,10 +86,10 @@
       "vol_percentile": 0.87,
       "hurst": 0.502,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.36,
+      "mispricing_z": 0.37,
       "rsi_14": 40.0,
-      "ret_1w": -0.0093,
-      "ret_1m": -0.0103
+      "ret_1w": -0.009,
+      "ret_1m": -0.0101
     },
     {
       "symbol": "SPCX",
@@ -108,33 +108,33 @@
     },
     {
       "symbol": "USDJPY=X",
-      "price": 162.757996,
+      "price": 162.716995,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "uptrend",
       "vol_regime": "low",
-      "ann_vol": 0.0396,
-      "vol_percentile": 0.05,
+      "ann_vol": 0.0393,
+      "vol_percentile": 0.04,
       "hurst": 0.502,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 1.15,
-      "rsi_14": 72.2,
-      "ret_1w": 0.0066,
-      "ret_1m": 0.0218
+      "mispricing_z": 1.11,
+      "rsi_14": 71.9,
+      "ret_1w": 0.0063,
+      "ret_1m": 0.0216
     },
     {
       "symbol": "EURUSD=X",
-      "price": 1.066894,
+      "price": 1.067692,
       "last_bar": "2026-12-29T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.0675,
+      "ann_vol": 0.0674,
       "vol_percentile": 0.55,
       "hurst": 0.527,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.3,
-      "rsi_14": 33.2,
-      "ret_1w": -0.0011,
-      "ret_1m": -0.0276
+      "mispricing_z": -0.22,
+      "rsi_14": 33.8,
+      "ret_1w": -0.0003,
+      "ret_1m": -0.0269
     }
   ],
   "changes": []
