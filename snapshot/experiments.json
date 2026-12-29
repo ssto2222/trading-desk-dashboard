@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-29 20:00 JST",
+  "updated_at_jst": "2026-12-29 20:09 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -456,6 +456,18 @@
       "next_action": "採用しない。BTC の交差2〜3本目のEMA20抜けだけOOSがプラスだが、ISはほぼゼロ、ゴールドで再現せず、DSRも低いため見送り。エンジンと通知は変更なし。",
       "details": "試行数: シグナル定義146通り × 利確2 × 銘柄2 = 584バックテスト。ADX≥20/25はEMA20の一部水準とMA条件なしのみ。最大DDは累積bpsで算出（R単位はゴールドの極小損切り幅で歪むため）。期間: BTC 2024-01-01〜2026-12-29、ゴールド 2025-04-03〜2026-12-29 JST。",
       "source": "/workspace/di-cross-ma-exp35/ (report.md, results.json, trades.csv, backtest.py, analyze.py, dsr.json, key_dd_side.csv)"
+    },
+    {
+      "id": "EXP-36",
+      "status": "完了",
+      "name": "EXP-35（DMI DI交差＋移動平均線抜け、交差からk本目）の長期足 1h/4h/1d 検証",
+      "target": "BTC（Bybit BTCUSDT 1h/4h、Yahoo BTC-USD 1d）、ゴールド（Bybit XAUTUSDT 1h、Yahoo GC=F 1h→4h、Yahoo GC=F 1d）",
+      "start": "2026-12-29",
+      "due": null,
+      "summary": "ステータス: 完了・見送り。EXP-35と同じルール。exact、MA条件なしのdelay、感度確認のEMA50。次足始値、EXP-34/35と同じ損切り、1.5R/2R、タイムストップ20本、往復コスト BTC 4.22bps / ゴールド 4.00bps、IS前70%/OOS後30%。EMA20 exact 0-1 の OOS期待値bps（1.5R）: BTC 1h -1.632 (413)、BTC 4h -3.297 (107)、BTC 1d +79.318 (33、IS -5.552)、ゴールド 1h -12.942 (113)、ゴールド 4h -10.314 (27、判断不可)、ゴールド 1d -3.732 (55)。15分足でOOSがプラスだったBTCの2-3本目は1hで-17.873 (42)、4hは5取引で判断不可。BTC 1h EMA50 exact k=2 は 1.5R IS +12.765 → OOS +56.528 (36)、2R IS +28.649 → OOS +48.282 (36) だが、2022年と2023年はマイナス。MA条件なしの delay k=3 は BTC 1d で OOS +70.465 (59)、ゴールド 1d で +31.930 (88)（いずれも1.5R）。DSRはOOSのSRがある854試行（EXP-35の550を含む）で計算すると、少数取引のSRで分散が大きくなり全て約0。参考としてOOS n≥30の617試行で計算すると最大はBTC 1h EMA50 exact k=2 1.5Rの0.804で、0.90未満。",
+      "next_action": "採用しない。デスク基準足（BTC 4h、ゴールド 1d）でEMA20トリガーの優位性は確認できず、プラスの水準もDSR 0.90未満のため見送り。エンジンと通知は変更なし。",
+      "details": "試行数: 43定義 × 利確2 × 系列6 = 516。累計 584 + 516 = 1,100。Yahoo GC=F 日足の2000〜2011年のOHLC不整合441本は高値・安値を始値・終値を含むよう補正。ゴールド4hはYahoo 1hの取得上限により2024-08以降のみ。日足は当日の未確定足を除外。",
+      "source": "/workspace/di-cross-ma-exp36/ (report.md, results.json, trades.csv, backtest.py, analyze.py, dsr.json, summary.txt)"
     }
   ]
 }

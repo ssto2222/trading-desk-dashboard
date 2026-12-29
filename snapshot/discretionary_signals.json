@@ -1,6 +1,6 @@
 {
- "generated_at_jst": "2026-12-29 20:00:39",
- "generated_at_utc": "2026-12-29T11:00:39+00:00",
+ "generated_at_jst": "2026-12-29 20:09:04",
+ "generated_at_utc": "2026-12-29T11:09:04+00:00",
  "purpose": "15分足 裁量トレード参考シグナル（自動発注なし・ペーパー/実弾の注文は出さない）",
  "rules": {
   "main": "EXP-30 Track B 系: 直近12本スイープ + RVOL(20)>=1.5 + UTC日次VWAP奪還/維持 + 15分足EMA20/EMA50順張り。4条件すべて=SIGNAL、3条件=WATCH、それ以外=WAIT",
@@ -139,7 +139,7 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 0.7,
+    "age_minutes": 9.1,
     "last_close_jst": "2026-12-29 20:00"
    },
    "chart_48": [
@@ -4906,7 +4906,7 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 0.7,
+    "age_minutes": 9.2,
     "last_close_jst": "2026-12-29 20:00"
    },
    "chart_48": [
@@ -11719,147 +11719,13 @@
  "history_first_run": false,
  "aggressive_seed_run": false,
  "aggressive_seeded_suppressed": 0,
- "new_signals": [
-  {
-   "symbol": "BTCUSDT",
-   "bar_open_ms": 1798541100000,
-   "bar_open_jst": "2026-12-29 19:45",
-   "bar_close_jst": "2026-12-29 20:00",
-   "state": "WATCH_SHORT",
-   "state_ja": "条件接近（WATCH SHORT）",
-   "direction": "SHORT",
-   "open": 48350.6,
-   "high": 48368.6,
-   "low": 48208.0,
-   "close": 48296.8,
-   "volume": 1368.084,
-   "day_vwap": 48810.111,
-   "rvol20": 2.084,
-   "ema20": 48665.5401,
-   "ema50": 48760.3873,
-   "atr14": 167.4937,
-   "prev12_high": 48834.3,
-   "prev12_low": 48264.2,
-   "conditions_long": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "conditions_short": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "long_met": 2,
-   "short_met": 3,
-   "missing_condition": "sweep",
-   "missing_condition_ja": "直近12本高値スイープ (high ≥ 12本高値)",
-   "setup": "sweep_vwap",
-   "breakout_conditions_long": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_long_met": 1,
-   "breakout_short_met": 3,
-   "htf_bias": "NEUTRAL",
-   "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-   "prev_volume": 1137.834,
-   "vol_prev_ratio": 1.202,
-   "vol_surge": true,
-   "stop_reference": 48459.2405,
-   "stop_distance_pct": 0.521,
-   "entry_trigger": 48208.0,
-   "tp_1_5r": 47831.1392,
-   "tp_2r": 47705.5189,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-29 20:00:39",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_DOWN"
-  }
- ],
- "has_new_signal": true,
- "new_alerts": [
-  {
-   "symbol": "BTCUSDT",
-   "bar_open_ms": 1798541100000,
-   "bar_open_jst": "2026-12-29 19:45",
-   "bar_close_jst": "2026-12-29 20:00",
-   "state": "WATCH_SHORT",
-   "state_ja": "条件接近（WATCH SHORT）",
-   "direction": "SHORT",
-   "open": 48350.6,
-   "high": 48368.6,
-   "low": 48208.0,
-   "close": 48296.8,
-   "volume": 1368.084,
-   "day_vwap": 48810.111,
-   "rvol20": 2.084,
-   "ema20": 48665.5401,
-   "ema50": 48760.3873,
-   "atr14": 167.4937,
-   "prev12_high": 48834.3,
-   "prev12_low": 48264.2,
-   "conditions_long": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "conditions_short": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "long_met": 2,
-   "short_met": 3,
-   "missing_condition": "sweep",
-   "missing_condition_ja": "直近12本高値スイープ (high ≥ 12本高値)",
-   "setup": "sweep_vwap",
-   "breakout_conditions_long": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_long_met": 1,
-   "breakout_short_met": 3,
-   "htf_bias": "NEUTRAL",
-   "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-   "prev_volume": 1137.834,
-   "vol_prev_ratio": 1.202,
-   "vol_surge": true,
-   "stop_reference": 48459.2405,
-   "stop_distance_pct": 0.521,
-   "entry_trigger": 48208.0,
-   "tp_1_5r": 47831.1392,
-   "tp_2r": 47705.5189,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-29 20:00:39",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_DOWN"
-  }
- ],
- "has_new_alert": true,
+ "new_signals": [],
+ "has_new_signal": false,
+ "new_alerts": [],
+ "has_new_alert": false,
  "vol_surge_threshold": 2.0,
  "vol_surge_seed_run": false,
  "vol_surge_seeded_suppressed": 0,
- "vol_surge_merged_into_main": 1,
- "has_new_event": true
+ "vol_surge_merged_into_main": 0,
+ "has_new_event": false
 }
