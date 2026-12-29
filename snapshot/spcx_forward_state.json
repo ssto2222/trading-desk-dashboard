@@ -16,35 +16,27 @@
     "max_hold_bars": 20,
     "stop_loss": null
   },
-  "checked_at_jst": "2026-12-29 08:14 JST",
-  "last_bar_utc": "2026-12-28 20:30 UTC",
-  "last_bar_jst": "2026-12-29 05:30 JST",
-  "last_bar_ny": "2026-12-28 15:30 EST",
-  "last_close": 154.43,
-  "rsi14": 53.593,
-  "stale_hours": 2.24,
+  "checked_at_jst": "2026-12-30 08:11 JST",
+  "last_bar_utc": "2026-12-29 20:30 UTC",
+  "last_bar_jst": "2026-12-30 05:30 JST",
+  "last_bar_ny": "2026-12-29 15:30 EST",
+  "last_close": 154.51,
+  "rsi14": 49.476,
+  "stale_hours": 2.2,
   "bars_loaded": 412,
-  "forward_bars": 45,
+  "forward_bars": 52,
   "dropped_bad_rows": 0,
   "dropped_forming_bars": 0,
-  "position": "short",
-  "open_position": {
-    "side": "short",
-    "entry_time_utc": "2026-12-23T15:30:00+00:00",
-    "entry_px": 157.77499389648438,
-    "bars_held": 16,
-    "bars_left_until_max_hold": 4,
-    "unrealized_gross_pct": 2.1201,
-    "unrealized_net_pct": 1.8201
-  },
+  "position": "flat",
+  "open_position": null,
   "pending_action": "none",
-  "equity": 103134.81,
-  "total_pnl": 3134.81,
-  "total_return_pct": 3.1348,
-  "realized_pnl": 1154.33,
-  "unrealized_pnl": 1980.48,
-  "trade_count": 1,
-  "win_count": 1,
+  "equity": 101486.91,
+  "total_pnl": 1486.91,
+  "total_return_pct": 1.4869,
+  "realized_pnl": 1486.91,
+  "unrealized_pnl": 0.0,
+  "trade_count": 2,
+  "win_count": 2,
   "max_drawdown_pct": -3.3742,
   "trades": [
     {
@@ -60,12 +52,38 @@
       "entry_time_jst": "2026-12-18 23:30 JST",
       "exit_time_jst": "2026-12-23 00:30 JST",
       "ret_pct": 1.2468
+    },
+    {
+      "side": "short",
+      "dir": -1,
+      "entry_time_utc": "2026-12-23T15:30:00+00:00",
+      "entry_px": 157.77499389648438,
+      "exit_time_utc": "2026-12-29T18:30:00+00:00",
+      "exit_px": 156.6300048828125,
+      "ret": 0.004257100668456307,
+      "exit_reason": "max_hold_20",
+      "bars_held": 20,
+      "entry_time_jst": "2026-12-24 00:30 JST",
+      "exit_time_jst": "2026-12-30 03:30 JST",
+      "ret_pct": 0.4257
     }
   ],
   "event_keys": [
     "entry|short|2026-12-18T14:30:00+00:00",
     "exit|short|2026-12-22T15:30:00+00:00",
-    "entry|short|2026-12-23T15:30:00+00:00"
+    "entry|short|2026-12-23T15:30:00+00:00",
+    "exit|short|2026-12-29T18:30:00+00:00"
   ],
-  "new_events": []
+  "new_events": [
+    {
+      "type": "exit",
+      "side": "short",
+      "time_utc": "2026-12-29T18:30:00+00:00",
+      "price": 156.6300048828125,
+      "reason": "max_hold_20",
+      "ret_pct": 0.4257,
+      "time_jst": "2026-12-30 03:30 JST",
+      "key": "exit|short|2026-12-29T18:30:00+00:00"
+    }
+  ]
 }
