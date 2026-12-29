@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T01:12:56+00:00",
+  "at": "2026-12-29T02:13:11+00:00",
   "strategies": [
     {
       "id": "ef678d99abaf",
@@ -10,7 +10,7 @@
       "ann_vol": 0.2399
     },
     {
-      "id": "6e3054c4d401",
+      "id": "067e5bbbcaef",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
       "weight": 0.3,
@@ -18,12 +18,7 @@
       "ann_vol": 0.138
     }
   ],
-  "merged": [
-    {
-      "id": "ed4a8c467b71",
-      "into": "ef678d99abaf"
-    }
-  ],
+  "merged": [],
   "targets": {
     "BTC-USD": 0.0,
     "NQ=F": 0.0

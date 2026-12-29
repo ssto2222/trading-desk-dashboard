@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:09:38Z",
+  "generated_at": "2026-12-29T02:00:33Z",
   "engine": "ai-trading-strategy-agents",
   "settings": {
     "provider": "offline",
@@ -28,25 +28,25 @@
       "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
       "signal_now": "FLAT",
       "metrics": {
-        "sharpe_in_sample": 2.191,
-        "sharpe_out_of_sample": 1.242,
-        "deflated_sharpe": 0.956,
-        "cagr": 0.9048,
+        "sharpe_in_sample": 2.198,
+        "sharpe_out_of_sample": 1.216,
+        "deflated_sharpe": 0.977,
+        "cagr": 0.9045,
         "max_drawdown": 0.2939,
         "trades": 89,
         "win_rate": 0.382,
         "walk_forward_positive": 1.0
       },
-      "score": 1.7948,
-      "variants": 12
+      "score": 1.8249,
+      "variants": 19
     },
     {
-      "id": "6e3054c4d401",
+      "id": "067e5bbbcaef",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
-      "agent": "evolver",
+      "agent": "momentum_hunter",
       "rules": {
-        "entry_long": "(((((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)",
+        "entry_long": "((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,100)) and close > sma(close,200)",
         "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
         "entry_short": null,
         "exit_short": null,
@@ -59,15 +59,15 @@
       "metrics": {
         "sharpe_in_sample": 1.333,
         "sharpe_out_of_sample": 1.171,
-        "deflated_sharpe": 0.987,
+        "deflated_sharpe": 0.984,
         "cagr": 0.1863,
         "max_drawdown": 0.1275,
         "trades": 20,
         "win_rate": 0.6,
         "walk_forward_positive": 1.0
       },
-      "score": 1.2608,
-      "variants": 109
+      "score": 1.2576,
+      "variants": 113
     }
   ]
 }
