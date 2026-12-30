@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-29 21:01 JST",
+  "updated_at_jst": "2026-12-30 15:53 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -492,6 +492,18 @@
       "next_action": "採用しない。ゴールドはOOS全滅、BTCのS1はOOSプラスだがISがほぼゼロでWFもマイナス、DSRも基準未満のため見送り。15分足エンジンと通知は変更なし。",
       "details": "12/29: ゴールドは19:30開始足の雲下抜けでADX 18.60<20のためS1不成立。19:45開始足でS4成立、20:00始値3581.43でエントリー（HH8損切り3604.40、1.5R 3546.97、2R 3535.49）。急落後の戻りでのエントリー。BTCは17:45と18:30開始足でS1、20:00開始足でS3（20:15始値48203.2）。時間帯: BTC S1 HH8 TP15の00-06時JSTは73件+32.481bpsだが、ゴールド同時間帯は-3.529bpsで再現せず、事後区分のため採用しない。スクショのADX 51.04はBybit XAUTUSDTの計算値（20:30足27.32）と一致しない。試行数: 32通り×3対象（ゴールド、BTC、プール）=96。累計1,148+96=1,244。",
       "source": "/workspace/gold-m15-short-exp38/ (report_ja.md, SPEC.md, results_grid.csv, trades.csv, dsr.csv, dsr_meta.json, walkforward.csv, walkforward_pool.csv, hours.csv, sessions.csv, event_1229.json, backtest.py, analyze.py, wf_hours.py)"
+    },
+    {
+      "id": "EXP-39",
+      "status": "完了",
+      "name": "顔出しなしYouTubeで月5万円を目指す収益シミュレーション",
+      "target": "YouTubeチャンネル（おすすめのテーマは公開データとPythonによる日常・SNSの数字検証）、2027-01開始、36か月",
+      "start": "2026-12-30",
+      "due": null,
+      "summary": "ステータス: 完了。悲観・中立・楽観の3シナリオと感度確認1件。2027年2月1日以降の新規申請条件を前提にした仮定ベースの試算。楽観（RPM 600円）のみ7か月目（2027-07）に月5万円へ到達し、その月の広告収益は59,779円。中立（RPM 300円）は36か月目も28,766円、悲観（RPM 150円）は収益化に至らず0円。中立で初月再生数の上限をなくした場合は27か月目に到達。",
+      "next_action": "チャンネルを始める場合は、最初の90日の実績で前提を見直す。チャンネル開設や動画公開は行っていない。",
+      "details": "成長率は仮定であり、予測や成功確率ではない。トレード戦略の検証ではないため、DSRのトレード戦略の試行数には含めない。出典投稿: https://x.com/jikai010101/status/2137815991501607083",
+      "source": "/workspace/youtube-sim/ (report_ja.md, simulate.py, simulation.csv, trading_reference.csv, make_report.py, sources/)"
     }
   ]
 }
