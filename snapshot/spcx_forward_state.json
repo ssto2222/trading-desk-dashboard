@@ -16,15 +16,15 @@
     "max_hold_bars": 20,
     "stop_loss": null
   },
-  "checked_at_jst": "2026-12-30 08:11 JST",
-  "last_bar_utc": "2026-12-29 20:30 UTC",
-  "last_bar_jst": "2026-12-30 05:30 JST",
-  "last_bar_ny": "2026-12-29 15:30 EST",
-  "last_close": 154.51,
-  "rsi14": 49.476,
-  "stale_hours": 2.2,
+  "checked_at_jst": "2026-12-31 08:15 JST",
+  "last_bar_utc": "2026-12-30 20:30 UTC",
+  "last_bar_jst": "2026-12-31 05:30 JST",
+  "last_bar_ny": "2026-12-30 15:30 EST",
+  "last_close": 150.95,
+  "rsi14": 42.142,
+  "stale_hours": 2.26,
   "bars_loaded": 412,
-  "forward_bars": 52,
+  "forward_bars": 59,
   "dropped_bad_rows": 0,
   "dropped_forming_bars": 0,
   "position": "flat",
@@ -74,16 +74,5 @@
     "entry|short|2026-12-23T15:30:00+00:00",
     "exit|short|2026-12-29T18:30:00+00:00"
   ],
-  "new_events": [
-    {
-      "type": "exit",
-      "side": "short",
-      "time_utc": "2026-12-29T18:30:00+00:00",
-      "price": 156.6300048828125,
-      "reason": "max_hold_20",
-      "ret_pct": 0.4257,
-      "time_jst": "2026-12-30 03:30 JST",
-      "key": "exit|short|2026-12-29T18:30:00+00:00"
-    }
-  ]
+  "new_events": []
 }
