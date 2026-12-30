@@ -1,23 +1,23 @@
 {
-  "at": "2026-12-30T00:27:32+00:00",
-  "research_run": 17,
+  "at": "2026-12-30T02:32:29+00:00",
+  "research_run": 18,
   "approved": [
     {
-      "id": "067e5bbbcaef",
+      "id": "9b1bdbba8313",
       "symbol": "NQ=F",
-      "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
-      "agent": "momentum_hunter",
+      "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
+      "agent": "regime_switcher",
       "spec": {
-        "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
-        "thesis": "Evolved from a leader: added SMA200 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
-        "agent": "momentum_hunter",
+        "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
+        "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
+        "agent": "regime_switcher",
         "generation": 0,
-        "parent_id": "3ccef426e42f",
-        "entry_long": "((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,100)) and close > sma(close,200)",
+        "parent_id": "3c846f8f2493",
+        "entry_long": "(((((((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,100)",
         "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
         "stop_loss": 0.04
       },
-      "score": 1.2576,
+      "score": 1.2674,
       "checks": {
         "trades": {
           "value": 20,
@@ -35,7 +35,7 @@
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.984,
+          "value": 0.988,
           "pass": true,
           "needs": ">= 0.9"
         },
@@ -318,7 +318,7 @@
         "stop_loss": 0.06,
         "max_hold_bars": 40
       },
-      "score": 1.8249,
+      "score": 1.8178,
       "checks": {
         "trades": {
           "value": 89,
