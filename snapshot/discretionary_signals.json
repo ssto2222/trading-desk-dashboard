@@ -1,6 +1,6 @@
 {
- "generated_at_jst": "2026-12-31 10:18:06",
- "generated_at_utc": "2026-12-31T01:18:06+00:00",
+ "generated_at_jst": "2026-12-31 10:35:05",
+ "generated_at_utc": "2026-12-31T01:35:05+00:00",
  "purpose": "15分足 裁量トレード参考シグナル（自動発注なし・ペーパー/実弾の注文は出さない）",
  "rules": {
   "main": "EXP-30 Track B 系: 直近12本スイープ + RVOL(20)>=1.5 + UTC日次VWAP奪還/維持 + 15分足EMA20/EMA50順張り。4条件すべて=SIGNAL、3条件=WATCH、それ以外=WAIT",
@@ -21,69 +21,64 @@
    "label": "BTC (BTCUSDT)",
    "source": "Bybit v5 linear kline",
    "bars_loaded": 1999,
-   "first_bar_jst": "2026-12-10 14:30",
+   "first_bar_jst": "2026-12-10 14:45",
    "latest": {
     "symbol": "BTCUSDT",
-    "bar_open_ms": 1798678800000,
-    "bar_open_jst": "2026-12-31 10:00",
-    "bar_close_jst": "2026-12-31 10:15",
-    "state": "BREAKOUT_LONG",
-    "state_ja": "ブレイクアウト LONG",
-    "direction": "LONG",
-    "open": 51024.6,
-    "high": 51711.7,
-    "low": 51023.3,
-    "close": 51447.5,
-    "volume": 5519.491,
-    "day_vwap": 50858.5995,
-    "rvol20": 2.884,
-    "ema20": 49874.853,
-    "ema50": 49242.5575,
-    "atr14": 382.5322,
-    "prev12_high": 51225.2,
-    "prev12_low": 48777.8,
+    "bar_open_ms": 1798679700000,
+    "bar_open_jst": "2026-12-31 10:15",
+    "bar_close_jst": "2026-12-31 10:30",
+    "state": "WAIT",
+    "state_ja": "待機（見送り）",
+    "direction": null,
+    "open": 51447.5,
+    "high": 51600.0,
+    "low": 51402.6,
+    "close": 51455.4,
+    "volume": 1462.012,
+    "day_vwap": 50904.6287,
+    "rvol20": 0.673,
+    "ema20": 50025.3812,
+    "ema50": 49329.3357,
+    "atr14": 369.3085,
+    "prev12_high": 51711.7,
+    "prev12_low": 49483.4,
     "conditions_long": {
      "sweep": false,
-     "rvol": true,
+     "rvol": false,
      "vwap": true,
      "trend": true
     },
     "conditions_short": {
-     "sweep": true,
-     "rvol": true,
+     "sweep": false,
+     "rvol": false,
      "vwap": false,
      "trend": false
     },
-    "long_met": 3,
-    "short_met": 2,
+    "long_met": 2,
+    "short_met": 0,
     "missing_condition": null,
     "missing_condition_ja": null,
-    "setup": "breakout",
+    "setup": null,
     "breakout_conditions_long": {
-     "break": true,
-     "rvol": true,
+     "break": false,
+     "rvol": false,
      "vwap": true,
      "trend": true
     },
     "breakout_conditions_short": {
      "break": false,
-     "rvol": true,
+     "rvol": false,
      "vwap": false,
      "trend": false
     },
-    "breakout_long_met": 4,
-    "breakout_short_met": 1,
+    "breakout_long_met": 2,
+    "breakout_short_met": 0,
     "htf_bias": "NEUTRAL",
     "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-    "prev_volume": 1638.009,
-    "vol_prev_ratio": 3.37,
-    "vol_surge": true,
-    "stop_reference": 51023.3,
-    "stop_distance_pct": 1.331,
-    "entry_trigger": 51711.7,
-    "tp_1_5r": 52744.3,
-    "tp_2r": 53088.5,
-    "state_note": "ブレイクアウト型: 直近12本高値を終値で上抜け＋RVOL≥1.2＋VWAP上＋EMA20>EMA50",
+    "prev_volume": 5519.491,
+    "vol_prev_ratio": 0.265,
+    "vol_surge": false,
+    "state_note": null,
     "htf": {
      "bias": "NEUTRAL",
      "bias_ja": "レンジ・中立 (NEUTRAL)",
@@ -104,31 +99,61 @@
     "reference_levels": {
      "LONG": {
       "direction": "LONG",
-      "entry_trigger": 51711.7,
+      "entry_trigger": 51600.0,
       "entry_method": "シグナル足の高値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
-      "sweep_extreme": 51023.3,
-      "atr14": 382.5322,
+      "sweep_extreme": 51402.6,
+      "atr14": 369.3085,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
-        "price": 51023.3,
-        "distance_pct": 1.331
+        "price": 51402.6,
+        "distance_pct": 0.383
        },
        "1.5×ATR(14)": {
-        "price": 51137.9017,
-        "distance_pct": 1.11
+        "price": 51046.0373,
+        "distance_pct": 1.074
        }
       },
-      "stop_far_label": "スイープ安値/高値の外側",
-      "stop_near_label": "1.5×ATR(14)",
-      "stop_reference": 51023.3,
-      "stop_reference_basis": "遠い方（スイープ安値/高値の外側）",
-      "stop_distance_pct": 1.331,
-      "risk_per_unit": 688.4,
-      "tp_1_5r": 52744.3,
-      "tp_2r": 53088.5,
-      "tp_1_5r_near_stop": 52572.3974,
-      "tp_2r_near_stop": 52859.2966,
+      "stop_far_label": "1.5×ATR(14)",
+      "stop_near_label": "スイープ安値/高値の外側",
+      "stop_reference": 51046.0373,
+      "stop_reference_basis": "遠い方（1.5×ATR(14)）",
+      "stop_distance_pct": 1.074,
+      "risk_per_unit": 553.9627,
+      "tp_1_5r": 52430.944,
+      "tp_2r": 52707.9254,
+      "tp_1_5r_near_stop": 51896.1,
+      "tp_2r_near_stop": 51994.8,
+      "time_stop_bars": 20,
+      "time_stop_hours": 5.0
+     },
+     "SHORT": {
+      "direction": "SHORT",
+      "entry_trigger": 51402.6,
+      "entry_method": "シグナル足の安値ブレイク（逆指値）または次足始値の成行",
+      "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
+      "sweep_extreme": 51600.0,
+      "atr14": 369.3085,
+      "stop_candidates": {
+       "スイープ安値/高値の外側": {
+        "price": 51600.0,
+        "distance_pct": 0.384
+       },
+       "1.5×ATR(14)": {
+        "price": 51956.5627,
+        "distance_pct": 1.078
+       }
+      },
+      "stop_far_label": "1.5×ATR(14)",
+      "stop_near_label": "スイープ安値/高値の外側",
+      "stop_reference": 51956.5627,
+      "stop_reference_basis": "遠い方（1.5×ATR(14)）",
+      "stop_distance_pct": 1.078,
+      "risk_per_unit": 553.9627,
+      "tp_1_5r": 50571.656,
+      "tp_2r": 50294.6746,
+      "tp_1_5r_near_stop": 51106.5,
+      "tp_2r_near_stop": 51007.8,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      }
@@ -139,28 +164,10 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 3.1,
-    "last_close_jst": "2026-12-31 10:15"
+    "age_minutes": 5.1,
+    "last_close_jst": "2026-12-31 10:30"
    },
    "chart_48": [
-    {
-     "t_jst": "2026-12-30 22:15",
-     "ts": 1798636500000,
-     "open": 48607.9,
-     "high": 48611.4,
-     "low": 48506.5,
-     "close": 48573.6,
-     "volume": 678.93,
-     "day_vwap": 48454.2834,
-     "ema20": 48658.0964,
-     "ema50": 48532.7692,
-     "prev12_high": 48940.4,
-     "prev12_low": 48510.0,
-     "rvol20": 1.266,
-     "state": "WATCH_LONG",
-     "vol_prev_ratio": 0.809,
-     "vol_surge": false
-    },
     {
      "t_jst": "2026-12-30 22:30",
      "ts": 1798637400000,
@@ -1006,6 +1013,24 @@
      "state": "BREAKOUT_LONG",
      "vol_prev_ratio": 3.37,
      "vol_surge": true
+    },
+    {
+     "t_jst": "2026-12-31 10:15",
+     "ts": 1798679700000,
+     "open": 51447.5,
+     "high": 51600.0,
+     "low": 51402.6,
+     "close": 51455.4,
+     "volume": 1462.012,
+     "day_vwap": 50904.6287,
+     "ema20": 50025.3812,
+     "ema50": 49329.3357,
+     "prev12_high": 51711.7,
+     "prev12_low": 49483.4,
+     "rvol20": 0.673,
+     "state": "WAIT",
+     "vol_prev_ratio": 0.265,
+     "vol_surge": false
     }
    ],
    "recent_signals_72h": [
@@ -1070,6 +1095,16 @@
      "entry_trigger": 48706.7,
      "tp_1_5r": 48150.6901,
      "tp_2r": 47965.3535,
+     "pullback": {
+      "atr": 247.115512,
+      "retest_price": 48706.7,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 865.2,
+      "depth_p75_price": 1241.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1133,6 +1168,16 @@
      "entry_trigger": 48422.0,
      "tp_1_5r": 47896.1813,
      "tp_2r": 47720.9084,
+     "pullback": {
+      "atr": 233.697213,
+      "retest_price": 48422.0,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 818.2,
+      "depth_p75_price": 1173.6,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1196,6 +1241,16 @@
      "entry_trigger": 48100.0,
      "tp_1_5r": 47660.65,
      "tp_2r": 47514.2,
+     "pullback": {
+      "atr": 175.694947,
+      "retest_price": 48100.0,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 615.2,
+      "depth_p75_price": 882.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1259,6 +1314,16 @@
      "entry_trigger": 47787.5,
      "tp_1_5r": 46755.8,
      "tp_2r": 46411.9,
+     "pullback": {
+      "atr": 214.124725,
+      "retest_price": 47787.5,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 749.7,
+      "depth_p75_price": 1075.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1349,6 +1414,16 @@
      "entry_trigger": 47707.7,
      "tp_1_5r": 47218.9966,
      "tp_2r": 47056.0954,
+     "pullback": {
+      "atr": 217.20153,
+      "retest_price": 47707.7,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 760.5,
+      "depth_p75_price": 1090.8,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1439,6 +1514,16 @@
      "entry_trigger": 47708.5,
      "tp_1_5r": 47120.5,
      "tp_2r": 46924.5,
+     "pullback": {
+      "atr": 229.687135,
+      "retest_price": 47708.5,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 804.2,
+      "depth_p75_price": 1153.5,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1502,6 +1587,16 @@
      "entry_trigger": 47646.5,
      "tp_1_5r": 47107.7,
      "tp_2r": 46928.1,
+     "pullback": {
+      "atr": 238.938054,
+      "retest_price": 47646.5,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 836.6,
+      "depth_p75_price": 1200.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1565,6 +1660,16 @@
      "entry_trigger": 48153.0,
      "tp_1_5r": 47643.0961,
      "tp_2r": 47473.1281,
+     "pullback": {
+      "atr": 226.623963,
+      "retest_price": 48153.0,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 793.5,
+      "depth_p75_price": 1138.1,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1655,6 +1760,16 @@
      "entry_trigger": 48163.9,
      "tp_1_5r": 47743.9,
      "tp_2r": 47603.9,
+     "pullback": {
+      "atr": 185.240755,
+      "retest_price": 48163.9,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 648.6,
+      "depth_p75_price": 930.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1718,6 +1833,16 @@
      "entry_trigger": 48270.3,
      "tp_1_5r": 47550.75,
      "tp_2r": 47310.9,
+     "pullback": {
+      "atr": 182.482889,
+      "retest_price": 48270.3,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 638.9,
+      "depth_p75_price": 916.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1808,6 +1933,16 @@
      "entry_trigger": 48491.8,
      "tp_1_5r": 47831.5,
      "tp_2r": 47611.4,
+     "pullback": {
+      "atr": 200.891254,
+      "retest_price": 48491.8,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 703.4,
+      "depth_p75_price": 1008.9,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1925,6 +2060,16 @@
      "entry_trigger": 48901.1,
      "tp_1_5r": 49302.35,
      "tp_2r": 49436.1,
+     "pullback": {
+      "atr": 166.759637,
+      "retest_price": 48901.1,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 550.2,
+      "depth_p75_price": 855.6,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -1988,6 +2133,16 @@
      "entry_trigger": 48704.8,
      "tp_1_5r": 49086.25,
      "tp_2r": 49213.4,
+     "pullback": {
+      "atr": 165.531651,
+      "retest_price": 48704.8,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 546.1,
+      "depth_p75_price": 849.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2051,6 +2206,16 @@
      "entry_trigger": 49176.8,
      "tp_1_5r": 49706.9,
      "tp_2r": 49883.6,
+     "pullback": {
+      "atr": 184.237377,
+      "retest_price": 49176.8,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 607.9,
+      "depth_p75_price": 945.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2141,6 +2306,16 @@
      "entry_trigger": 49341.5,
      "tp_1_5r": 50146.85,
      "tp_2r": 50415.3,
+     "pullback": {
+      "atr": 205.374526,
+      "retest_price": 49341.5,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 677.6,
+      "depth_p75_price": 1053.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2231,6 +2406,16 @@
      "entry_trigger": 48853.9,
      "tp_1_5r": 49305.55,
      "tp_2r": 49456.1,
+     "pullback": {
+      "atr": 155.526845,
+      "retest_price": 48853.9,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 513.1,
+      "depth_p75_price": 798.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2321,6 +2506,16 @@
      "entry_trigger": 48716.8,
      "tp_1_5r": 49179.7,
      "tp_2r": 49334.0,
+     "pullback": {
+      "atr": 166.460642,
+      "retest_price": 48716.8,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 549.2,
+      "depth_p75_price": 854.1,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2411,6 +2606,16 @@
      "entry_trigger": 48576.1,
      "tp_1_5r": 49043.95,
      "tp_2r": 49199.9,
+     "pullback": {
+      "atr": 176.849168,
+      "retest_price": 48576.1,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 583.5,
+      "depth_p75_price": 907.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2501,6 +2706,16 @@
      "entry_trigger": 48576.4,
      "tp_1_5r": 48158.188,
      "tp_2r": 48018.784,
+     "pullback": {
+      "atr": 185.871986,
+      "retest_price": 48576.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 650.8,
+      "depth_p75_price": 933.5,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2591,6 +2806,16 @@
      "entry_trigger": 48310.6,
      "tp_1_5r": 47932.5461,
      "tp_2r": 47806.5281,
+     "pullback": {
+      "atr": 168.023977,
+      "retest_price": 48310.6,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 588.3,
+      "depth_p75_price": 843.8,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2654,6 +2879,16 @@
      "entry_trigger": 48208.0,
      "tp_1_5r": 47831.1392,
      "tp_2r": 47705.5189,
+     "pullback": {
+      "atr": 167.493693,
+      "retest_price": 48208.0,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 586.4,
+      "depth_p75_price": 841.2,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2744,6 +2979,16 @@
      "entry_trigger": 48187.6,
      "tp_1_5r": 47817.9864,
      "tp_2r": 47694.7819,
+     "pullback": {
+      "atr": 164.272715,
+      "retest_price": 48187.6,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 575.2,
+      "depth_p75_price": 825.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2807,6 +3052,16 @@
      "entry_trigger": 48093.0,
      "tp_1_5r": 47739.3502,
      "tp_2r": 47621.467,
+     "pullback": {
+      "atr": 157.177678,
+      "retest_price": 48093.0,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 550.3,
+      "depth_p75_price": 789.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2897,6 +3152,16 @@
      "entry_trigger": 48110.8,
      "tp_1_5r": 47748.9341,
      "tp_2r": 47628.3122,
+     "pullback": {
+      "atr": 160.829272,
+      "retest_price": 48110.8,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 563.1,
+      "depth_p75_price": 807.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -2960,6 +3225,16 @@
      "entry_trigger": 48136.9,
      "tp_1_5r": 47413.15,
      "tp_2r": 47171.9,
+     "pullback": {
+      "atr": 184.71921,
+      "retest_price": 48136.9,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 646.7,
+      "depth_p75_price": 927.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3050,6 +3325,16 @@
      "entry_trigger": 48154.4,
      "tp_1_5r": 47718.5814,
      "tp_2r": 47573.3085,
+     "pullback": {
+      "atr": 193.697176,
+      "retest_price": 48154.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 678.2,
+      "depth_p75_price": 972.8,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3113,6 +3398,16 @@
      "entry_trigger": 47874.2,
      "tp_1_5r": 47193.8,
      "tp_2r": 46967.0,
+     "pullback": {
+      "atr": 212.261663,
+      "retest_price": 47874.2,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 743.2,
+      "depth_p75_price": 1066.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3203,6 +3498,16 @@
      "entry_trigger": 47858.4,
      "tp_1_5r": 47374.9614,
      "tp_2r": 47213.8152,
+     "pullback": {
+      "atr": 214.8616,
+      "retest_price": 47858.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 752.3,
+      "depth_p75_price": 1079.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3266,6 +3571,16 @@
      "entry_trigger": 47979.4,
      "tp_1_5r": 47627.319,
      "tp_2r": 47509.9586,
+     "pullback": {
+      "atr": 156.480454,
+      "retest_price": 47979.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 547.9,
+      "depth_p75_price": 785.9,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3329,6 +3644,16 @@
      "entry_trigger": 48033.2,
      "tp_1_5r": 47680.1516,
      "tp_2r": 47562.4687,
+     "pullback": {
+      "atr": 156.910422,
+      "retest_price": 48033.2,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 549.4,
+      "depth_p75_price": 788.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3392,6 +3717,16 @@
      "entry_trigger": 48135.7,
      "tp_1_5r": 47789.4514,
      "tp_2r": 47674.0353,
+     "pullback": {
+      "atr": 153.888249,
+      "retest_price": 48135.7,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 538.8,
+      "depth_p75_price": 772.8,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3455,6 +3790,16 @@
      "entry_trigger": 48167.9,
      "tp_1_5r": 47830.0827,
      "tp_2r": 47717.4769,
+     "pullback": {
+      "atr": 150.141031,
+      "retest_price": 48167.9,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 525.7,
+      "depth_p75_price": 754.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3518,6 +3863,16 @@
      "entry_trigger": 47910.4,
      "tp_1_5r": 47122.45,
      "tp_2r": 46859.8,
+     "pullback": {
+      "atr": 178.691474,
+      "retest_price": 47910.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 625.6,
+      "depth_p75_price": 897.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3608,6 +3963,16 @@
      "entry_trigger": 47846.4,
      "tp_1_5r": 47411.85,
      "tp_2r": 47267.0,
+     "pullback": {
+      "atr": 191.898998,
+      "retest_price": 47846.4,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 671.9,
+      "depth_p75_price": 963.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3671,6 +4036,16 @@
      "entry_trigger": 47671.8,
      "tp_1_5r": 47233.3253,
      "tp_2r": 47087.1671,
+     "pullback": {
+      "atr": 194.877641,
+      "retest_price": 47671.8,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 682.3,
+      "depth_p75_price": 978.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3761,6 +4136,16 @@
      "entry_trigger": 47836.7,
      "tp_1_5r": 47389.8967,
      "tp_2r": 47240.9623,
+     "pullback": {
+      "atr": 198.579238,
+      "retest_price": 47836.7,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 695.3,
+      "depth_p75_price": 997.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3851,6 +4236,16 @@
      "entry_trigger": 48370.1,
      "tp_1_5r": 47725.25,
      "tp_2r": 47510.3,
+     "pullback": {
+      "atr": 223.910433,
+      "retest_price": 48370.1,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 784.0,
+      "depth_p75_price": 1124.5,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -3941,6 +4336,16 @@
      "entry_trigger": 48729.9,
      "tp_1_5r": 49237.8272,
      "tp_2r": 49407.1362,
+     "pullback": {
+      "atr": 225.745402,
+      "retest_price": 48729.9,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 744.8,
+      "depth_p75_price": 1158.2,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4004,6 +4409,16 @@
      "entry_trigger": 48854.1,
      "tp_1_5r": 49342.3256,
      "tp_2r": 49505.0674,
+     "pullback": {
+      "atr": 216.989148,
+      "retest_price": 48854.1,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 715.9,
+      "depth_p75_price": 1113.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4067,6 +4482,16 @@
      "entry_trigger": 48815.0,
      "tp_1_5r": 49190.0721,
      "tp_2r": 49315.0962,
+     "pullback": {
+      "atr": 166.698719,
+      "retest_price": 48815.0,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 550.0,
+      "depth_p75_price": 855.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4130,6 +4555,16 @@
      "entry_trigger": 48863.3,
      "tp_1_5r": 49261.4743,
      "tp_2r": 49394.199,
+     "pullback": {
+      "atr": 176.966335,
+      "retest_price": 48863.3,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 583.9,
+      "depth_p75_price": 908.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4193,6 +4628,16 @@
      "entry_trigger": 48800.0,
      "tp_1_5r": 49203.6279,
      "tp_2r": 49338.1705,
+     "pullback": {
+      "atr": 179.390168,
+      "retest_price": 48800.0,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 591.9,
+      "depth_p75_price": 920.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4256,6 +4701,16 @@
      "entry_trigger": 48658.3,
      "tp_1_5r": 49022.9768,
      "tp_2r": 49144.5358,
+     "pullback": {
+      "atr": 162.078592,
+      "retest_price": 48658.3,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 534.7,
+      "depth_p75_price": 831.6,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4319,6 +4774,16 @@
      "entry_trigger": 48611.4,
      "tp_1_5r": 48966.8874,
      "tp_2r": 49085.3832,
+     "pullback": {
+      "atr": 157.994407,
+      "retest_price": 48611.4,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 521.3,
+      "depth_p75_price": 810.6,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4382,6 +4847,16 @@
      "entry_trigger": 49112.5,
      "tp_1_5r": 49581.25,
      "tp_2r": 49737.5,
+     "pullback": {
+      "atr": 158.930398,
+      "retest_price": 49112.5,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 524.4,
+      "depth_p75_price": 815.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4472,6 +4947,16 @@
      "entry_trigger": 49080.0,
      "tp_1_5r": 49842.0,
      "tp_2r": 50096.0,
+     "pullback": {
+      "atr": 183.863941,
+      "retest_price": 49080.0,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 606.6,
+      "depth_p75_price": 943.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4562,6 +5047,16 @@
      "entry_trigger": 49266.8,
      "tp_1_5r": 49999.7,
      "tp_2r": 50244.0,
+     "pullback": {
+      "atr": 205.630802,
+      "retest_price": 49266.8,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 678.4,
+      "depth_p75_price": 1055.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4652,6 +5147,16 @@
      "entry_trigger": 48955.1,
      "tp_1_5r": 49452.3446,
      "tp_2r": 49618.0929,
+     "pullback": {
+      "atr": 220.997621,
+      "retest_price": 48955.1,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 729.1,
+      "depth_p75_price": 1133.9,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4715,6 +5220,16 @@
      "entry_trigger": 48719.0,
      "tp_1_5r": 49196.7683,
      "tp_2r": 49356.0243,
+     "pullback": {
+      "atr": 212.341447,
+      "retest_price": 48719.0,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 700.6,
+      "depth_p75_price": 1089.5,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4778,6 +5293,16 @@
      "entry_trigger": 48331.6,
      "tp_1_5r": 47690.8,
      "tp_2r": 47477.2,
+     "pullback": {
+      "atr": 193.626483,
+      "retest_price": 48331.6,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 677.9,
+      "depth_p75_price": 972.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4868,6 +5393,16 @@
      "entry_trigger": 48694.7,
      "tp_1_5r": 48128.45,
      "tp_2r": 47939.7,
+     "pullback": {
+      "atr": 206.760306,
+      "retest_price": 48694.7,
+      "retest_rate_pct": 99.3,
+      "depth_median_atr": 3.501242761563163,
+      "depth_p75_atr": 5.0220358575754345,
+      "depth_median_price": 723.9,
+      "depth_p75_price": 1038.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -4985,6 +5520,16 @@
      "entry_trigger": 50072.6,
      "tp_1_5r": 52014.8,
      "tp_2r": 52662.2,
+     "pullback": {
+      "atr": 297.970876,
+      "retest_price": 50072.6,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 983.1,
+      "depth_p75_price": 1528.8,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -5075,6 +5620,16 @@
      "entry_trigger": 50178.1,
      "tp_1_5r": 50870.5,
      "tp_2r": 51101.3,
+     "pullback": {
+      "atr": 300.60567,
+      "retest_price": 50178.1,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 991.8,
+      "depth_p75_price": 1542.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -5138,6 +5693,16 @@
      "entry_trigger": 50935.7,
      "tp_1_5r": 52458.35,
      "tp_2r": 52965.9,
+     "pullback": {
+      "atr": 343.263687,
+      "retest_price": 50935.7,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 1132.5,
+      "depth_p75_price": 1761.2,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -5228,6 +5793,16 @@
      "entry_trigger": 51225.2,
      "tp_1_5r": 52124.6,
      "tp_2r": 52424.4,
+     "pullback": {
+      "atr": 361.573424,
+      "retest_price": 51225.2,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 1192.9,
+      "depth_p75_price": 1855.1,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -5318,6 +5893,16 @@
      "entry_trigger": 51711.7,
      "tp_1_5r": 52744.3,
      "tp_2r": 53088.5,
+     "pullback": {
+      "atr": 382.532187,
+      "retest_price": 51711.7,
+      "retest_rate_pct": 99.2,
+      "depth_median_atr": 3.2993091920204938,
+      "depth_p75_atr": 5.130720535802524,
+      "depth_median_price": 1262.1,
+      "depth_p75_price": 1962.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -5368,7 +5953,7 @@
    "label": "ゴールド (XAUTUSDT)",
    "source": "Bybit v5 linear kline (XAUTUSDT)",
    "bars_loaded": 1999,
-   "first_bar_jst": "2026-12-10 14:30",
+   "first_bar_jst": "2026-12-10 14:45",
    "htf_bars": {
     "daily_bars_confirmed": 637,
     "daily_first_jst": "2025-04-03 09:00",
@@ -5377,66 +5962,61 @@
    },
    "latest": {
     "symbol": "XAUTUSDT",
-    "bar_open_ms": 1798678800000,
-    "bar_open_jst": "2026-12-31 10:00",
-    "bar_close_jst": "2026-12-31 10:15",
-    "state": "WATCH_SHORT",
-    "state_ja": "条件接近（WATCH SHORT）",
-    "direction": "SHORT",
-    "open": 3515.34,
-    "high": 3516.62,
-    "low": 3505.78,
-    "close": 3511.8,
-    "volume": 379.97,
-    "day_vwap": 3512.8385,
-    "rvol20": 5.583,
-    "ema20": 3517.5181,
-    "ema50": 3522.3606,
-    "atr14": 5.1756,
-    "prev12_high": 3524.97,
-    "prev12_low": 3511.39,
+    "bar_open_ms": 1798679700000,
+    "bar_open_jst": "2026-12-31 10:15",
+    "bar_close_jst": "2026-12-31 10:30",
+    "state": "WAIT",
+    "state_ja": "待機（見送り）",
+    "direction": null,
+    "open": 3511.8,
+    "high": 3523.49,
+    "low": 3510.98,
+    "close": 3521.06,
+    "volume": 292.412,
+    "day_vwap": 3514.5482,
+    "rvol20": 3.612,
+    "ema20": 3517.8554,
+    "ema50": 3522.3095,
+    "atr14": 5.6995,
+    "prev12_high": 3524.95,
+    "prev12_low": 3505.78,
     "conditions_long": {
-     "sweep": true,
+     "sweep": false,
      "rvol": true,
-     "vwap": false,
+     "vwap": true,
      "trend": false
     },
     "conditions_short": {
      "sweep": false,
      "rvol": true,
-     "vwap": true,
+     "vwap": false,
      "trend": true
     },
     "long_met": 2,
-    "short_met": 3,
-    "missing_condition": "sweep",
-    "missing_condition_ja": "直近12本高値スイープ (high ≥ 12本高値)",
-    "setup": "sweep_vwap",
+    "short_met": 2,
+    "missing_condition": null,
+    "missing_condition_ja": null,
+    "setup": null,
     "breakout_conditions_long": {
      "break": false,
      "rvol": true,
-     "vwap": false,
+     "vwap": true,
      "trend": false
     },
     "breakout_conditions_short": {
      "break": false,
      "rvol": true,
-     "vwap": true,
+     "vwap": false,
      "trend": true
     },
-    "breakout_long_met": 1,
-    "breakout_short_met": 3,
+    "breakout_long_met": 2,
+    "breakout_short_met": 2,
     "htf_bias": "SHORT_BIAS",
     "htf_bias_ja": "下降優位 (SHORT_BIAS)",
-    "prev_volume": 39.803,
-    "vol_prev_ratio": 9.546,
+    "prev_volume": 379.97,
+    "vol_prev_ratio": 0.77,
     "vol_surge": true,
-    "stop_reference": 3516.62,
-    "stop_distance_pct": 0.309,
-    "entry_trigger": 3505.78,
-    "tp_1_5r": 3489.52,
-    "tp_2r": 3484.1,
-    "state_note": "残り1条件: 直近12本高値スイープ (high ≥ 12本高値)",
+    "state_note": null,
     "htf": {
      "bias": "SHORT_BIAS",
      "bias_ja": "下降優位 (SHORT_BIAS)",
@@ -5455,75 +6035,87 @@
      "rule": "上昇優位: 終値>EMA200 かつ EMA50>EMA200 かつ 終値が雲の上 ／ 下降優位は対称 ／ それ以外はレンジ・中立"
     },
     "reference_levels": {
-     "SHORT": {
-      "direction": "SHORT",
-      "entry_trigger": 3505.78,
-      "entry_method": "シグナル足の安値ブレイク（逆指値）または次足始値の成行",
+     "LONG": {
+      "direction": "LONG",
+      "entry_trigger": 3523.49,
+      "entry_method": "シグナル足の高値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
-      "sweep_extreme": 3516.62,
-      "atr14": 5.1756,
+      "sweep_extreme": 3510.98,
+      "atr14": 5.6995,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
-        "price": 3516.62,
-        "distance_pct": 0.309
+        "price": 3510.98,
+        "distance_pct": 0.355
        },
        "1.5×ATR(14)": {
-        "price": 3513.5435,
-        "distance_pct": 0.221
+        "price": 3514.9407,
+        "distance_pct": 0.243
        }
       },
       "stop_far_label": "スイープ安値/高値の外側",
       "stop_near_label": "1.5×ATR(14)",
-      "stop_reference": 3516.62,
+      "stop_reference": 3510.98,
       "stop_reference_basis": "遠い方（スイープ安値/高値の外側）",
-      "stop_distance_pct": 0.309,
-      "risk_per_unit": 10.84,
-      "tp_1_5r": 3489.52,
-      "tp_2r": 3484.1,
-      "tp_1_5r_near_stop": 3494.1348,
-      "tp_2r_near_stop": 3490.2531,
+      "stop_distance_pct": 0.355,
+      "risk_per_unit": 12.51,
+      "tp_1_5r": 3542.255,
+      "tp_2r": 3548.51,
+      "tp_1_5r_near_stop": 3536.3139,
+      "tp_2r_near_stop": 3540.5886,
+      "time_stop_bars": 20,
+      "time_stop_hours": 5.0
+     },
+     "SHORT": {
+      "direction": "SHORT",
+      "entry_trigger": 3510.98,
+      "entry_method": "シグナル足の安値ブレイク（逆指値）または次足始値の成行",
+      "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
+      "sweep_extreme": 3523.49,
+      "atr14": 5.6995,
+      "stop_candidates": {
+       "スイープ安値/高値の外側": {
+        "price": 3523.49,
+        "distance_pct": 0.356
+       },
+       "1.5×ATR(14)": {
+        "price": 3519.5293,
+        "distance_pct": 0.244
+       }
+      },
+      "stop_far_label": "スイープ安値/高値の外側",
+      "stop_near_label": "1.5×ATR(14)",
+      "stop_reference": 3523.49,
+      "stop_reference_basis": "遠い方（スイープ安値/高値の外側）",
+      "stop_distance_pct": 0.356,
+      "risk_per_unit": 12.51,
+      "tp_1_5r": 3492.215,
+      "tp_2r": 3485.96,
+      "tp_1_5r_near_stop": 3498.1561,
+      "tp_2r_near_stop": 3493.8814,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      }
     },
     "aux_pinbar_signal": {
      "signal": null,
-     "bull_pin_shape": true,
+     "bull_pin_shape": false,
      "bear_pin_shape": false,
-     "ema20_touch_long": false,
+     "ema20_touch_long": true,
      "ema20_touch_short": false,
-     "lower_wick_ratio": 0.555,
-     "upper_wick_ratio": 0.118,
+     "lower_wick_ratio": 0.066,
+     "upper_wick_ratio": 0.194,
      "note": "EXP-29 EMA20反発ピンバー（参考・ロング側 N=71）。ピンバー単体は採用見送りの検証結果のため参考表示のみ。"
     },
     "vol_surge_threshold": 2.0,
-    "candle": "DOWN"
+    "candle": "UP"
    },
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 3.2,
-    "last_close_jst": "2026-12-31 10:15"
+    "age_minutes": 5.2,
+    "last_close_jst": "2026-12-31 10:30"
    },
    "chart_48": [
-    {
-     "t_jst": "2026-12-30 22:15",
-     "ts": 1798636500000,
-     "open": 3519.29,
-     "high": 3523.73,
-     "low": 3515.99,
-     "close": 3516.39,
-     "volume": 259.278,
-     "day_vwap": 3537.2987,
-     "ema20": 3532.0526,
-     "ema50": 3539.7286,
-     "prev12_high": 3542.59,
-     "prev12_low": 3518.51,
-     "rvol20": 4.541,
-     "state": "BREAKOUT_SHORT",
-     "vol_prev_ratio": 2.423,
-     "vol_surge": true
-    },
     {
      "t_jst": "2026-12-30 22:30",
      "ts": 1798637400000,
@@ -6369,6 +6961,24 @@
      "state": "WATCH_SHORT",
      "vol_prev_ratio": 9.546,
      "vol_surge": true
+    },
+    {
+     "t_jst": "2026-12-31 10:15",
+     "ts": 1798679700000,
+     "open": 3511.8,
+     "high": 3523.49,
+     "low": 3510.98,
+     "close": 3521.06,
+     "volume": 292.412,
+     "day_vwap": 3514.5482,
+     "ema20": 3517.8554,
+     "ema50": 3522.3095,
+     "prev12_high": 3524.95,
+     "prev12_low": 3505.78,
+     "rvol20": 3.612,
+     "state": "WAIT",
+     "vol_prev_ratio": 0.77,
+     "vol_surge": true
     }
    ],
    "recent_signals_72h": [
@@ -6433,6 +7043,16 @@
      "entry_trigger": 3591.0,
      "tp_1_5r": 3573.585,
      "tp_2r": 3567.78,
+     "pullback": {
+      "atr": 6.907966,
+      "retest_price": 3591.0,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.27,
+      "depth_p75_price": 43.86,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6523,6 +7143,16 @@
      "entry_trigger": 3586.17,
      "tp_1_5r": 3570.1678,
      "tp_2r": 3564.8337,
+     "pullback": {
+      "atr": 7.112096,
+      "retest_price": 3586.17,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.95,
+      "depth_p75_price": 45.15,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6586,6 +7216,16 @@
      "entry_trigger": 3578.87,
      "tp_1_5r": 3561.41,
      "tp_2r": 3555.59,
+     "pullback": {
+      "atr": 7.435518,
+      "retest_price": 3578.87,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 25.04,
+      "depth_p75_price": 47.21,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6649,6 +7289,16 @@
      "entry_trigger": 3577.5,
      "tp_1_5r": 3561.0603,
      "tp_2r": 3555.5803,
+     "pullback": {
+      "atr": 7.306552,
+      "retest_price": 3577.5,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 24.61,
+      "depth_p75_price": 46.39,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6739,6 +7389,16 @@
      "entry_trigger": 3581.99,
      "tp_1_5r": 3564.6929,
      "tp_2r": 3558.9272,
+     "pullback": {
+      "atr": 7.68759,
+      "retest_price": 3581.99,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 25.89,
+      "depth_p75_price": 48.81,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6820,6 +7480,16 @@
      "entry_trigger": 3578.3,
      "tp_1_5r": 3563.0145,
      "tp_2r": 3557.9194,
+     "pullback": {
+      "atr": 6.793541,
+      "retest_price": 3578.3,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.88,
+      "depth_p75_price": 43.13,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6883,6 +7553,16 @@
      "entry_trigger": 3573.61,
      "tp_1_5r": 3558.039,
      "tp_2r": 3552.8487,
+     "pullback": {
+      "atr": 6.920431,
+      "retest_price": 3573.61,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.31,
+      "depth_p75_price": 43.94,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -6973,6 +7653,16 @@
      "entry_trigger": 3580.12,
      "tp_1_5r": 3564.4591,
      "tp_2r": 3559.2388,
+     "pullback": {
+      "atr": 6.9604,
+      "retest_price": 3580.12,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.44,
+      "depth_p75_price": 44.19,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7090,6 +7780,16 @@
      "entry_trigger": 3582.13,
      "tp_1_5r": 3570.2339,
      "tp_2r": 3566.2686,
+     "pullback": {
+      "atr": 5.287146,
+      "retest_price": 3582.13,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.81,
+      "depth_p75_price": 33.57,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7216,6 +7916,16 @@
      "entry_trigger": 3580.12,
      "tp_1_5r": 3568.1971,
      "tp_2r": 3564.2228,
+     "pullback": {
+      "atr": 5.29907,
+      "retest_price": 3580.12,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.85,
+      "depth_p75_price": 33.64,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7297,6 +8007,16 @@
      "entry_trigger": 3578.02,
      "tp_1_5r": 3566.06,
      "tp_2r": 3562.0733,
+     "pullback": {
+      "atr": 5.315565,
+      "retest_price": 3578.02,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.9,
+      "depth_p75_price": 33.75,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7360,6 +8080,16 @@
      "entry_trigger": 3576.34,
      "tp_1_5r": 3562.765,
      "tp_2r": 3558.24,
+     "pullback": {
+      "atr": 5.527554,
+      "retest_price": 3576.34,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 18.62,
+      "depth_p75_price": 35.09,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7423,6 +8153,16 @@
      "entry_trigger": 3570.04,
      "tp_1_5r": 3556.8243,
      "tp_2r": 3552.419,
+     "pullback": {
+      "atr": 5.873656,
+      "retest_price": 3570.04,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 19.78,
+      "depth_p75_price": 37.29,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7486,6 +8226,16 @@
      "entry_trigger": 3567.78,
      "tp_1_5r": 3549.465,
      "tp_2r": 3543.36,
+     "pullback": {
+      "atr": 6.326252,
+      "retest_price": 3567.78,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.31,
+      "depth_p75_price": 40.16,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7549,6 +8299,16 @@
      "entry_trigger": 3574.93,
      "tp_1_5r": 3560.0794,
      "tp_2r": 3555.1293,
+     "pullback": {
+      "atr": 6.600246,
+      "retest_price": 3574.93,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.23,
+      "depth_p75_price": 41.9,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7648,6 +8408,16 @@
      "entry_trigger": 3575.49,
      "tp_1_5r": 3564.5315,
      "tp_2r": 3560.8786,
+     "pullback": {
+      "atr": 4.870455,
+      "retest_price": 3575.49,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 16.4,
+      "depth_p75_price": 30.92,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7711,6 +8481,16 @@
      "entry_trigger": 3577.48,
      "tp_1_5r": 3566.8783,
      "tp_2r": 3563.3444,
+     "pullback": {
+      "atr": 4.711851,
+      "retest_price": 3577.48,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.87,
+      "depth_p75_price": 29.91,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7774,6 +8554,16 @@
      "entry_trigger": 3576.47,
      "tp_1_5r": 3565.9731,
      "tp_2r": 3562.4741,
+     "pullback": {
+      "atr": 4.66529,
+      "retest_price": 3576.47,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.71,
+      "depth_p75_price": 29.62,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7837,6 +8627,16 @@
      "entry_trigger": 3577.74,
      "tp_1_5r": 3567.5413,
      "tp_2r": 3564.1417,
+     "pullback": {
+      "atr": 4.53277,
+      "retest_price": 3577.74,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.27,
+      "depth_p75_price": 28.78,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7900,6 +8700,16 @@
      "entry_trigger": 3580.13,
      "tp_1_5r": 3570.401,
      "tp_2r": 3567.158,
+     "pullback": {
+      "atr": 4.324,
+      "retest_price": 3580.13,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 14.56,
+      "depth_p75_price": 27.45,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -7963,6 +8773,16 @@
      "entry_trigger": 3580.57,
      "tp_1_5r": 3571.0522,
      "tp_2r": 3567.8796,
+     "pullback": {
+      "atr": 4.230143,
+      "retest_price": 3580.57,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 14.25,
+      "depth_p75_price": 26.86,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8053,6 +8873,16 @@
      "entry_trigger": 3578.12,
      "tp_1_5r": 3569.6335,
      "tp_2r": 3566.8047,
+     "pullback": {
+      "atr": 3.771762,
+      "retest_price": 3578.12,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 12.7,
+      "depth_p75_price": 23.95,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8161,6 +8991,16 @@
      "entry_trigger": 3599.25,
      "tp_1_5r": 3613.8,
      "tp_2r": 3618.65,
+     "pullback": {
+      "atr": 4.679418,
+      "retest_price": 3599.25,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 18.92,
+      "depth_p75_price": 29.09,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8251,6 +9091,16 @@
      "entry_trigger": 3593.17,
      "tp_1_5r": 3611.365,
      "tp_2r": 3617.43,
+     "pullback": {
+      "atr": 5.888423,
+      "retest_price": 3593.17,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 23.81,
+      "depth_p75_price": 36.61,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8341,6 +9191,16 @@
      "entry_trigger": 3597.1,
      "tp_1_5r": 3610.5895,
      "tp_2r": 3615.086,
+     "pullback": {
+      "atr": 5.995345,
+      "retest_price": 3597.1,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 24.24,
+      "depth_p75_price": 37.27,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8404,6 +9264,16 @@
      "entry_trigger": 3602.48,
      "tp_1_5r": 3617.21,
      "tp_2r": 3622.12,
+     "pullback": {
+      "atr": 5.903538,
+      "retest_price": 3602.48,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 23.87,
+      "depth_p75_price": 36.7,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8467,6 +9337,16 @@
      "entry_trigger": 3610.09,
      "tp_1_5r": 3623.1217,
      "tp_2r": 3627.4655,
+     "pullback": {
+      "atr": 5.79185,
+      "retest_price": 3610.09,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 23.42,
+      "depth_p75_price": 36.01,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8530,6 +9410,16 @@
      "entry_trigger": 3604.4,
      "tp_1_5r": 3617.4312,
      "tp_2r": 3621.7749,
+     "pullback": {
+      "atr": 5.791646,
+      "retest_price": 3604.4,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 23.42,
+      "depth_p75_price": 36.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8620,6 +9510,16 @@
      "entry_trigger": 3600.8,
      "tp_1_5r": 3613.2427,
      "tp_2r": 3617.3903,
+     "pullback": {
+      "atr": 5.530093,
+      "retest_price": 3600.8,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 22.36,
+      "depth_p75_price": 34.38,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8683,6 +9583,16 @@
      "entry_trigger": 3597.55,
      "tp_1_5r": 3609.975,
      "tp_2r": 3614.1167,
+     "pullback": {
+      "atr": 5.522229,
+      "retest_price": 3597.55,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 22.33,
+      "depth_p75_price": 34.33,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8773,6 +9683,16 @@
      "entry_trigger": 3588.49,
      "tp_1_5r": 3612.28,
      "tp_2r": 3620.21,
+     "pullback": {
+      "atr": 6.27509,
+      "retest_price": 3588.49,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 25.37,
+      "depth_p75_price": 39.01,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8863,6 +9783,16 @@
      "entry_trigger": 3571.25,
      "tp_1_5r": 3558.35,
      "tp_2r": 3554.05,
+     "pullback": {
+      "atr": 5.618958,
+      "retest_price": 3571.25,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 18.93,
+      "depth_p75_price": 35.67,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -8953,6 +9883,16 @@
      "entry_trigger": 3563.84,
      "tp_1_5r": 3540.725,
      "tp_2r": 3533.02,
+     "pullback": {
+      "atr": 6.330462,
+      "retest_price": 3563.84,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.32,
+      "depth_p75_price": 40.19,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9043,6 +9983,16 @@
      "entry_trigger": 3563.45,
      "tp_1_5r": 3548.9414,
      "tp_2r": 3544.1051,
+     "pullback": {
+      "atr": 6.448286,
+      "retest_price": 3563.45,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.72,
+      "depth_p75_price": 40.94,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9133,6 +10083,16 @@
      "entry_trigger": 3562.19,
      "tp_1_5r": 3548.0395,
      "tp_2r": 3543.3226,
+     "pullback": {
+      "atr": 6.289123,
+      "retest_price": 3562.19,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.18,
+      "depth_p75_price": 39.93,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9223,6 +10183,16 @@
      "entry_trigger": 3549.1,
      "tp_1_5r": 3525.16,
      "tp_2r": 3517.18,
+     "pullback": {
+      "atr": 6.9799,
+      "retest_price": 3549.1,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.51,
+      "depth_p75_price": 44.31,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9313,6 +10283,16 @@
      "entry_trigger": 3550.09,
      "tp_1_5r": 3534.7484,
      "tp_2r": 3529.6346,
+     "pullback": {
+      "atr": 6.818479,
+      "retest_price": 3550.09,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.97,
+      "depth_p75_price": 43.29,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9403,6 +10383,16 @@
      "entry_trigger": 3549.41,
      "tp_1_5r": 3534.3076,
      "tp_2r": 3529.2735,
+     "pullback": {
+      "atr": 6.712159,
+      "retest_price": 3549.41,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.61,
+      "depth_p75_price": 42.61,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9493,6 +10483,16 @@
      "entry_trigger": 3547.19,
      "tp_1_5r": 3532.3913,
      "tp_2r": 3527.4583,
+     "pullback": {
+      "atr": 6.577218,
+      "retest_price": 3547.19,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.15,
+      "depth_p75_price": 41.76,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9556,6 +10556,16 @@
      "entry_trigger": 3544.49,
      "tp_1_5r": 3529.9255,
      "tp_2r": 3525.0706,
+     "pullback": {
+      "atr": 6.473131,
+      "retest_price": 3544.49,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.8,
+      "depth_p75_price": 41.1,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9619,6 +10629,16 @@
      "entry_trigger": 3543.24,
      "tp_1_5r": 3528.856,
      "tp_2r": 3524.0613,
+     "pullback": {
+      "atr": 6.392908,
+      "retest_price": 3543.24,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.53,
+      "depth_p75_price": 40.59,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9682,6 +10702,16 @@
      "entry_trigger": 3539.15,
      "tp_1_5r": 3525.2044,
      "tp_2r": 3520.5559,
+     "pullback": {
+      "atr": 6.19805,
+      "retest_price": 3539.15,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 20.88,
+      "depth_p75_price": 39.35,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9745,6 +10775,16 @@
      "entry_trigger": 3532.21,
      "tp_1_5r": 3521.9321,
      "tp_2r": 3518.5061,
+     "pullback": {
+      "atr": 4.567974,
+      "retest_price": 3532.21,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.39,
+      "depth_p75_price": 29.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9808,6 +10848,16 @@
      "entry_trigger": 3534.07,
      "tp_1_5r": 3525.3332,
      "tp_2r": 3522.4209,
+     "pullback": {
+      "atr": 3.883035,
+      "retest_price": 3534.07,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 13.08,
+      "depth_p75_price": 24.65,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9898,6 +10948,16 @@
      "entry_trigger": 3533.65,
      "tp_1_5r": 3525.9203,
      "tp_2r": 3523.3437,
+     "pullback": {
+      "atr": 3.435423,
+      "retest_price": 3533.65,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 11.57,
+      "depth_p75_price": 21.81,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -9961,6 +11021,16 @@
      "entry_trigger": 3522.69,
      "tp_1_5r": 3494.895,
      "tp_2r": 3485.63,
+     "pullback": {
+      "atr": 4.883073,
+      "retest_price": 3522.69,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 16.45,
+      "depth_p75_price": 31.0,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10051,6 +11121,16 @@
      "entry_trigger": 3526.97,
      "tp_1_5r": 3515.5689,
      "tp_2r": 3511.7686,
+     "pullback": {
+      "atr": 5.067139,
+      "retest_price": 3526.97,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.07,
+      "depth_p75_price": 32.17,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10141,6 +11221,16 @@
      "entry_trigger": 3531.43,
      "tp_1_5r": 3513.64,
      "tp_2r": 3507.71,
+     "pullback": {
+      "atr": 5.552344,
+      "retest_price": 3531.43,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 18.7,
+      "depth_p75_price": 35.25,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10231,6 +11321,16 @@
      "entry_trigger": 3539.32,
      "tp_1_5r": 3526.511,
      "tp_2r": 3522.2413,
+     "pullback": {
+      "atr": 5.692891,
+      "retest_price": 3539.32,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 19.17,
+      "depth_p75_price": 36.14,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10339,6 +11439,16 @@
      "entry_trigger": 3547.48,
      "tp_1_5r": 3533.425,
      "tp_2r": 3528.74,
+     "pullback": {
+      "atr": 5.168598,
+      "retest_price": 3547.48,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.41,
+      "depth_p75_price": 32.81,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10429,6 +11539,16 @@
      "entry_trigger": 3551.63,
      "tp_1_5r": 3539.8976,
      "tp_2r": 3535.9868,
+     "pullback": {
+      "atr": 5.214412,
+      "retest_price": 3551.63,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.56,
+      "depth_p75_price": 33.1,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10519,6 +11639,16 @@
      "entry_trigger": 3552.62,
      "tp_1_5r": 3563.5863,
      "tp_2r": 3567.2417,
+     "pullback": {
+      "atr": 4.873909,
+      "retest_price": 3552.62,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 19.71,
+      "depth_p75_price": 30.3,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10582,6 +11712,16 @@
      "entry_trigger": 3550.18,
      "tp_1_5r": 3560.8741,
      "tp_2r": 3564.4387,
+     "pullback": {
+      "atr": 4.752916,
+      "retest_price": 3550.18,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 19.22,
+      "depth_p75_price": 29.55,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10645,6 +11785,16 @@
      "entry_trigger": 3549.35,
      "tp_1_5r": 3560.0243,
      "tp_2r": 3563.5824,
+     "pullback": {
+      "atr": 4.744136,
+      "retest_price": 3549.35,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 19.18,
+      "depth_p75_price": 29.49,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10708,6 +11858,16 @@
      "entry_trigger": 3548.55,
      "tp_1_5r": 3559.1031,
      "tp_2r": 3562.6208,
+     "pullback": {
+      "atr": 4.690269,
+      "retest_price": 3548.55,
+      "retest_rate_pct": 93.6,
+      "depth_median_atr": 4.042965472032711,
+      "depth_p75_atr": 6.216538456483408,
+      "depth_median_price": 18.96,
+      "depth_p75_price": 29.16,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10771,6 +11931,16 @@
      "entry_trigger": 3535.0,
      "tp_1_5r": 3525.4509,
      "tp_2r": 3522.2678,
+     "pullback": {
+      "atr": 4.24406,
+      "retest_price": 3535.0,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 14.29,
+      "depth_p75_price": 26.94,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10861,6 +12031,16 @@
      "entry_trigger": 3533.07,
      "tp_1_5r": 3523.454,
      "tp_2r": 3520.2487,
+     "pullback": {
+      "atr": 4.27377,
+      "retest_price": 3533.07,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 14.39,
+      "depth_p75_price": 27.13,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -10924,6 +12104,16 @@
      "entry_trigger": 3525.36,
      "tp_1_5r": 3513.18,
      "tp_2r": 3509.12,
+     "pullback": {
+      "atr": 4.416261,
+      "retest_price": 3525.36,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 14.87,
+      "depth_p75_price": 28.04,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11014,6 +12204,16 @@
      "entry_trigger": 3526.02,
      "tp_1_5r": 3515.8369,
      "tp_2r": 3512.4426,
+     "pullback": {
+      "atr": 4.525813,
+      "retest_price": 3526.02,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.24,
+      "depth_p75_price": 28.73,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11077,6 +12277,16 @@
      "entry_trigger": 3520.8,
      "tp_1_5r": 3507.585,
      "tp_2r": 3503.18,
+     "pullback": {
+      "atr": 4.831827,
+      "retest_price": 3520.8,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 16.27,
+      "depth_p75_price": 30.68,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11167,6 +12377,16 @@
      "entry_trigger": 3520.61,
      "tp_1_5r": 3509.7676,
      "tp_2r": 3506.1535,
+     "pullback": {
+      "atr": 4.818839,
+      "retest_price": 3520.61,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 16.23,
+      "depth_p75_price": 30.59,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11230,6 +12450,16 @@
      "entry_trigger": 3520.66,
      "tp_1_5r": 3510.0537,
      "tp_2r": 3506.5182,
+     "pullback": {
+      "atr": 4.713922,
+      "retest_price": 3520.66,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.88,
+      "depth_p75_price": 29.93,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11293,6 +12523,16 @@
      "entry_trigger": 3518.51,
      "tp_1_5r": 3508.0136,
      "tp_2r": 3504.5148,
+     "pullback": {
+      "atr": 4.665071,
+      "retest_price": 3518.51,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.71,
+      "depth_p75_price": 29.62,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11383,6 +12623,16 @@
      "entry_trigger": 3515.99,
      "tp_1_5r": 3504.38,
      "tp_2r": 3500.51,
+     "pullback": {
+      "atr": 4.884708,
+      "retest_price": 3515.99,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 16.45,
+      "depth_p75_price": 31.01,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11473,6 +12723,16 @@
      "entry_trigger": 3516.39,
      "tp_1_5r": 3503.85,
      "tp_2r": 3499.67,
+     "pullback": {
+      "atr": 5.132943,
+      "retest_price": 3516.39,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.29,
+      "depth_p75_price": 32.59,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11563,6 +12823,16 @@
      "entry_trigger": 3523.97,
      "tp_1_5r": 3509.51,
      "tp_2r": 3504.69,
+     "pullback": {
+      "atr": 5.454876,
+      "retest_price": 3523.97,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 18.37,
+      "depth_p75_price": 34.63,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11626,6 +12896,16 @@
      "entry_trigger": 3531.5,
      "tp_1_5r": 3518.7516,
      "tp_2r": 3514.5021,
+     "pullback": {
+      "atr": 5.665956,
+      "retest_price": 3531.5,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 19.08,
+      "depth_p75_price": 35.97,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11716,6 +12996,16 @@
      "entry_trigger": 3535.52,
      "tp_1_5r": 3522.6183,
      "tp_2r": 3518.3177,
+     "pullback": {
+      "atr": 5.734102,
+      "retest_price": 3535.52,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 19.31,
+      "depth_p75_price": 36.4,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11779,6 +13069,16 @@
      "entry_trigger": 3537.44,
      "tp_1_5r": 3518.69,
      "tp_2r": 3512.44,
+     "pullback": {
+      "atr": 6.532823,
+      "retest_price": 3537.44,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.0,
+      "depth_p75_price": 41.47,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11842,6 +13142,16 @@
      "entry_trigger": 3540.01,
      "tp_1_5r": 3524.7507,
      "tp_2r": 3519.6643,
+     "pullback": {
+      "atr": 6.781907,
+      "retest_price": 3540.01,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 22.84,
+      "depth_p75_price": 43.06,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11905,6 +13215,16 @@
      "entry_trigger": 3519.31,
      "tp_1_5r": 3501.925,
      "tp_2r": 3496.13,
+     "pullback": {
+      "atr": 7.081782,
+      "retest_price": 3519.31,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.85,
+      "depth_p75_price": 44.96,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -11995,6 +13315,16 @@
      "entry_trigger": 3508.88,
      "tp_1_5r": 3493.5078,
      "tp_2r": 3488.3838,
+     "pullback": {
+      "atr": 6.832078,
+      "retest_price": 3508.88,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 23.01,
+      "depth_p75_price": 43.37,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12058,6 +13388,16 @@
      "entry_trigger": 3518.86,
      "tp_1_5r": 3504.91,
      "tp_2r": 3500.26,
+     "pullback": {
+      "atr": 6.082316,
+      "retest_price": 3518.86,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 20.49,
+      "depth_p75_price": 38.61,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12148,6 +13488,16 @@
      "entry_trigger": 3520.32,
      "tp_1_5r": 3506.025,
      "tp_2r": 3501.26,
+     "pullback": {
+      "atr": 6.328579,
+      "retest_price": 3520.32,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.32,
+      "depth_p75_price": 40.18,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12211,6 +13561,16 @@
      "entry_trigger": 3518.69,
      "tp_1_5r": 3504.4377,
      "tp_2r": 3499.6869,
+     "pullback": {
+      "atr": 6.33436,
+      "retest_price": 3518.69,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 21.33,
+      "depth_p75_price": 40.21,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12301,6 +13661,16 @@
      "entry_trigger": 3511.79,
      "tp_1_5r": 3501.1889,
      "tp_2r": 3497.6552,
+     "pullback": {
+      "atr": 4.711601,
+      "retest_price": 3511.79,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 15.87,
+      "depth_p75_price": 29.91,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12391,6 +13761,16 @@
      "entry_trigger": 3505.78,
      "tp_1_5r": 3489.52,
      "tp_2r": 3484.1,
+     "pullback": {
+      "atr": 5.175636,
+      "retest_price": 3505.78,
+      "retest_rate_pct": 95.2,
+      "depth_median_atr": 3.368101942054309,
+      "depth_p75_atr": 6.348648105833855,
+      "depth_median_price": 17.43,
+      "depth_p75_price": 32.86,
+      "source": "EXP-42 直近90日"
+     },
      "kind": "main"
     },
     {
@@ -12419,6 +13799,33 @@
      "htf_bias": "SHORT_BIAS",
      "htf_bias_ja": "下降優位 (SHORT_BIAS)",
      "main_state": "WATCH_SHORT"
+    },
+    {
+     "symbol": "XAUTUSDT",
+     "bar_open_ms": 1798679700000,
+     "bar_open_jst": "2026-12-31 10:15",
+     "bar_close_jst": "2026-12-31 10:30",
+     "kind": "vol_surge",
+     "state": "VOL_SURGE_UP",
+     "state_ja": "出来高急増（陽線）",
+     "direction": "UP",
+     "candle": "UP",
+     "open": 3511.8,
+     "high": 3523.49,
+     "low": 3510.98,
+     "close": 3521.06,
+     "volume": 292.412,
+     "prev_volume": 379.97,
+     "vol_prev_ratio": 0.77,
+     "rvol20": 3.612,
+     "vol_surge": true,
+     "vol_surge_threshold": 2.0,
+     "day_vwap": 3514.5482,
+     "ema20": 3517.8554,
+     "ema50": 3522.3095,
+     "htf_bias": "SHORT_BIAS",
+     "htf_bias_ja": "下降優位 (SHORT_BIAS)",
+     "main_state": "WAIT"
     }
    ],
    "counts_72h": {
@@ -12430,9 +13837,9 @@
     "BREAKOUT_LONG": 2,
     "BREAKOUT_SHORT": 21,
     "AUX_PINBAR": 11,
-    "VOL_SURGE_UP": 17,
+    "VOL_SURGE_UP": 18,
     "VOL_SURGE_DOWN": 20,
-    "VOL_SURGE": 37
+    "VOL_SURGE": 38
    },
    "vol_surge_threshold": 2.0
   }
@@ -12441,279 +13848,13 @@
  "history_first_run": false,
  "aggressive_seed_run": false,
  "aggressive_seeded_suppressed": 0,
- "new_signals": [
-  {
-   "symbol": "BTCUSDT",
-   "bar_open_ms": 1798678800000,
-   "bar_open_jst": "2026-12-31 10:00",
-   "bar_close_jst": "2026-12-31 10:15",
-   "state": "BREAKOUT_LONG",
-   "state_ja": "ブレイクアウト LONG",
-   "direction": "LONG",
-   "open": 51024.6,
-   "high": 51711.7,
-   "low": 51023.3,
-   "close": 51447.5,
-   "volume": 5519.491,
-   "day_vwap": 50858.5995,
-   "rvol20": 2.884,
-   "ema20": 49874.853,
-   "ema50": 49242.5575,
-   "atr14": 382.5322,
-   "prev12_high": 51225.2,
-   "prev12_low": 48777.8,
-   "conditions_long": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "conditions_short": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "long_met": 3,
-   "short_met": 2,
-   "missing_condition": null,
-   "missing_condition_ja": null,
-   "setup": "breakout",
-   "breakout_conditions_long": {
-    "break": true,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_long_met": 4,
-   "breakout_short_met": 1,
-   "htf_bias": "NEUTRAL",
-   "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-   "prev_volume": 1638.009,
-   "vol_prev_ratio": 3.37,
-   "vol_surge": true,
-   "stop_reference": 51023.3,
-   "stop_distance_pct": 1.331,
-   "entry_trigger": 51711.7,
-   "tp_1_5r": 52744.3,
-   "tp_2r": 53088.5,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-31 10:18:06",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_UP"
-  },
-  {
-   "symbol": "XAUTUSDT",
-   "bar_open_ms": 1798678800000,
-   "bar_open_jst": "2026-12-31 10:00",
-   "bar_close_jst": "2026-12-31 10:15",
-   "state": "WATCH_SHORT",
-   "state_ja": "条件接近（WATCH SHORT）",
-   "direction": "SHORT",
-   "open": 3515.34,
-   "high": 3516.62,
-   "low": 3505.78,
-   "close": 3511.8,
-   "volume": 379.97,
-   "day_vwap": 3512.8385,
-   "rvol20": 5.583,
-   "ema20": 3517.5181,
-   "ema50": 3522.3606,
-   "atr14": 5.1756,
-   "prev12_high": 3524.97,
-   "prev12_low": 3511.39,
-   "conditions_long": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "conditions_short": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "long_met": 2,
-   "short_met": 3,
-   "missing_condition": "sweep",
-   "missing_condition_ja": "直近12本高値スイープ (high ≥ 12本高値)",
-   "setup": "sweep_vwap",
-   "breakout_conditions_long": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_long_met": 1,
-   "breakout_short_met": 3,
-   "htf_bias": "SHORT_BIAS",
-   "htf_bias_ja": "下降優位 (SHORT_BIAS)",
-   "prev_volume": 39.803,
-   "vol_prev_ratio": 9.546,
-   "vol_surge": true,
-   "stop_reference": 3516.62,
-   "stop_distance_pct": 0.309,
-   "entry_trigger": 3505.78,
-   "tp_1_5r": 3489.52,
-   "tp_2r": 3484.1,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-31 10:18:06",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_DOWN"
-  }
- ],
- "has_new_signal": true,
- "new_alerts": [
-  {
-   "symbol": "BTCUSDT",
-   "bar_open_ms": 1798678800000,
-   "bar_open_jst": "2026-12-31 10:00",
-   "bar_close_jst": "2026-12-31 10:15",
-   "state": "BREAKOUT_LONG",
-   "state_ja": "ブレイクアウト LONG",
-   "direction": "LONG",
-   "open": 51024.6,
-   "high": 51711.7,
-   "low": 51023.3,
-   "close": 51447.5,
-   "volume": 5519.491,
-   "day_vwap": 50858.5995,
-   "rvol20": 2.884,
-   "ema20": 49874.853,
-   "ema50": 49242.5575,
-   "atr14": 382.5322,
-   "prev12_high": 51225.2,
-   "prev12_low": 48777.8,
-   "conditions_long": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "conditions_short": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "long_met": 3,
-   "short_met": 2,
-   "missing_condition": null,
-   "missing_condition_ja": null,
-   "setup": "breakout",
-   "breakout_conditions_long": {
-    "break": true,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_long_met": 4,
-   "breakout_short_met": 1,
-   "htf_bias": "NEUTRAL",
-   "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-   "prev_volume": 1638.009,
-   "vol_prev_ratio": 3.37,
-   "vol_surge": true,
-   "stop_reference": 51023.3,
-   "stop_distance_pct": 1.331,
-   "entry_trigger": 51711.7,
-   "tp_1_5r": 52744.3,
-   "tp_2r": 53088.5,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-31 10:18:06",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_UP"
-  },
-  {
-   "symbol": "XAUTUSDT",
-   "bar_open_ms": 1798678800000,
-   "bar_open_jst": "2026-12-31 10:00",
-   "bar_close_jst": "2026-12-31 10:15",
-   "state": "WATCH_SHORT",
-   "state_ja": "条件接近（WATCH SHORT）",
-   "direction": "SHORT",
-   "open": 3515.34,
-   "high": 3516.62,
-   "low": 3505.78,
-   "close": 3511.8,
-   "volume": 379.97,
-   "day_vwap": 3512.8385,
-   "rvol20": 5.583,
-   "ema20": 3517.5181,
-   "ema50": 3522.3606,
-   "atr14": 5.1756,
-   "prev12_high": 3524.97,
-   "prev12_low": 3511.39,
-   "conditions_long": {
-    "sweep": true,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "conditions_short": {
-    "sweep": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "long_met": 2,
-   "short_met": 3,
-   "missing_condition": "sweep",
-   "missing_condition_ja": "直近12本高値スイープ (high ≥ 12本高値)",
-   "setup": "sweep_vwap",
-   "breakout_conditions_long": {
-    "break": false,
-    "rvol": true,
-    "vwap": false,
-    "trend": false
-   },
-   "breakout_conditions_short": {
-    "break": false,
-    "rvol": true,
-    "vwap": true,
-    "trend": true
-   },
-   "breakout_long_met": 1,
-   "breakout_short_met": 3,
-   "htf_bias": "SHORT_BIAS",
-   "htf_bias_ja": "下降優位 (SHORT_BIAS)",
-   "prev_volume": 39.803,
-   "vol_prev_ratio": 9.546,
-   "vol_surge": true,
-   "stop_reference": 3516.62,
-   "stop_distance_pct": 0.309,
-   "entry_trigger": 3505.78,
-   "tp_1_5r": 3489.52,
-   "tp_2r": 3484.1,
-   "kind": "main",
-   "recorded_at_jst": "2026-12-31 10:18:06",
-   "vol_surge_merged": true,
-   "vol_surge_state": "VOL_SURGE_DOWN"
-  }
- ],
- "has_new_alert": true,
+ "new_signals": [],
+ "has_new_signal": false,
+ "new_alerts": [],
+ "has_new_alert": false,
  "vol_surge_threshold": 2.0,
  "vol_surge_seed_run": false,
  "vol_surge_seeded_suppressed": 0,
- "vol_surge_merged_into_main": 2,
- "has_new_event": true
+ "vol_surge_merged_into_main": 0,
+ "has_new_event": false
 }
