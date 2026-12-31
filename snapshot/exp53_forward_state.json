@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-01 01:12 JST",
+  "checked_at_jst": "2027-01-01 07:18 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798729200000,
+    "BTCUSDT_60": 1798750800000,
     "BTCUSDT_D": 1798588800000,
-    "XAUTUSDT_60": 1798729200000,
+    "XAUTUSDT_60": 1798750800000,
     "XAUTUSDT_D": 1798588800000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-01 01:12 JST",
-    "swissquote_mid": 3569.9449999999997,
-    "swissquote_ts": 1798733526182,
-    "xaut_reference": 3556.88,
+    "recorded_at_jst": "2027-01-01 07:18 JST",
+    "swissquote_mid": 3575.71,
+    "swissquote_ts": 1798754400081,
+    "xaut_reference": 3565.38,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 13.0649999999996,
+    "offset": 10.329999999999927,
     "stale": false
   },
   "filters": {
@@ -34,11 +34,11 @@
       "ret20": 0.06553001149163085,
       "ret60": -0.3552247933201911,
       "c4_scale": 0.7503744105633214,
-      "hourly_close_jst": "2027-01-01 01:00 JST",
-      "last_close": 49620.8,
-      "hourly_atr14": 522.678905203958,
-      "previous20_high": 51711.7,
-      "previous20_low": 48202.6
+      "hourly_close_jst": "2027-01-01 07:00 JST",
+      "last_close": 49400.2,
+      "hourly_atr14": 462.34694710917216,
+      "previous20_high": 51469.8,
+      "previous20_low": 48830.4
     },
     "XAUTUSDT": {
       "direction": "ショート",
@@ -51,12 +51,12 @@
       "ret20": -0.03764122302493078,
       "ret60": -0.09281146614504032,
       "c4_scale": 0.9510382626399618,
-      "hourly_close_jst": "2027-01-01 01:00 JST",
-      "last_close": 3558.81,
-      "hourly_atr14": 15.239876439038488,
+      "hourly_close_jst": "2027-01-01 07:00 JST",
+      "last_close": 3565.45,
+      "hourly_atr14": 13.492231324060187,
       "previous20_high": 3581.5,
-      "previous20_low": 3505.78,
-      "last_close_xauusd": 3571.8749999999995
+      "previous20_low": 3524.52,
+      "last_close_xauusd": 3575.7799999999997
     }
   },
   "strategies": {

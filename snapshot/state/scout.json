@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:30:43+00:00",
+  "at": "2026-12-31T22:19:16+00:00",
   "markets": [
     {
       "symbol": "DIA",
@@ -108,33 +108,33 @@
     },
     {
       "symbol": "USDJPY=X",
-      "price": 162.53,
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "price": 162.6,
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "trend": "uptrend",
-      "vol_regime": "normal",
-      "ann_vol": 0.055,
-      "vol_percentile": 0.26,
+      "vol_regime": "low",
+      "ann_vol": 0.0449,
+      "vol_percentile": 0.09,
       "hurst": 0.501,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": 0.61,
-      "rsi_14": 65.8,
-      "ret_1w": 0.0053,
-      "ret_1m": 0.0181
+      "mispricing_z": 0.53,
+      "rsi_14": 66.4,
+      "ret_1w": 0.0052,
+      "ret_1m": 0.0171
     },
     {
       "symbol": "EURUSD=X",
-      "price": 1.059704,
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "price": 1.058503,
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "low",
-      "ann_vol": 0.0453,
-      "vol_percentile": 0.12,
-      "hurst": 0.534,
+      "ann_vol": 0.0436,
+      "vol_percentile": 0.1,
+      "hurst": 0.535,
       "character": "near random walk (edges are thin)",
-      "mispricing_z": -0.91,
-      "rsi_14": 21.9,
+      "mispricing_z": -0.87,
+      "rsi_14": 21.2,
       "ret_1w": -0.0087,
-      "ret_1m": -0.0273
+      "ret_1m": -0.0295
     }
   ],
   "changes": []
