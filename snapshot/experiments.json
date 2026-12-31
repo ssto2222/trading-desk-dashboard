@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-31 22:16 JST",
+  "updated_at_jst": "2026-12-31 22:27 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -618,6 +618,54 @@
       "next_action": "ユーザーの指示があれば上位案1から最小構成で検証する。現行の参考シグナルと通知は変更なし。",
       "details": "調査のみのためDSR・OOS評価は対象外。試行数への追加なし。過去のEXP-10、EXP-16、EXP-20、EXP-37、EXP-44〜47との関係をレポートに記載した。",
       "source": "/workspace/paper-research-2026-12/report_ja.md"
+    },
+    {
+      "id": "EXP-49",
+      "status": "完了",
+      "name": "案3：NY時間の通常変動幅（noise area）ブレイク（BTC・ゴールド 15分足）",
+      "target": "Bybit BTCUSDT / XAUTUSDT 15分足 2025-12-31〜2026-12-31 JST",
+      "start": "2026-12-31",
+      "due": null,
+      "summary": "却下。デフォルト（参照14日・3ATRトレール・日足トレンドあり）は合算IS 115件、勝率47.0%、平均+0.080R、PF 1.21。OOS 62件、勝率45.2%、平均+0.001R、PF 1.00。グリッド24通りのIS最良（L14・トレールなし・フィルターあり）はIS平均+0.159Rだが、OOS 62件、平均+0.004R、PF 1.01。1.5倍コストのOOSは平均−0.024R。DSR（全期間、累積74試行）はデフォルト0.085、IS最良0.206。ISでは日足トレンドフィルターありが一貫して良かったが、OOSでは残らなかった。",
+      "next_action": "採用しない。現行の参考シグナルと通知は変更なし。",
+      "details": "IS前2/3、OOS後1/3（境界2026-08-31 17:00 JST）。パラメータはIS平均Rで選択。グリッド実行時にOOS列も同時出力したため、OOSは厳密な未見ではない。ゴールドはXAUTUSDT。",
+      "source": "/workspace/paper-strategies-exp49-51/(EXP-49_SPEC.md, report_ja.md, results/exp49_grid.csv)"
+    },
+    {
+      "id": "EXP-50",
+      "status": "完了",
+      "name": "案2：1時間足ドンチャンブレイクで固定1.5R利確とATRトレールを比較（BTC・ゴールド）",
+      "target": "Bybit BTCUSDT / XAUTUSDT 1時間足 2025-12-31〜2026-12-31 JST",
+      "start": "2026-12-31",
+      "due": null,
+      "summary": "却下。合算でA固定1.5RはIS 254件、平均+0.088R、PF 1.15、OOS 128件、平均−0.094R、PF 0.86。B 3ATRトレールはIS 206件、勝率41.7%、平均+0.303R、PF 1.63、OOS 109件、勝率30.3%、平均+0.097R、PF 1.16。IS平均R最大はトレールなし（+0.851R）で、そのOOSは84件、平均−0.120R、PF 0.86。トレールはIS・OOSとも固定1.5Rを上回ったが、B 3ATRのOOSはBTC +0.196R、XAUTUSDT −0.004Rで、DSR（全期間、累積74試行）は0.596。",
+      "next_action": "採用しない。決済を固定利確からトレールにする方向は組み合わせEXP-52で確認。",
+      "details": "グリッド10通り（入口ドンチャン20/55×決済5種）。1.5倍コストのB 3ATRのOOSは平均+0.066R。上位3取引を除くとB 3ATRのOOS合計は−13.56R。",
+      "source": "/workspace/paper-strategies-exp49-51/(EXP-50_SPEC.md, report_ja.md, results/exp50_grid.csv)"
+    },
+    {
+      "id": "EXP-51",
+      "status": "完了",
+      "name": "案1：日足ドンチャン2期間アンサンブル＋ボラティリティ連動サイズ（BTC・GLD）",
+      "target": "Bybit BTCUSDT日足 2020-03〜2026-12-30、GLD日足（ゴールド代用）2016-01〜2026-12-30",
+      "start": "2026-12-31",
+      "due": null,
+      "summary": "BTCは保留、GLDは却下。デフォルト（20/10＋55/20、2ATR、60日フィルター）のBTCはIS 24エピソード、勝率41.7%、平均+0.923R、PF 3.16、シャープ0.89、OOS 13エピソード、勝率53.8%、平均+0.234R、PF 1.60、シャープ0.95。OOSが最低20エピソードに届かない。GLDはIS 39エピソード、平均−0.064R、PF 0.90、OOS 21エピソード、平均+0.268R。DSR（全期間、累積74試行）はBTC 0.003、GLD 0.000。",
+      "next_action": "BTCは前向き記録で件数を増やすまで保留。ゴールドへの適用は採用しない。日足方向フィルターとしての利用はEXP-52。",
+      "details": "各銘柄18通りのグリッド。BTCはフィルターありの9通りがすべてIS平均Rプラス。XAUTUSDTの日足は2025-04からしかないためGLDを代用（重複期間の日次リターン相関0.92）。",
+      "source": "/workspace/paper-strategies-exp49-51/(EXP-51_SPEC.md, report_ja.md, results/exp51_grid.csv)"
+    },
+    {
+      "id": "EXP-52",
+      "status": "完了",
+      "name": "組み合わせ：日足ドンチャン・アンサンブルの方向フィルター＋案2/案3＋ボラ調整サイズ（BTC・ゴールド）",
+      "target": "Bybit BTCUSDT / XAUTUSDT 15分足・1時間足 2025-12-31〜2026-12-31 JST",
+      "start": "2026-12-31",
+      "due": null,
+      "summary": "C2・C4は保留、C1・C3は却下。C2（1時間足ドンチャン20＋3ATRトレール＋日足アンサンブル方向）は合算IS 127件、勝率45.7%、平均+0.358R、PF 1.81、OOS 52件、勝率36.5%、平均+0.457R、PF 1.84、シャープ2.56。C4（C2＋ボラ調整サイズ）はOOS平均+0.542R、PF 2.01。DSR（全期間、累積74試行）はC2 0.804、C4 0.788で基準0.90未満。XAUTUSDTのOOSは17件で不足。C2のOOSは上位3取引を除くと合計+7.62R（全体+23.74R）。C1（案3＋日足方向）はOOS平均+0.101R、C3（トレールなし＋日足方向）はOOS平均+0.546Rだが、どちらも上位3取引を除くとOOS合計がマイナス。",
+      "next_action": "C2を前向き記録で確認する候補として保留。採用はしない。現行の参考シグナルと通知は変更なし。",
+      "details": "組み合わせ4通りはEXP-49〜51の結果を見た後、実行前にEXP-52_SPEC.mdへ固定した。1.5倍コストのOOS平均RはC2 +0.437、C4 +0.522。C2の四半期別平均Rは2026Q1 +1.06、Q2 +0.11、Q3 −0.14、Q4 +0.57。",
+      "source": "/workspace/paper-strategies-exp49-51/(EXP-52_SPEC.md, report_ja.md, results/exp52_combos.csv, results/dsr.csv)"
     }
   ]
 }
