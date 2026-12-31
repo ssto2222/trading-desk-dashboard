@@ -1323,11 +1323,13 @@ if MODE == "live":
     FORWARD_STATE = Path("/workspace/custom-rule-test/mtf-squeeze/forward_state.json")
     SPCX_FORWARD_STATE = Path("/workspace/custom-rule-test/spcx-edge/forward_state.json")
     CRYPTO4H_FORWARD_STATE = Path("/workspace/custom-rule-test/bybit-trend-exp16/forward_state.json")
+    EXP53_FORWARD_STATE = Path("/workspace/paper-forward-c2/state.json")
 else:
     EXPERIMENTS = SNAPSHOT / "experiments.json"
     FORWARD_STATE = SNAPSHOT / "forward_state.json"
     SPCX_FORWARD_STATE = SNAPSHOT / "spcx_forward_state.json"
     CRYPTO4H_FORWARD_STATE = SNAPSHOT / "crypto4h_forward_state.json"
+    EXP53_FORWARD_STATE = SNAPSHOT / "exp53_forward_state.json"
 
 EXP_ACTIVE = {"進行中", "監視中"}
 EXP_TONE = {"進行中": "accent", "監視中": "warn", "見送り": "neutral", "完了": "ok", "完了（次段階へ）": "ok"}
@@ -1602,6 +1604,93 @@ def _crypto4h_forward_box(fs, exp=None) -> None:
                     st.write(trades)
 
 
+def _exp53_forward_box(fs) -> None:
+    """EXP-53: 保留戦略の前向きペーパー記録。"""
+    section("EXP-53 保留戦略の前向きペーパーテスト", "C2・C4・EXP-51 BTC（ペーパー記録のみ・注文なし）")
+    if not isinstance(fs, dict) or not fs:
+        empty("EXP-53 の状態ファイルはまだありません。", "🛰️")
+        return
+    rows = []
+    positions = []
+    closed = []
+    strategies = fs.get("strategies") or {}
+    for name, v in strategies.items():
+        m = v.get("metrics") or {}
+        ev = v.get("first_evaluation") or {}
+        current_ev = v.get("evaluation") or {}
+        pf = "∞" if m.get("pf_infinite") else _num(m.get("pf"))
+        base = v.get("baseline_oos") or {}
+        rows.append({
+            "戦略": name,
+            "保有中ポジション": f'{len(v.get("open_positions") or [])}件' if v.get("open_positions") else "なし",
+            "次の足の予定": f'{len(v.get("pending") or [])}件',
+            "確定取引数": f'{v.get("closed_count", 0)}{v.get("unit", "取引")}',
+            "累計R": f'{float(m.get("sum_r") or 0):+.3f}R',
+            "平均R": _num(m.get("avg_r"), 3),
+            "PF": pf,
+            "バックテストOOS": f'平均 {_num(base.get("avg_r"), 3)}R / PF {_num(base.get("pf"))}',
+            "判定": ev.get("verdict") or current_ev.get("status") or "記録中",
+        })
+
+        def px(t, key, xkey):
+            val = t.get(key)
+            if val is None:
+                return "—"
+            out = f"{float(val):,.2f}"
+            if t.get("sym") == "XAUTUSDT":
+                conv = t.get(xkey)
+                out += f" (XAUUSD換算 {float(conv):,.2f})" if conv is not None else " (XAUUSD換算なし)"
+            return out
+
+        for t in v.get("open_positions") or []:
+            positions.append({
+                "戦略": name, "銘柄": t.get("sym"), "枠": t.get("sleeve") or "—",
+                "方向": t.get("direction"), "エントリー (JST)": t.get("entry_jst"),
+                "エントリー価格": px(t, "entry", "entry_xauusd"),
+                "損切り価格": px(t, "stop", "stop_xauusd"),
+                "数量倍率": _num(t.get("scale")),
+                "含みR": _num(t.get("unrealized_r"), 3),
+            })
+        for t in v.get("pending") or []:
+            positions.append({
+                "戦略": name, "銘柄": t.get("sym"), "枠": t.get("sleeve") or "—",
+                "方向": ("ロング" if t.get("dir") == 1 else "ショート")
+                        + ("・次の始値でエントリー予定" if t.get("action") == "enter" else "・次の始値で決済予定"),
+                "エントリー (JST)": "—", "エントリー価格": "—", "損切り価格": "—",
+                "数量倍率": _num(t.get("scale")), "含みR": "—",
+            })
+        for t in v.get("trades") or []:
+            closed.append({
+                "戦略": name, "銘柄": t.get("sym"), "枠": t.get("sleeve") or "—",
+                "方向": t.get("direction"), "エントリー (JST)": t.get("entry_jst"),
+                "決済 (JST)": t.get("exit_jst"),
+                "エントリー価格": px(t, "entry", "entry_xauusd"),
+                "決済価格": px(t, "exit", "exit_xauusd"),
+                "数量倍率": _num(t.get("scale")), "R（コスト込み）": round(float(t.get("r") or 0), 3),
+            })
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    filters = []
+    for sym, f in (fs.get("filters") or {}).items():
+        close = f'{float(f["last_close"]):,.2f}'
+        if sym == "XAUTUSDT":
+            conv = f.get("last_close_xauusd")
+            close += f" (XAUUSD換算 {float(conv):,.2f})" if conv is not None else " (XAUUSD換算なし)"
+        filters.append(f'{sym}: 日足方向 {f.get("direction")} / 確定終値 {close}')
+    gold = fs.get("gold") or {}
+    note = f'開始 {_s(fs.get("started_at_jst"))} · 最終チェック {_s(fs.get("checked_at_jst"))} · Rはコスト込み · EXP-51はエピソード単位'
+    if gold.get("offset") is not None:
+        note += f' · Swissquote XAU/USD中値 − XAUTUSDT = {float(gold["offset"]):+.2f}'
+        if gold.get("stale"):
+            note += "（前回取得値）"
+    st.caption(" ｜ ".join(filters))
+    st.caption(note)
+    if positions:
+        st.dataframe(pd.DataFrame(positions), hide_index=True, width="stretch")
+    if closed:
+        with st.expander(f"EXP-53 決済済みの記録（{len(closed)}件）"):
+            st.dataframe(pd.DataFrame(closed[::-1]), hide_index=True, width="stretch")
+
+
 def tab_experiments() -> None:
     md(EXP_CSS)
     doc = read_json(EXPERIMENTS)
@@ -1619,6 +1708,7 @@ def tab_experiments() -> None:
         _forward_box(fs)
         _spcx_forward_box(fs13, exp13)
         _crypto4h_forward_box(fs17, exp17)
+        _exp53_forward_box(read_json(EXP53_FORWARD_STATE))
         return
 
     total = len(exps)
@@ -1674,6 +1764,7 @@ def tab_experiments() -> None:
     _forward_box(fs)
     _spcx_forward_box(fs13, exp13)
     _crypto4h_forward_box(fs17, exp17)
+    _exp53_forward_box(read_json(EXP53_FORWARD_STATE))
 
     section("詳細", "各試行をタップして展開")
     for e in shown:

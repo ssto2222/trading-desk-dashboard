@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2026-12-31 22:27 JST",
+  "updated_at_jst": "2026-12-31 22:41 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -666,6 +666,19 @@
       "next_action": "C2を前向き記録で確認する候補として保留。採用はしない。現行の参考シグナルと通知は変更なし。",
       "details": "組み合わせ4通りはEXP-49〜51の結果を見た後、実行前にEXP-52_SPEC.mdへ固定した。1.5倍コストのOOS平均RはC2 +0.437、C4 +0.522。C2の四半期別平均Rは2026Q1 +1.06、Q2 +0.11、Q3 −0.14、Q4 +0.57。",
       "source": "/workspace/paper-strategies-exp49-51/(EXP-52_SPEC.md, report_ja.md, results/exp52_combos.csv, results/dsr.csv)"
+    },
+    {
+      "id": "EXP-53",
+      "status": "進行中",
+      "name": "保留戦略ペーパー前向きテスト（C2・C4・EXP-51 BTC）",
+      "target": "Bybit BTCUSDT / XAUTUSDT 1時間足（C2・C4）、BTCUSDT日足（EXP-51）",
+      "start": "2026-12-31",
+      "due": "2027-03-31",
+      "summary": "2026-12-31 22:41 JSTに全3戦略ノーポジで開始。開始後の新規シグナルのみ、確定足で毎時ペーパー記録する。最新の保有状況と累計RはEXP-53の前向きテスト欄を参照。",
+      "next_action": "C2・C4は各30取引または2027-03-31の早い方で評価。EXP-51は3か月時点で中間確認し、20エピソードまたは2027-12-31で最終評価。",
+      "details": "EXP-52 C2（日足ドンチャン方向フィルター＋1時間足20本ブレイク、2ATR損切り、3ATRトレール、最大120本）、EXP-52 C4（C2＋ボラティリティ数量調整0.5〜2.0倍）、EXP-51 BTC（日足ドンチャン20/10＋55/20）。元の検証コードを再利用。コスト片道2bps。評価基準はSPEC.mdに事前固定。ゴールド判定はXAUTUSDT、Swissquote現物中値によるXAUUSD換算も記録。ペーパー記録のみで注文は出さない。",
+      "source": "/workspace/paper-forward-c2/SPEC.md (script: forward.py, state: state.json, trades: trades.csv)",
+      "live_state": "exp53_forward_state.json"
     }
   ]
 }

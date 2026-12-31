@@ -1,6 +1,6 @@
 {
- "generated_at_jst": "2026-12-31 22:27:04",
- "generated_at_utc": "2026-12-31T13:27:04+00:00",
+ "generated_at_jst": "2026-12-31 22:41:39",
+ "generated_at_utc": "2026-12-31T13:41:39+00:00",
  "purpose": "15分足 裁量トレード参考シグナル（自動発注なし・ペーパー/実弾の注文は出さない）",
  "rules": {
   "main": "EXP-30 Track B 系: 直近12本スイープ + RVOL(20)>=1.5 + UTC日次VWAP奪還/維持 + 15分足EMA20/EMA50順張り。4条件すべて=SIGNAL、3条件=WATCH、それ以外=WAIT",
@@ -21,25 +21,25 @@
    "label": "BTC (BTCUSDT)",
    "source": "Bybit v5 linear kline",
    "bars_loaded": 1999,
-   "first_bar_jst": "2026-12-11 02:30",
+   "first_bar_jst": "2026-12-11 02:45",
    "latest": {
     "symbol": "BTCUSDT",
-    "bar_open_ms": 1798722000000,
-    "bar_open_jst": "2026-12-31 22:00",
-    "bar_close_jst": "2026-12-31 22:15",
+    "bar_open_ms": 1798722900000,
+    "bar_open_jst": "2026-12-31 22:15",
+    "bar_close_jst": "2026-12-31 22:30",
     "state": "WAIT",
     "state_ja": "待機（見送り）",
     "direction": null,
-    "open": 50988.0,
-    "high": 51056.7,
-    "low": 50886.3,
-    "close": 50981.3,
-    "volume": 414.692,
-    "day_vwap": 50983.9849,
-    "rvol20": 0.73,
-    "ema20": 50989.5724,
-    "ema50": 50763.8879,
-    "atr14": 189.2009,
+    "open": 50981.3,
+    "high": 51049.0,
+    "low": 50866.7,
+    "close": 50876.1,
+    "volume": 276.718,
+    "day_vwap": 50983.7179,
+    "rvol20": 0.501,
+    "ema20": 50978.7655,
+    "ema50": 50768.2884,
+    "atr14": 188.708,
     "prev12_high": 51194.4,
     "prev12_low": 50713.1,
     "conditions_long": {
@@ -75,8 +75,8 @@
     "breakout_short_met": 1,
     "htf_bias": "NEUTRAL",
     "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-    "prev_volume": 272.089,
-    "vol_prev_ratio": 1.524,
+    "prev_volume": 414.692,
+    "vol_prev_ratio": 0.667,
     "vol_surge": false,
     "state_note": null,
     "htf": {
@@ -99,61 +99,61 @@
     "reference_levels": {
      "LONG": {
       "direction": "LONG",
-      "entry_trigger": 51056.7,
+      "entry_trigger": 51049.0,
       "entry_method": "シグナル足の高値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
-      "sweep_extreme": 50886.3,
-      "atr14": 189.2009,
+      "sweep_extreme": 50866.7,
+      "atr14": 188.708,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
-        "price": 50886.3,
-        "distance_pct": 0.334
+        "price": 50866.7,
+        "distance_pct": 0.357
        },
        "1.5×ATR(14)": {
-        "price": 50772.8986,
-        "distance_pct": 0.556
+        "price": 50765.938,
+        "distance_pct": 0.554
        }
       },
       "stop_far_label": "1.5×ATR(14)",
       "stop_near_label": "スイープ安値/高値の外側",
-      "stop_reference": 50772.8986,
+      "stop_reference": 50765.938,
       "stop_reference_basis": "遠い方（1.5×ATR(14)）",
-      "stop_distance_pct": 0.556,
-      "risk_per_unit": 283.8014,
-      "tp_1_5r": 51482.402,
-      "tp_2r": 51624.3027,
-      "tp_1_5r_near_stop": 51312.3,
-      "tp_2r_near_stop": 51397.5,
+      "stop_distance_pct": 0.554,
+      "risk_per_unit": 283.062,
+      "tp_1_5r": 51473.593,
+      "tp_2r": 51615.124,
+      "tp_1_5r_near_stop": 51322.45,
+      "tp_2r_near_stop": 51413.6,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      },
      "SHORT": {
       "direction": "SHORT",
-      "entry_trigger": 50886.3,
+      "entry_trigger": 50866.7,
       "entry_method": "シグナル足の安値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
-      "sweep_extreme": 51056.7,
-      "atr14": 189.2009,
+      "sweep_extreme": 51049.0,
+      "atr14": 188.708,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
-        "price": 51056.7,
-        "distance_pct": 0.335
+        "price": 51049.0,
+        "distance_pct": 0.358
        },
        "1.5×ATR(14)": {
-        "price": 51170.1014,
-        "distance_pct": 0.558
+        "price": 51149.762,
+        "distance_pct": 0.556
        }
       },
       "stop_far_label": "1.5×ATR(14)",
       "stop_near_label": "スイープ安値/高値の外側",
-      "stop_reference": 51170.1014,
+      "stop_reference": 51149.762,
       "stop_reference_basis": "遠い方（1.5×ATR(14)）",
-      "stop_distance_pct": 0.558,
-      "risk_per_unit": 283.8014,
-      "tp_1_5r": 50460.598,
-      "tp_2r": 50318.6973,
-      "tp_1_5r_near_stop": 50630.7,
-      "tp_2r_near_stop": 50545.5,
+      "stop_distance_pct": 0.556,
+      "risk_per_unit": 283.062,
+      "tp_1_5r": 50442.107,
+      "tp_2r": 50300.576,
+      "tp_1_5r_near_stop": 50593.25,
+      "tp_2r_near_stop": 50502.1,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      }
@@ -164,28 +164,10 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 12.1,
-    "last_close_jst": "2026-12-31 22:15"
+    "age_minutes": 11.7,
+    "last_close_jst": "2026-12-31 22:30"
    },
    "chart_48": [
-    {
-     "t_jst": "2026-12-31 10:15",
-     "ts": 1798679700000,
-     "open": 51447.5,
-     "high": 51600.0,
-     "low": 51402.6,
-     "close": 51455.4,
-     "volume": 1462.012,
-     "day_vwap": 50904.6287,
-     "ema20": 50025.3812,
-     "ema50": 49329.3357,
-     "prev12_high": 51711.7,
-     "prev12_low": 49483.4,
-     "rvol20": 0.673,
-     "state": "WAIT",
-     "vol_prev_ratio": 0.265,
-     "vol_surge": false
-    },
     {
      "t_jst": "2026-12-31 10:30",
      "ts": 1798680600000,
@@ -1031,109 +1013,27 @@
      "state": "WAIT",
      "vol_prev_ratio": 1.524,
      "vol_surge": false
+    },
+    {
+     "t_jst": "2026-12-31 22:15",
+     "ts": 1798722900000,
+     "open": 50981.3,
+     "high": 51049.0,
+     "low": 50866.7,
+     "close": 50876.1,
+     "volume": 276.718,
+     "day_vwap": 50983.7179,
+     "ema20": 50978.7655,
+     "ema50": 50768.2884,
+     "prev12_high": 51194.4,
+     "prev12_low": 50713.1,
+     "rvol20": 0.501,
+     "state": "WAIT",
+     "vol_prev_ratio": 0.667,
+     "vol_surge": false
     }
    ],
    "recent_signals_72h": [
-    {
-     "symbol": "BTCUSDT",
-     "bar_open_ms": 1798463700000,
-     "bar_open_jst": "2026-12-28 22:15",
-     "bar_close_jst": "2026-12-28 22:30",
-     "state": "WATCH_SHORT",
-     "state_ja": "条件接近（WATCH SHORT）",
-     "direction": "SHORT",
-     "open": 48322.4,
-     "high": 48750.0,
-     "low": 48270.3,
-     "close": 48512.1,
-     "volume": 2932.878,
-     "day_vwap": 48341.1469,
-     "rvol20": 3.01,
-     "ema20": 48275.643,
-     "ema50": 48463.0185,
-     "atr14": 182.4829,
-     "prev12_high": 48443.9,
-     "prev12_low": 48062.1,
-     "conditions_long": {
-      "sweep": false,
-      "rvol": true,
-      "vwap": true,
-      "trend": false
-     },
-     "conditions_short": {
-      "sweep": true,
-      "rvol": true,
-      "vwap": false,
-      "trend": true
-     },
-     "long_met": 2,
-     "short_met": 3,
-     "missing_condition": "vwap",
-     "missing_condition_ja": "日次VWAP下で確定 (close < VWAP)",
-     "setup": "sweep_vwap",
-     "breakout_conditions_long": {
-      "break": true,
-      "rvol": true,
-      "vwap": true,
-      "trend": false
-     },
-     "breakout_conditions_short": {
-      "break": false,
-      "rvol": true,
-      "vwap": false,
-      "trend": true
-     },
-     "breakout_long_met": 3,
-     "breakout_short_met": 2,
-     "htf_bias": "NEUTRAL",
-     "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-     "prev_volume": 320.408,
-     "vol_prev_ratio": 9.154,
-     "vol_surge": true,
-     "stop_reference": 48750.0,
-     "stop_distance_pct": 0.994,
-     "entry_trigger": 48270.3,
-     "tp_1_5r": 47550.75,
-     "tp_2r": 47310.9,
-     "pullback": {
-      "atr": 182.482889,
-      "retest_price": 48270.3,
-      "retest_rate_pct": 99.3,
-      "depth_median_atr": 3.501242761563163,
-      "depth_p75_atr": 5.0220358575754345,
-      "depth_median_price": 638.9,
-      "depth_p75_price": 916.4,
-      "source": "EXP-42 直近90日"
-     },
-     "kind": "main"
-    },
-    {
-     "symbol": "BTCUSDT",
-     "bar_open_ms": 1798463700000,
-     "bar_open_jst": "2026-12-28 22:15",
-     "bar_close_jst": "2026-12-28 22:30",
-     "kind": "vol_surge",
-     "state": "VOL_SURGE_UP",
-     "state_ja": "出来高急増（陽線）",
-     "direction": "UP",
-     "candle": "UP",
-     "open": 48322.4,
-     "high": 48750.0,
-     "low": 48270.3,
-     "close": 48512.1,
-     "volume": 2932.878,
-     "prev_volume": 320.408,
-     "vol_prev_ratio": 9.154,
-     "rvol20": 3.01,
-     "vol_surge": true,
-     "vol_surge_threshold": 2.0,
-     "day_vwap": 48341.1469,
-     "ema20": 48275.643,
-     "ema50": 48463.0185,
-     "htf_bias": "NEUTRAL",
-     "htf_bias_ja": "レンジ・中立 (NEUTRAL)",
-     "main_state": "WATCH_SHORT"
-    },
     {
      "symbol": "BTCUSDT",
      "bar_open_ms": 1798464600000,
@@ -5373,13 +5273,13 @@
     "SIGNAL_LONG": 1,
     "SIGNAL_SHORT": 2,
     "WATCH_LONG": 20,
-    "WATCH_SHORT": 18,
+    "WATCH_SHORT": 17,
     "BREAKOUT_LONG": 5,
     "BREAKOUT_SHORT": 3,
     "AUX_PINBAR": 0,
-    "VOL_SURGE_UP": 18,
+    "VOL_SURGE_UP": 17,
     "VOL_SURGE_DOWN": 10,
-    "VOL_SURGE": 28
+    "VOL_SURGE": 27
    },
    "vol_surge_threshold": 2.0
   },
@@ -5388,7 +5288,7 @@
    "label": "ゴールド (XAUTUSDT)",
    "source": "Bybit v5 linear kline (XAUTUSDT)",
    "bars_loaded": 1999,
-   "first_bar_jst": "2026-12-11 02:30",
+   "first_bar_jst": "2026-12-11 02:45",
    "htf_bars": {
     "daily_bars_confirmed": 637,
     "daily_first_jst": "2025-04-03 09:00",
@@ -5397,23 +5297,23 @@
    },
    "latest": {
     "symbol": "XAUTUSDT",
-    "bar_open_ms": 1798722000000,
-    "bar_open_jst": "2026-12-31 22:00",
-    "bar_close_jst": "2026-12-31 22:15",
+    "bar_open_ms": 1798722900000,
+    "bar_open_jst": "2026-12-31 22:15",
+    "bar_close_jst": "2026-12-31 22:30",
     "state": "WAIT",
     "state_ja": "待機（見送り）",
     "direction": null,
-    "open": 3541.96,
-    "high": 3544.56,
+    "open": 3544.56,
+    "high": 3546.0,
     "low": 3540.36,
-    "close": 3544.56,
-    "volume": 22.448,
-    "day_vwap": 3542.5363,
-    "rvol20": 0.447,
-    "ema20": 3547.0897,
-    "ema50": 3545.6872,
-    "atr14": 5.6817,
-    "prev12_high": 3557.16,
+    "close": 3542.89,
+    "volume": 21.189,
+    "day_vwap": 3542.539,
+    "rvol20": 0.42,
+    "ema20": 3546.6897,
+    "ema50": 3545.5775,
+    "atr14": 5.6787,
+    "prev12_high": 3552.83,
     "prev12_low": 3539.01,
     "conditions_long": {
      "sweep": false,
@@ -5448,8 +5348,8 @@
     "breakout_short_met": 0,
     "htf_bias": "SHORT_BIAS",
     "htf_bias_ja": "下降優位 (SHORT_BIAS)",
-    "prev_volume": 14.886,
-    "vol_prev_ratio": 1.508,
+    "prev_volume": 22.448,
+    "vol_prev_ratio": 0.944,
     "vol_surge": false,
     "state_note": null,
     "htf": {
@@ -5472,31 +5372,31 @@
     "reference_levels": {
      "LONG": {
       "direction": "LONG",
-      "entry_trigger": 3544.56,
+      "entry_trigger": 3546.0,
       "entry_method": "シグナル足の高値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
       "sweep_extreme": 3540.36,
-      "atr14": 5.6817,
+      "atr14": 5.6787,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
         "price": 3540.36,
-        "distance_pct": 0.118
+        "distance_pct": 0.159
        },
        "1.5×ATR(14)": {
-        "price": 3536.0375,
+        "price": 3537.4819,
         "distance_pct": 0.24
        }
       },
       "stop_far_label": "1.5×ATR(14)",
       "stop_near_label": "スイープ安値/高値の外側",
-      "stop_reference": 3536.0375,
+      "stop_reference": 3537.4819,
       "stop_reference_basis": "遠い方（1.5×ATR(14)）",
       "stop_distance_pct": 0.24,
-      "risk_per_unit": 8.5225,
-      "tp_1_5r": 3557.3438,
-      "tp_2r": 3561.6051,
-      "tp_1_5r_near_stop": 3550.86,
-      "tp_2r_near_stop": 3552.96,
+      "risk_per_unit": 8.5181,
+      "tp_1_5r": 3558.7771,
+      "tp_2r": 3563.0361,
+      "tp_1_5r_near_stop": 3554.46,
+      "tp_2r_near_stop": 3557.28,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      },
@@ -5505,28 +5405,28 @@
       "entry_trigger": 3540.36,
       "entry_method": "シグナル足の安値ブレイク（逆指値）または次足始値の成行",
       "entry_note": "ヒゲ半値への指値は EXP-30 Track A で逆選択により悪化したため非推奨",
-      "sweep_extreme": 3544.56,
-      "atr14": 5.6817,
+      "sweep_extreme": 3546.0,
+      "atr14": 5.6787,
       "stop_candidates": {
        "スイープ安値/高値の外側": {
-        "price": 3544.56,
-        "distance_pct": 0.119
+        "price": 3546.0,
+        "distance_pct": 0.159
        },
        "1.5×ATR(14)": {
-        "price": 3548.8825,
+        "price": 3548.8781,
         "distance_pct": 0.241
        }
       },
       "stop_far_label": "1.5×ATR(14)",
       "stop_near_label": "スイープ安値/高値の外側",
-      "stop_reference": 3548.8825,
+      "stop_reference": 3548.8781,
       "stop_reference_basis": "遠い方（1.5×ATR(14)）",
       "stop_distance_pct": 0.241,
-      "risk_per_unit": 8.5225,
-      "tp_1_5r": 3527.5762,
-      "tp_2r": 3523.3149,
-      "tp_1_5r_near_stop": 3534.06,
-      "tp_2r_near_stop": 3531.96,
+      "risk_per_unit": 8.5181,
+      "tp_1_5r": 3527.5829,
+      "tp_2r": 3523.3239,
+      "tp_1_5r_near_stop": 3531.9,
+      "tp_2r_near_stop": 3529.08,
       "time_stop_bars": 20,
       "time_stop_hours": 5.0
      }
@@ -5537,38 +5437,20 @@
      "bear_pin_shape": false,
      "ema20_touch_long": false,
      "ema20_touch_short": false,
-     "lower_wick_ratio": 0.381,
-     "upper_wick_ratio": 0.0,
+     "lower_wick_ratio": 0.449,
+     "upper_wick_ratio": 0.255,
      "note": "EXP-29 EMA20反発ピンバー（参考・ロング側 N=71）。ピンバー単体は採用見送りの検証結果のため参考表示のみ。"
     },
     "vol_surge_threshold": 2.0,
-    "candle": "UP"
+    "candle": "DOWN"
    },
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 12.2,
-    "last_close_jst": "2026-12-31 22:15"
+    "age_minutes": 11.7,
+    "last_close_jst": "2026-12-31 22:30"
    },
    "chart_48": [
-    {
-     "t_jst": "2026-12-31 10:15",
-     "ts": 1798679700000,
-     "open": 3511.8,
-     "high": 3523.49,
-     "low": 3510.98,
-     "close": 3521.06,
-     "volume": 292.412,
-     "day_vwap": 3514.5482,
-     "ema20": 3517.8554,
-     "ema50": 3522.3095,
-     "prev12_high": 3524.95,
-     "prev12_low": 3505.78,
-     "rvol20": 3.612,
-     "state": "WAIT",
-     "vol_prev_ratio": 0.77,
-     "vol_surge": true
-    },
     {
      "t_jst": "2026-12-31 10:30",
      "ts": 1798680600000,
@@ -6414,82 +6296,27 @@
      "state": "WAIT",
      "vol_prev_ratio": 1.508,
      "vol_surge": false
+    },
+    {
+     "t_jst": "2026-12-31 22:15",
+     "ts": 1798722900000,
+     "open": 3544.56,
+     "high": 3546.0,
+     "low": 3540.36,
+     "close": 3542.89,
+     "volume": 21.189,
+     "day_vwap": 3542.539,
+     "ema20": 3546.6897,
+     "ema50": 3545.5775,
+     "prev12_high": 3552.83,
+     "prev12_low": 3539.01,
+     "rvol20": 0.42,
+     "state": "WAIT",
+     "vol_prev_ratio": 0.944,
+     "vol_surge": false
     }
    ],
    "recent_signals_72h": [
-    {
-     "symbol": "XAUTUSDT",
-     "bar_open_ms": 1798463700000,
-     "bar_open_jst": "2026-12-28 22:15",
-     "bar_close_jst": "2026-12-28 22:30",
-     "state": "BREAKOUT_SHORT",
-     "state_ja": "ブレイクアウト SHORT",
-     "direction": "SHORT",
-     "open": 3577.0,
-     "high": 3577.04,
-     "low": 3570.04,
-     "close": 3570.05,
-     "volume": 58.365,
-     "day_vwap": 3589.0548,
-     "rvol20": 1.762,
-     "ema20": 3582.292,
-     "ema50": 3589.8735,
-     "atr14": 5.8737,
-     "prev12_high": 3588.73,
-     "prev12_low": 3573.91,
-     "conditions_long": {
-      "sweep": true,
-      "rvol": true,
-      "vwap": false,
-      "trend": false
-     },
-     "conditions_short": {
-      "sweep": false,
-      "rvol": true,
-      "vwap": true,
-      "trend": true
-     },
-     "long_met": 2,
-     "short_met": 3,
-     "missing_condition": null,
-     "missing_condition_ja": null,
-     "setup": "breakout",
-     "breakout_conditions_long": {
-      "break": false,
-      "rvol": true,
-      "vwap": false,
-      "trend": false
-     },
-     "breakout_conditions_short": {
-      "break": true,
-      "rvol": true,
-      "vwap": true,
-      "trend": true
-     },
-     "breakout_long_met": 1,
-     "breakout_short_met": 4,
-     "htf_bias": "SHORT_BIAS",
-     "htf_bias_ja": "下降優位 (SHORT_BIAS)",
-     "prev_volume": 49.645,
-     "vol_prev_ratio": 1.176,
-     "vol_surge": false,
-     "stop_reference": 3578.8505,
-     "stop_distance_pct": 0.247,
-     "entry_trigger": 3570.04,
-     "tp_1_5r": 3556.8243,
-     "tp_2r": 3552.419,
-     "pullback": {
-      "atr": 5.873656,
-      "retest_price": 3570.04,
-      "retest_rate_pct": 95.2,
-      "depth_median_atr": 3.368101942054309,
-      "depth_p75_atr": 6.348648105833855,
-      "depth_median_price": 19.78,
-      "depth_p75_price": 37.29,
-      "source": "EXP-42 直近90日"
-     },
-     "kind": "main"
-    },
     {
      "symbol": "XAUTUSDT",
      "bar_open_ms": 1798464600000,
@@ -12988,7 +12815,7 @@
     "WATCH_LONG": 16,
     "WATCH_SHORT": 36,
     "BREAKOUT_LONG": 3,
-    "BREAKOUT_SHORT": 15,
+    "BREAKOUT_SHORT": 14,
     "AUX_PINBAR": 6,
     "VOL_SURGE_UP": 18,
     "VOL_SURGE_DOWN": 21,
