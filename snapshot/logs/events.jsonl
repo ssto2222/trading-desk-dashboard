@@ -151,3 +151,4 @@
 {"at": "2026-12-30T02:04:40+00:00", "agent": "research", "kind": "hunt_done", "message": "4241 tested, 150 passed, 2 sent to Validator"}
 {"at": "2026-12-31T02:02:42+00:00", "agent": "research", "kind": "hunt_done", "message": "4254 tested, 133 passed, 2 sent to Validator"}
 {"at": "2026-12-31T02:31:06+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for EURUSD=X"}
+{"at": "2026-12-31T05:14:48+00:00", "agent": "scout", "kind": "regime_change", "message": "YM=F: downtrend/normal -> downtrend/high", "symbol": "YM=F"}
