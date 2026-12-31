@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2026-12-31 23:01 JST",
+  "checked_at_jst": "2027-01-01 00:02 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798722000000,
+    "BTCUSDT_60": 1798725600000,
     "BTCUSDT_D": 1798588800000,
-    "XAUTUSDT_60": 1798722000000,
+    "XAUTUSDT_60": 1798725600000,
     "XAUTUSDT_D": 1798588800000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2026-12-31 23:01 JST",
-    "swissquote_mid": 3573.5299999999997,
-    "swissquote_ts": 1798725697985,
-    "xaut_reference": 3561.08,
+    "recorded_at_jst": "2027-01-01 00:14 JST",
+    "swissquote_mid": 3580.435,
+    "swissquote_ts": 1798730077647,
+    "xaut_reference": 3568.56,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 12.449999999999818,
+    "offset": 11.875,
     "stale": false
   },
   "filters": {
@@ -34,11 +34,11 @@
       "ret20": 0.06553001149163085,
       "ret60": -0.3552247933201911,
       "c4_scale": 0.7503744105633214,
-      "hourly_close_jst": "2026-12-31 23:00 JST",
-      "last_close": 50942.6,
-      "hourly_atr14": 447.4471326625788,
+      "hourly_close_jst": "2027-01-01 00:00 JST",
+      "last_close": 50712.8,
+      "hourly_atr14": 471.6080517581087,
       "previous20_high": 51711.7,
-      "previous20_low": 48170.0
+      "previous20_low": 48183.4
     },
     "XAUTUSDT": {
       "direction": "ショート",
@@ -51,12 +51,12 @@
       "ret20": -0.03764122302493078,
       "ret60": -0.09281146614504032,
       "c4_scale": 0.9510382626399618,
-      "hourly_close_jst": "2026-12-31 23:00 JST",
-      "last_close": 3557.33,
-      "hourly_atr14": 14.009501668944072,
-      "previous20_high": 3569.99,
+      "hourly_close_jst": "2027-01-01 00:00 JST",
+      "last_close": 3568.71,
+      "hourly_atr14": 14.605251549733774,
+      "previous20_high": 3578.73,
       "previous20_low": 3505.78,
-      "last_close_xauusd": 3569.7799999999997
+      "last_close_xauusd": 3580.585
     }
   },
   "strategies": {
