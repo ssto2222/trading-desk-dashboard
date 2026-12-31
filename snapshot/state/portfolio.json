@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:54:17+00:00",
+  "at": "2026-12-31T03:05:01+00:00",
   "strategies": [
     {
       "id": "ef678d99abaf",
@@ -10,7 +10,7 @@
       "ann_vol": 0.2382
     },
     {
-      "id": "9b1bdbba8313",
+      "id": "1b534b5f06e2",
       "symbol": "NQ=F",
       "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
       "weight": 0.3,
