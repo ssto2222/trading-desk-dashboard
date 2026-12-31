@@ -152,3 +152,12 @@
 {"at": "2026-12-31T02:02:42+00:00", "agent": "research", "kind": "hunt_done", "message": "4254 tested, 133 passed, 2 sent to Validator"}
 {"at": "2026-12-31T02:31:06+00:00", "agent": "scout", "kind": "error", "message": "ValueError: Yahoo returned no data for EURUSD=X"}
 {"at": "2026-12-31T05:14:48+00:00", "agent": "scout", "kind": "regime_change", "message": "YM=F: downtrend/normal -> downtrend/high", "symbol": "YM=F"}
+{"at": "2026-12-31T07:30:25+00:00", "agent": "supervisor", "kind": "stop", "message": "desk stopped"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 3682402)"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "portfolio", "kind": "error", "message": "FileNotFoundError: No NQ=F.csv or NQ=F.parquet in data"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "risk", "kind": "error", "message": "FileNotFoundError: No NQ=F.csv or NQ=F.parquet in data"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "execute", "kind": "error", "message": "FileNotFoundError: No NQ=F.csv or NQ=F.parquet in data"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "scout", "kind": "regime_change", "message": "USDJPY=X: uptrend/low -> uptrend/normal", "symbol": "USDJPY=X"}
+{"at": "2026-12-31T07:30:30+00:00", "agent": "scout", "kind": "regime_change", "message": "EURUSD=X: downtrend/normal -> downtrend/low", "symbol": "EURUSD=X"}
+{"at": "2026-12-31T07:31:08+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD Calm-uptrend carry (SMA50) [re-tuned parameters]: drift_z -2.07 (needs >= -2.0)", "id": "ef678d99abaf"}
+{"at": "2026-12-31T07:31:08+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.467 (needs >= 0.5)", "id": "ed4a8c467b71"}

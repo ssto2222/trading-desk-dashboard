@@ -7,30 +7,6 @@
   "report": ".desk/reports/research/run_0019.md",
   "candidates": [
     {
-      "id": "1b534b5f06e2",
-      "symbol": "NQ=F",
-      "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
-      "agent": "evolver",
-      "spec": {
-        "name": "Calm-uptrend carry (SMA100) [added SMA100 regime filter]",
-        "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
-        "agent": "evolver",
-        "generation": 0,
-        "parent_id": "f6f81b8b9fb9",
-        "entry_long": "(((((((((close > sma(close,185) and stdev(ret,15) < stdev(ret,185)) and close > sma(close,181)) and close > sma(close,138)) and close > sma(close,138)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,200)) and close > sma(close,100)) and close > sma(close,100)",
-        "exit_long": "close < sma(close,185) or stdev(ret,15) > stdev(ret,185) * 1.336",
-        "stop_loss": 0.04
-      },
-      "thesis": "Evolved from a leader: added SMA100 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
-      "sharpe_is": 1.326,
-      "sharpe_oos": 1.184,
-      "dsr": 0.984,
-      "trades": 20,
-      "score": 1.2621,
-      "sr_per_period": 0.08085523986486431,
-      "n_obs": 2564
-    },
-    {
       "id": "ef678d99abaf",
       "symbol": "BTC-USD",
       "name": "Calm-uptrend carry (SMA50) [re-tuned parameters]",
