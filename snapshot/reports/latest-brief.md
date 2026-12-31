@@ -1,4 +1,4 @@
-# Desk Brief | 2026-12-30 21:38 UTC
+# Desk Brief | 2026-12-31 12:47 UTC
 
 **Equity** $100,000 | **Today** +0.00% | **Drawdown** 0.0% | **Risk throttle** 1.00
 
@@ -8,35 +8,35 @@
 ## Team
 | Agent | Status | Last run | Summary |
 |---|---|---|---|
-| scout | ok | 13m ago | 9 markets read, 1 in uptrend, 0 regime changes |
-| research | ok | 19.6h ago | 4241 strategies tested, 150 passed the gate, 2 distinct candidates |
-| validate | ok | 3.2h ago | 3 approved, 0 rejected of 3 candidates |
-| portfolio | ok | 0m ago | 2 independent bets (1 merged), 0 active, gross target 0% |
+| scout | ok | 17m ago | 9 markets read, 1 in uptrend, 0 regime changes |
+| research | ok | 10.8h ago | 4254 strategies tested, 133 passed the gate, 2 distinct candidates |
+| validate | ok | 5.3h ago | 0 approved, 2 rejected of 2 candidates |
+| portfolio | ok | 0m ago | no approved strategies yet, all targets flat |
 | risk | ok | 0m ago | equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags |
 | execute | ok | 0m ago | 0 fills, equity $100,000, 0 open positions |
 
 ## Markets (Market Scout)
 | Market | Trend | Volatility | Hurst | RSI | 1M |
 |---|---|---|---|---|---|
-| YM=F | downtrend | normal | 0.371 | 54.9 | -0.0% |
-| NQ=F | downtrend | high | 0.466 | 55.6 | +4.7% |
-| BTC-USD | downtrend | normal | 0.554 | 45.9 | -3.7% |
-| ETH-USD | downtrend | normal | 0.58 | 50.5 | +3.3% |
-| SOL-USD | downtrend | low | 0.519 | 43.3 | -5.4% |
-| GC=F | downtrend | high | 0.502 | 37.7 | -2.1% |
-| SPCX | range/transition | low | 0.419 | 56.0 | +9.5% |
-| USDJPY=X | uptrend | low | 0.502 | 67.5 | +1.8% |
-| EURUSD=X | downtrend | normal | 0.528 | 28.8 | -3.0% |
+| DIA | range/transition | high | 0.38 | 48.8 | -1.5% |
+| QQQ | downtrend | high | 0.469 | 52.2 | +1.9% |
+| BTC-USD | downtrend | normal | 0.554 | 50.3 | -0.9% |
+| ETH-USD | downtrend | normal | 0.58 | 53.9 | +5.7% |
+| SOL-USD | downtrend | low | 0.519 | 47.0 | -3.1% |
+| GLD | downtrend | high | 0.507 | 35.6 | -3.0% |
+| SPCX | range/transition | low | 0.424 | 56.0 | +9.5% |
+| USDJPY=X | uptrend | normal | 0.501 | 65.8 | +1.8% |
+| EURUSD=X | downtrend | low | 0.534 | 21.9 | -2.7% |
 
 ## Research and validation
-- Strategy Researcher: 4241 strategies tested, 150 passed the 7-test gate, 3 candidates sent on
-- Validator: 3 approved, 0 rejected at 1.5x costs
+- Strategy Researcher: 4254 strategies tested, 133 passed the 7-test gate, 2 candidates sent on
+- Validator: 0 approved, 2 rejected at 1.5x costs
+  - rejected BTC-USD Calm-uptrend carry (SMA50) [re-tuned parameters]: drift_z -2.07 (needs >= -2.0)
+  - rejected BTC-USD SMA50 pos+slope: sharpe_oos 0.467 (needs >= 0.5)
 
 ## Portfolio (Portfolio Manager + Risk Officer)
 | Market | Requested | Approved | Current |
 |---|---|---|---|
-| BTC-USD | +0.0% | +0.0% | +0.0% |
-| NQ=F | +0.0% | +0.0% | +0.0% |
 
 ## Trades today (0)
 - None
