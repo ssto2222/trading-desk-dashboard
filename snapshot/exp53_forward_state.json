@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-01 12:05 JST",
+  "checked_at_jst": "2027-01-01 13:08 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798768800000,
+    "BTCUSDT_60": 1798772400000,
     "BTCUSDT_D": 1798675200000,
-    "XAUTUSDT_60": 1798768800000,
+    "XAUTUSDT_60": 1798772400000,
     "XAUTUSDT_D": 1798675200000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-01 12:05 JST",
+    "recorded_at_jst": "2027-01-01 13:08 JST",
     "swissquote_mid": 3575.71,
     "swissquote_ts": 1798754400081,
-    "xaut_reference": 3563.17,
+    "xaut_reference": 3565.05,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 12.539999999999964,
+    "offset": 10.659999999999854,
     "stale": false
   },
   "filters": {
@@ -34,10 +34,10 @@
       "ret20": 0.051381243715809655,
       "ret60": -0.36973219952418845,
       "c4_scale": 0.7384109742386056,
-      "hourly_close_jst": "2027-01-01 12:00 JST",
-      "last_close": 49317.0,
-      "hourly_atr14": 409.73167008725073,
-      "previous20_high": 51343.9,
+      "hourly_close_jst": "2027-01-01 13:00 JST",
+      "last_close": 49205.5,
+      "hourly_atr14": 395.61512222387563,
+      "previous20_high": 51293.4,
       "previous20_low": 48830.4
     },
     "XAUTUSDT": {
@@ -51,12 +51,12 @@
       "ret20": -0.03703863715528566,
       "ret60": -0.08400777740391896,
       "c4_scale": 0.9563734324708973,
-      "hourly_close_jst": "2027-01-01 12:00 JST",
-      "last_close": 3563.18,
-      "hourly_atr14": 10.048497157070495,
+      "hourly_close_jst": "2027-01-01 13:00 JST",
+      "last_close": 3564.43,
+      "hourly_atr14": 9.47003307442259,
       "previous20_high": 3581.5,
       "previous20_low": 3539.01,
-      "last_close_xauusd": 3575.72
+      "last_close_xauusd": 3575.0899999999997
     }
   },
   "strategies": {
