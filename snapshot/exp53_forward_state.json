@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-01 22:05 JST",
+  "checked_at_jst": "2027-01-01 23:07 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798804800000,
+    "BTCUSDT_60": 1798808400000,
     "BTCUSDT_D": 1798675200000,
-    "XAUTUSDT_60": 1798804800000,
+    "XAUTUSDT_60": 1798808400000,
     "XAUTUSDT_D": 1798675200000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-01 22:05 JST",
+    "recorded_at_jst": "2027-01-01 23:07 JST",
     "swissquote_mid": 3575.71,
-    "swissquote_ts": 1798754400080,
-    "xaut_reference": 3564.63,
+    "swissquote_ts": 1798754400081,
+    "xaut_reference": 3564.25,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 11.079999999999927,
+    "offset": 11.460000000000036,
     "stale": false
   },
   "filters": {
@@ -34,11 +34,11 @@
       "ret20": 0.051381243715809655,
       "ret60": -0.36973219952418845,
       "c4_scale": 0.7384109742386056,
-      "hourly_close_jst": "2027-01-01 22:00 JST",
-      "last_close": 49362.4,
-      "hourly_atr14": 297.4314478642931,
+      "hourly_close_jst": "2027-01-01 23:00 JST",
+      "last_close": 49514.2,
+      "hourly_atr14": 291.80063015970063,
       "previous20_high": 49704.6,
-      "previous20_low": 48986.5
+      "previous20_low": 49032.0
     },
     "XAUTUSDT": {
       "direction": "ショート",
@@ -51,12 +51,12 @@
       "ret20": -0.03703863715528566,
       "ret60": -0.08400777740391896,
       "c4_scale": 0.9563734324708973,
-      "hourly_close_jst": "2027-01-01 22:00 JST",
-      "last_close": 3564.34,
-      "hourly_atr14": 5.3382756724260965,
+      "hourly_close_jst": "2027-01-01 23:00 JST",
+      "last_close": 3564.85,
+      "hourly_atr14": 5.007684552967092,
       "previous20_high": 3575.74,
-      "previous20_low": 3558.2,
-      "last_close_xauusd": 3575.42
+      "previous20_low": 3558.61,
+      "last_close_xauusd": 3576.31
     }
   },
   "strategies": {
