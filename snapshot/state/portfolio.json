@@ -1,6 +1,20 @@
 {
-  "at": "2027-01-01T02:07:29+00:00",
-  "strategies": [],
+  "at": "2027-01-01T03:05:55+00:00",
+  "strategies": [
+    {
+      "id": "95d04079028f",
+      "symbol": "QQQ",
+      "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
+      "weight": 0.3,
+      "signal": 0,
+      "ann_vol": 0.1425
+    }
+  ],
   "merged": [],
-  "targets": {}
+  "targets": {
+    "QQQ": 0.0
+  },
+  "vol_target": 0.12,
+  "portfolio_vol_unscaled": 0.1425,
+  "scale": 0.842
 }

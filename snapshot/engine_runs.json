@@ -154,9 +154,9 @@
   {
     "id": 20,
     "started_at": "2027-01-01T02:07:24Z",
-    "finished_at": null,
-    "tested": 0,
-    "winners": 0,
-    "status": "running"
+    "finished_at": "2027-01-01T02:07:54Z",
+    "tested": 4339,
+    "winners": 4,
+    "status": "ok"
   }
 ]
