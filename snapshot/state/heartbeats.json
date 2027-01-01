@@ -12,22 +12,22 @@
     "seconds": 0.08
   },
   "portfolio": {
-    "at": "2027-01-01T00:51:48+00:00",
+    "at": "2027-01-01T01:06:48+00:00",
     "status": "ok",
     "summary": "no approved strategies yet, all targets flat",
     "seconds": 0.0
   },
   "risk": {
-    "at": "2027-01-01T00:51:48+00:00",
+    "at": "2027-01-01T01:06:48+00:00",
     "status": "ok",
     "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
     "seconds": 0.0
   },
   "execute": {
-    "at": "2027-01-01T00:51:48+00:00",
+    "at": "2027-01-01T01:06:48+00:00",
     "status": "ok",
     "summary": "0 fills, equity $100,000, 0 open positions",
-    "seconds": 0.0
+    "seconds": 0.01
   },
   "scout": {
     "at": "2027-01-01T00:23:19+00:00",
