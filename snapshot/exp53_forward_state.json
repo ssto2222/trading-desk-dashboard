@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-01 08:04 JST",
+  "checked_at_jst": "2027-01-01 09:07 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798754400000,
-    "BTCUSDT_D": 1798588800000,
-    "XAUTUSDT_60": 1798754400000,
-    "XAUTUSDT_D": 1798588800000
+    "BTCUSDT_60": 1798758000000,
+    "BTCUSDT_D": 1798675200000,
+    "XAUTUSDT_60": 1798758000000,
+    "XAUTUSDT_D": 1798675200000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-01 08:04 JST",
+    "recorded_at_jst": "2027-01-01 09:07 JST",
     "swissquote_mid": 3575.71,
     "swissquote_ts": 1798754400081,
-    "xaut_reference": 3565.91,
+    "xaut_reference": 3565.31,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 9.800000000000182,
+    "offset": 10.400000000000091,
     "stale": false
   },
   "filters": {
@@ -30,13 +30,13 @@
         "20/10": "ショート",
         "55/20": "ショート"
       },
-      "daily_close_jst": "2026-12-31 09:00 JST",
-      "ret20": 0.06553001149163085,
-      "ret60": -0.3552247933201911,
-      "c4_scale": 0.7503744105633214,
-      "hourly_close_jst": "2027-01-01 08:00 JST",
-      "last_close": 49581.2,
-      "hourly_atr14": 452.7007366013738,
+      "daily_close_jst": "2027-01-01 09:00 JST",
+      "ret20": 0.051381243715809655,
+      "ret60": -0.36973219952418845,
+      "c4_scale": 0.7384109742386056,
+      "hourly_close_jst": "2027-01-01 09:00 JST",
+      "last_close": 49355.2,
+      "hourly_atr14": 448.8006839869899,
       "previous20_high": 51469.8,
       "previous20_low": 48830.4
     },
@@ -47,16 +47,16 @@
         "20/10": "ショート",
         "55/20": "中立"
       },
-      "daily_close_jst": "2026-12-31 09:00 JST",
-      "ret20": -0.03764122302493078,
-      "ret60": -0.09281146614504032,
-      "c4_scale": 0.9510382626399618,
-      "hourly_close_jst": "2027-01-01 08:00 JST",
+      "daily_close_jst": "2027-01-01 09:00 JST",
+      "ret20": -0.03703863715528566,
+      "ret60": -0.08400777740391896,
+      "c4_scale": 0.9563734324708973,
+      "hourly_close_jst": "2027-01-01 09:00 JST",
       "last_close": 3566.26,
-      "hourly_atr14": 12.852071943770188,
+      "hourly_atr14": 12.052638233500879,
       "previous20_high": 3581.5,
       "previous20_low": 3539.01,
-      "last_close_xauusd": 3576.0600000000004
+      "last_close_xauusd": 3576.6600000000003
     }
   },
   "strategies": {
