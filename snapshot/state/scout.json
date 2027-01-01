@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:23:19+00:00",
+  "at": "2027-01-01T01:20:53+00:00",
   "markets": [
     {
       "symbol": "DIA",
@@ -33,48 +33,48 @@
     },
     {
       "symbol": "BTC-USD",
-      "price": 49999.98,
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "price": 49382.95,
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5256,
-      "vol_percentile": 0.48,
-      "hurst": 0.554,
+      "ann_vol": 0.5299,
+      "vol_percentile": 0.49,
+      "hurst": 0.555,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.69,
-      "rsi_14": 50.3,
-      "ret_1w": 0.0019,
-      "ret_1m": -0.0086
+      "mispricing_z": 1.52,
+      "rsi_14": 48.5,
+      "ret_1w": 0.0008,
+      "ret_1m": 0.0525
     },
     {
       "symbol": "ETH-USD",
-      "price": 1596.18,
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "price": 1599.62,
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5616,
+      "ann_vol": 0.5613,
       "vol_percentile": 0.28,
       "hurst": 0.58,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.63,
-      "rsi_14": 53.9,
-      "ret_1w": 0.0044,
-      "ret_1m": 0.057
+      "mispricing_z": 1.56,
+      "rsi_14": 54.2,
+      "ret_1w": 0.0127,
+      "ret_1m": 0.1037
     },
     {
       "symbol": "SOL-USD",
-      "price": 60.4,
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "price": 59.81,
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "trend": "downtrend",
       "vol_regime": "low",
-      "ann_vol": 0.4461,
+      "ann_vol": 0.4452,
       "vol_percentile": 0.04,
       "hurst": 0.519,
       "character": "mean-reverting (fade extremes)",
-      "mispricing_z": 1.19,
-      "rsi_14": 47.0,
-      "ret_1w": -0.016,
-      "ret_1m": -0.0314
+      "mispricing_z": 1.09,
+      "rsi_14": 45.5,
+      "ret_1w": -0.0028,
+      "ret_1m": 0.0314
     },
     {
       "symbol": "GLD",

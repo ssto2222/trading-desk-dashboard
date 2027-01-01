@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:52:48+00:00",
+  "at": "2027-01-01T01:52:51+00:00",
   "research_run": 19,
   "approved": [],
   "rejected": [
@@ -32,7 +32,7 @@
           "needs": ">= 0.5"
         },
         "stress_sharpe": {
-          "value": 1.173,
+          "value": 1.172,
           "pass": true,
           "needs": ">= 0.0 at 3x costs"
         },
@@ -72,7 +72,7 @@
           "needs": ">= 20"
         },
         "sharpe_oos": {
-          "value": 0.467,
+          "value": 0.477,
           "pass": false,
           "needs": ">= 0.5"
         },
@@ -93,7 +93,7 @@
         }
       },
       "reasons": [
-        "sharpe_oos 0.467 (needs >= 0.5)"
+        "sharpe_oos 0.477 (needs >= 0.5)"
       ]
     }
   ]
