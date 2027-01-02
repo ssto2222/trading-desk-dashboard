@@ -1,51 +1,51 @@
 {
-  "at": "2027-01-01T20:15:59+00:00",
-  "research_run": 20,
+  "at": "2027-01-02T02:00:29+00:00",
+  "research_run": 21,
   "approved": [
     {
-      "id": "95d04079028f",
+      "id": "e1949d5a7cb0",
       "symbol": "QQQ",
-      "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
-      "agent": "mean_reversion_sniper",
+      "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
+      "agent": "seasonality_miner",
       "spec": {
-        "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
-        "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
-        "agent": "mean_reversion_sniper",
-        "generation": 6,
-        "parent_id": "0425b72e0d22",
-        "entry_long": "close > sma(close,132) and stdev(ret,16) < stdev(ret,132)",
-        "exit_long": "close < sma(close,132) or stdev(ret,16) > stdev(ret,132) * 1.492"
+        "name": "Calm-uptrend carry (SMA100) [added SMA200 regime filter]",
+        "thesis": "Evolved from a leader: added SMA200 regime filter. Low-volatility uptrends have the best risk-adjusted drift.",
+        "agent": "seasonality_miner",
+        "generation": 5,
+        "parent_id": "991a692717d4",
+        "entry_long": "(close > sma(close,139) and stdev(ret,15) < stdev(ret,139)) and close > sma(close,200)",
+        "exit_long": "close < sma(close,139) or stdev(ret,15) > stdev(ret,139) * 1.468"
       },
-      "score": 1.1055,
+      "score": 1.2587,
       "checks": {
         "trades": {
-          "value": 22,
+          "value": 20,
           "pass": true,
           "needs": ">= 20"
         },
         "sharpe_oos": {
-          "value": 1.066,
+          "value": 1.178,
           "pass": true,
           "needs": ">= 0.5"
         },
         "stress_sharpe": {
-          "value": 1.175,
+          "value": 1.253,
           "pass": true,
           "needs": ">= 0.0 at 3x costs"
         },
         "dsr": {
-          "value": 0.912,
+          "value": 0.962,
           "pass": true,
           "needs": ">= 0.9"
         },
         "drift_z": {
-          "value": -0.05,
+          "value": -0.04,
           "pass": true,
           "needs": ">= -2.0"
         }
       },
-      "sharpe_oos": 1.066,
-      "ann_vol": 0.14034117682208125,
+      "sharpe_oos": 1.178,
+      "ann_vol": 0.14159420784182725,
       "returns": [
         -0.00826,
         -0.001947,
@@ -88,8 +88,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
+        0.007285,
+        0.002788,
         0.0,
         0.0,
         0.0,
@@ -188,8 +188,8 @@
         0.0,
         0.0,
         0.0,
-        -0.01531,
-        -0.009717,
+        0.0,
+        -0.002596,
         -0.020368,
         0.032975,
         0.006499,
@@ -253,8 +253,8 @@
         -0.028594,
         -0.004709,
         0.0,
-        0.0,
-        0.000558,
+        0.00706,
+        0.006056,
         -0.014164,
         -0.03473,
         0.005468,
@@ -302,51 +302,5 @@
       ]
     }
   ],
-  "rejected": [
-    {
-      "id": "ed4a8c467b71",
-      "symbol": "BTC-USD",
-      "name": "SMA50 pos+slope",
-      "agent": "strategy_researcher",
-      "spec": {
-        "name": "SMA50 pos+slope",
-        "thesis": "Trend-following: enter when close is above SMA50 and SMA50 is rising over 10 bars (trend confirmed), exit when close falls below SMA50. EXP-15 daily candidate.",
-        "agent": "strategy_researcher",
-        "generation": 1,
-        "entry_long": "close > sma(close,50) and rising(sma(close,50),10)",
-        "exit_long": "close < sma(close,50)"
-      },
-      "score": 1.332,
-      "checks": {
-        "trades": {
-          "value": 52,
-          "pass": true,
-          "needs": ">= 20"
-        },
-        "sharpe_oos": {
-          "value": 0.477,
-          "pass": false,
-          "needs": ">= 0.5"
-        },
-        "stress_sharpe": {
-          "value": 1.164,
-          "pass": true,
-          "needs": ">= 0.0 at 3x costs"
-        },
-        "dsr": {
-          "value": 1.0,
-          "pass": true,
-          "needs": ">= 0.9"
-        },
-        "drift_z": {
-          "value": -0.64,
-          "pass": true,
-          "needs": ">= -2.0"
-        }
-      },
-      "reasons": [
-        "sharpe_oos 0.477 (needs >= 0.5)"
-      ]
-    }
-  ]
+  "rejected": []
 }
