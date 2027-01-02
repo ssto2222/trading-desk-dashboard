@@ -175,3 +175,4 @@
 {"at": "2027-01-01T13:16:21+00:00", "agent": "scout", "kind": "regime_change", "message": "DIA: range/transition/high -> range/transition/normal", "symbol": "DIA"}
 {"at": "2027-01-01T13:52:54+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.477 (needs >= 0.5)", "id": "ed4a8c467b71"}
 {"at": "2027-01-01T20:15:59+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.477 (needs >= 0.5)", "id": "ed4a8c467b71"}
+{"at": "2027-01-02T01:17:58+00:00", "agent": "supervisor", "kind": "start", "message": "desk started with 5 schedules (pid 11065)"}
