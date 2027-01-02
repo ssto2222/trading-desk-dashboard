@@ -179,3 +179,4 @@
 {"at": "2027-01-02T02:00:29+00:00", "agent": "research", "kind": "hunt_done", "message": "4324 tested, 49 passed, 1 sent to Validator"}
 {"at": "2027-01-02T02:26:04+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.477 (needs >= 0.5)", "id": "ed4a8c467b71"}
 {"at": "2027-01-02T03:05:18+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.477 (needs >= 0.5)", "id": "ed4a8c467b71"}
+{"at": "2027-01-02T07:17:59+00:00", "agent": "validate", "kind": "rejected", "message": "BTC-USD SMA50 pos+slope: sharpe_oos 0.477 (needs >= 0.5)", "id": "ed4a8c467b71"}
