@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-02 22:06 JST",
+  "checked_at_jst": "2027-01-02 23:06 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798891200000,
+    "BTCUSDT_60": 1798894800000,
     "BTCUSDT_D": 1798761600000,
-    "XAUTUSDT_60": 1798891200000,
+    "XAUTUSDT_60": 1798894800000,
     "XAUTUSDT_D": 1798761600000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-02 22:06 JST",
+    "recorded_at_jst": "2027-01-02 23:06 JST",
     "swissquote_mid": 3575.71,
-    "swissquote_ts": 1798840800082,
-    "xaut_reference": 3548.52,
+    "swissquote_ts": 1798840800081,
+    "xaut_reference": 3543.54,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 27.190000000000055,
+    "offset": 32.17000000000007,
     "stale": false
   },
   "filters": {
@@ -34,10 +34,10 @@
       "ret20": -0.005073433485501377,
       "ret60": -0.3832311232602691,
       "c4_scale": 0.7089968736886905,
-      "hourly_close_jst": "2027-01-02 22:00 JST",
-      "last_close": 46987.7,
-      "hourly_atr14": 372.430764411084,
-      "previous20_high": 49389.5,
+      "hourly_close_jst": "2027-01-02 23:00 JST",
+      "last_close": 46879.1,
+      "hourly_atr14": 369.54285266743517,
+      "previous20_high": 49189.4,
       "previous20_low": 46366.9
     },
     "XAUTUSDT": {
@@ -51,12 +51,12 @@
       "ret20": -0.03962319122074398,
       "ret60": -0.09570209307051414,
       "c4_scale": 0.9964064843330656,
-      "hourly_close_jst": "2027-01-02 22:00 JST",
-      "last_close": 3547.3,
-      "hourly_atr14": 4.952668946417507,
-      "previous20_high": 3564.6,
+      "hourly_close_jst": "2027-01-02 23:00 JST",
+      "last_close": 3546.84,
+      "hourly_atr14": 4.837478307387663,
+      "previous20_high": 3564.19,
       "previous20_low": 3534.11,
-      "last_close_xauusd": 3574.4900000000002
+      "last_close_xauusd": 3579.01
     }
   },
   "strategies": {
@@ -75,9 +75,9 @@
           "stop": 47777.62131700061,
           "extreme": 46668.3,
           "atr": 489.31065850030404,
-          "bars_held": 12,
+          "bars_held": 13,
           "scale": 0.7089968736886905,
-          "unrealized_r": -0.21198939405472625,
+          "unrealized_r": -0.10099475484850605,
           "id": "C2|BTCUSDT||1798851600000",
           "direction": "ショート",
           "entry_jst": "2027-01-02 10:00 JST"
@@ -167,9 +167,9 @@
           "stop": 47777.62131700061,
           "extreme": 46668.3,
           "atr": 489.31065850030404,
-          "bars_held": 12,
+          "bars_held": 13,
           "scale": 0.7089968736886905,
-          "unrealized_r": -0.15029981763996078,
+          "unrealized_r": -0.0716049654465465,
           "id": "C4|BTCUSDT||1798851600000",
           "direction": "ショート",
           "entry_jst": "2027-01-02 10:00 JST"
