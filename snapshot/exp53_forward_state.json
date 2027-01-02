@@ -4,22 +4,22 @@
   "status": "進行中",
   "started_at_ms": 1798724466831,
   "started_at_jst": "2026-12-31 22:41 JST",
-  "checked_at_jst": "2027-01-02 08:11 JST",
+  "checked_at_jst": "2027-01-02 10:12 JST",
   "last_bars": {
-    "BTCUSDT_60": 1798840800000,
-    "BTCUSDT_D": 1798675200000,
-    "XAUTUSDT_60": 1798840800000,
-    "XAUTUSDT_D": 1798675200000
+    "BTCUSDT_60": 1798848000000,
+    "BTCUSDT_D": 1798761600000,
+    "XAUTUSDT_60": 1798848000000,
+    "XAUTUSDT_D": 1798761600000
   },
   "cost_bps_per_side": 2.0,
   "due": "2027-03-31",
   "gold": {
-    "recorded_at_jst": "2027-01-02 08:11 JST",
+    "recorded_at_jst": "2027-01-02 10:12 JST",
     "swissquote_mid": 3575.71,
     "swissquote_ts": 1798840800081,
-    "xaut_reference": 3558.38,
+    "xaut_reference": 3550.9,
     "reference_source": "Bybit XAUTUSDT 同時刻のティッカー",
-    "offset": 17.329999999999927,
+    "offset": 24.809999999999945,
     "stale": false
   },
   "filters": {
@@ -30,15 +30,15 @@
         "20/10": "ショート",
         "55/20": "ショート"
       },
-      "daily_close_jst": "2027-01-01 09:00 JST",
-      "ret20": 0.051381243715809655,
-      "ret60": -0.36973219952418845,
-      "c4_scale": 0.7384109742386056,
-      "hourly_close_jst": "2027-01-02 08:00 JST",
-      "last_close": 47554.5,
-      "hourly_atr14": 438.83484654473085,
+      "daily_close_jst": "2027-01-02 09:00 JST",
+      "ret20": -0.005073433485501377,
+      "ret60": -0.3832311232602691,
+      "c4_scale": 0.7089968736886905,
+      "hourly_close_jst": "2027-01-02 10:00 JST",
+      "last_close": 46799.0,
+      "hourly_atr14": 489.31065850030404,
       "previous20_high": 49641.2,
-      "previous20_low": 47100.0
+      "previous20_low": 46366.9
     },
     "XAUTUSDT": {
       "direction": "ショート",
@@ -47,16 +47,16 @@
         "20/10": "ショート",
         "55/20": "中立"
       },
-      "daily_close_jst": "2027-01-01 09:00 JST",
-      "ret20": -0.03703863715528566,
-      "ret60": -0.08400777740391896,
-      "c4_scale": 0.9563734324708973,
-      "hourly_close_jst": "2027-01-02 08:00 JST",
-      "last_close": 3559.7,
-      "hourly_atr14": 3.797599141971509,
+      "daily_close_jst": "2027-01-02 09:00 JST",
+      "ret20": -0.03962319122074398,
+      "ret60": -0.09570209307051414,
+      "c4_scale": 0.9964064843330656,
+      "hourly_close_jst": "2027-01-02 10:00 JST",
+      "last_close": 3551.87,
+      "hourly_atr14": 4.238031913230518,
       "previous20_high": 3567.02,
-      "previous20_low": 3556.4,
-      "last_close_xauusd": 3577.0299999999997
+      "previous20_low": 3550.57,
+      "last_close_xauusd": 3576.68
     }
   },
   "strategies": {
@@ -72,23 +72,33 @@
           "entry": 3561.01,
           "R_dist": 7.345598151938623,
           "stop0": 3568.355598151939,
-          "stop": 3567.418397227908,
-          "extreme": 3556.4,
+          "stop": 3561.588397227908,
+          "extreme": 3550.57,
           "atr": 3.6727990759693117,
-          "bars_held": 1,
+          "bars_held": 3,
           "scale": 0.9563734324708973,
-          "unrealized_r": -0.015538829873163686,
+          "unrealized_r": 1.0506188659345015,
           "id": "C2|XAUTUSDT||1798840800000",
           "direction": "ショート",
           "entry_jst": "2027-01-02 07:00 JST",
           "entry_xauusd_offset": 17.329999999999927,
           "entry_conversion_at_jst": "2027-01-02 08:11 JST",
           "entry_xauusd": 3578.34,
-          "stop_xauusd": 3584.748397227908,
-          "current_xauusd_offset": 17.329999999999927
+          "stop_xauusd": 3586.398397227908,
+          "current_xauusd_offset": 24.809999999999945
         }
       ],
-      "pending": [],
+      "pending": [
+        {
+          "sym": "BTCUSDT",
+          "action": "enter",
+          "dir": -1,
+          "signal_ts": 1798851600000,
+          "scheduled_ts": 1798851600000,
+          "atr": 489.31065850030404,
+          "scale": 0.7089968736886905
+        }
+      ],
       "closed_count": 0,
       "closed_sleeve_trades": null,
       "metrics": {
@@ -134,23 +144,33 @@
           "entry": 3561.01,
           "R_dist": 7.345598151938623,
           "stop0": 3568.355598151939,
-          "stop": 3567.418397227908,
-          "extreme": 3556.4,
+          "stop": 3561.588397227908,
+          "extreme": 3550.57,
           "atr": 3.6727990759693117,
-          "bars_held": 1,
+          "bars_held": 3,
           "scale": 0.9563734324708973,
-          "unrealized_r": -0.014860924062378872,
+          "unrealized_r": 1.0047839710324606,
           "id": "C4|XAUTUSDT||1798840800000",
           "direction": "ショート",
           "entry_jst": "2027-01-02 07:00 JST",
           "entry_xauusd_offset": 17.329999999999927,
           "entry_conversion_at_jst": "2027-01-02 08:11 JST",
           "entry_xauusd": 3578.34,
-          "stop_xauusd": 3584.748397227908,
-          "current_xauusd_offset": 17.329999999999927
+          "stop_xauusd": 3586.398397227908,
+          "current_xauusd_offset": 24.809999999999945
         }
       ],
-      "pending": [],
+      "pending": [
+        {
+          "sym": "BTCUSDT",
+          "action": "enter",
+          "dir": -1,
+          "signal_ts": 1798851600000,
+          "scheduled_ts": 1798851600000,
+          "atr": 489.31065850030404,
+          "scale": 0.7089968736886905
+        }
+      ],
       "closed_count": 0,
       "closed_sleeve_trades": null,
       "metrics": {
@@ -223,55 +243,6 @@
       "trades": []
     }
   },
-  "new_events": [
-    {
-      "type": "entry",
-      "sym": "XAUTUSDT",
-      "dir": -1,
-      "signal_ts": 1798840800000,
-      "entry_ts": 1798840800000,
-      "entry": 3561.01,
-      "R_dist": 7.345598151938623,
-      "stop0": 3568.355598151939,
-      "stop": 3567.418397227908,
-      "extreme": 3556.4,
-      "atr": 3.6727990759693117,
-      "bars_held": 1,
-      "scale": 0.9563734324708973,
-      "unrealized_r": -0.015538829873163686,
-      "id": "C2|XAUTUSDT||1798840800000",
-      "direction": "ショート",
-      "entry_jst": "2027-01-02 07:00 JST",
-      "entry_xauusd_offset": 17.329999999999927,
-      "entry_conversion_at_jst": "2027-01-02 08:11 JST",
-      "entry_xauusd": 3578.34,
-      "stop_xauusd": 3584.748397227908,
-      "current_xauusd_offset": 17.329999999999927
-    },
-    {
-      "type": "entry",
-      "sym": "XAUTUSDT",
-      "dir": -1,
-      "signal_ts": 1798840800000,
-      "entry_ts": 1798840800000,
-      "entry": 3561.01,
-      "R_dist": 7.345598151938623,
-      "stop0": 3568.355598151939,
-      "stop": 3567.418397227908,
-      "extreme": 3556.4,
-      "atr": 3.6727990759693117,
-      "bars_held": 1,
-      "scale": 0.9563734324708973,
-      "unrealized_r": -0.014860924062378872,
-      "id": "C4|XAUTUSDT||1798840800000",
-      "direction": "ショート",
-      "entry_jst": "2027-01-02 07:00 JST",
-      "entry_xauusd_offset": 17.329999999999927,
-      "entry_conversion_at_jst": "2027-01-02 08:11 JST",
-      "entry_xauusd": 3578.34,
-      "stop_xauusd": 3584.748397227908,
-      "current_xauusd_offset": 17.329999999999927
-    }
-  ],
+  "new_events": [],
   "note": "ペーパー記録のみ。ゴールドの判定価格はBybit XAUTUSDT。XAUUSD換算はSwissquote現物中値との差による参考値。"
 }
