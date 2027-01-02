@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T02:00:29+00:00",
+  "at": "2027-01-02T02:26:04+00:00",
   "research_run": 21,
   "approved": [
     {
@@ -302,5 +302,51 @@
       ]
     }
   ],
-  "rejected": []
+  "rejected": [
+    {
+      "id": "ed4a8c467b71",
+      "symbol": "BTC-USD",
+      "name": "SMA50 pos+slope",
+      "agent": "strategy_researcher",
+      "spec": {
+        "name": "SMA50 pos+slope",
+        "thesis": "Trend-following: enter when close is above SMA50 and SMA50 is rising over 10 bars (trend confirmed), exit when close falls below SMA50. EXP-15 daily candidate.",
+        "agent": "strategy_researcher",
+        "generation": 1,
+        "entry_long": "close > sma(close,50) and rising(sma(close,50),10)",
+        "exit_long": "close < sma(close,50)"
+      },
+      "score": 1.332,
+      "checks": {
+        "trades": {
+          "value": 52,
+          "pass": true,
+          "needs": ">= 20"
+        },
+        "sharpe_oos": {
+          "value": 0.477,
+          "pass": false,
+          "needs": ">= 0.5"
+        },
+        "stress_sharpe": {
+          "value": 1.164,
+          "pass": true,
+          "needs": ">= 0.0 at 3x costs"
+        },
+        "dsr": {
+          "value": 1.0,
+          "pass": true,
+          "needs": ">= 0.9"
+        },
+        "drift_z": {
+          "value": -0.64,
+          "pass": true,
+          "needs": ">= -2.0"
+        }
+      },
+      "reasons": [
+        "sharpe_oos 0.477 (needs >= 0.5)"
+      ]
+    }
+  ]
 }
