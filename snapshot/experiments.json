@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2027-01-03 01:47",
+  "updated_at_jst": "2027-01-03 01:55",
   "status_groups": {
     "active": [
       "進行中",
@@ -727,6 +727,18 @@
       "next_action": "2027-01-04 08:00 JSTの再開後、ゴールド通知が通常どおり戻ることを確認する。",
       "details": "exchange_calendars（CMES）を採用。backtest-audit-kitは単発点検用に作業フォルダへ保存。rulelintは独自形式への書き換えが必要なため常設採用せず。honest-signalsとlesson-bookは評価のみ。休場判定テスト218アサーション・通知28ケース成功。15分足はBTC・XAUT各600本を各8地点、C2は各5地点で切り出し、不一致0。保存先: /workspace/gold-market-hours-exp57/",
       "source": "/workspace/gold-market-hours-exp57/ (report_ja.md, watcher.diff, test_market_hours.py, check_lookahead.py, test_results.json, lookahead_results.json)"
+    },
+    {
+      "id": "EXP-58",
+      "status": "完了",
+      "name": "取引所フォールバック・却下理由ログ",
+      "target": "日足BTC/ETH/SOLの取得、EXP-37のBTC判定、Validatorと実験の却下記録",
+      "start": "2027-01-03",
+      "due": null,
+      "summary": "Binance失敗時にBybit→OKXへ切り替える日足取得と、却下理由の追記型ログを導入。3銘柄すべてで3取引所から取得でき、Binance正常時は従来と一致。却下ログは27件。",
+      "next_action": "却下理由ログを1日1回、Validator後に実行するか判断する（定期実行は未変更）。",
+      "details": "CCXT・RD-Agentの追加インストールなし。フォールバック時はEXP-37条件Bを参考扱い。日足CSVは既存の足を保持して欠損日のみ補完し、Binance復旧後に上書き。却下理由の上位: OOSで赤字・再現せず 7件、DSR不足 7件、収益がマイナス 3件。再実行で重複追加なし。15分足は変更なし。",
+      "source": "/workspace/fallback-rejection-exp58/ (report_ja.md, test_fallback.py, test_results.json), /workspace/grok-bot-trader/scripts/crypto_ohlcv.py, /workspace/grok-bot-trader/scripts/rejection_log.py"
     }
   ]
 }

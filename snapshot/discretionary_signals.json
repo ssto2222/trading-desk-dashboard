@@ -1,6 +1,6 @@
 {
- "generated_at_jst": "2027-01-03 01:47:28",
- "generated_at_utc": "2027-01-02T16:47:28+00:00",
+ "generated_at_jst": "2027-01-03 01:55:16",
+ "generated_at_utc": "2027-01-02T16:55:16+00:00",
  "purpose": "15分足 裁量トレード参考シグナル（自動発注なし・ペーパー/実弾の注文は出さない）",
  "rules": {
   "main": "EXP-30 Track B 系: 直近12本スイープ + RVOL(20)>=1.5 + UTC日次VWAP奪還/維持 + 15分足EMA20/EMA50順張り。4条件すべて=SIGNAL、3条件=WATCH、それ以外=WAIT",
@@ -164,7 +164,7 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 2.5,
+    "age_minutes": 10.3,
     "last_close_jst": "2027-01-03 01:45"
    },
    "chart_48": [
@@ -5909,7 +5909,7 @@
    "freshness": {
     "status": "ok",
     "message": "データは最新です",
-    "age_minutes": 2.6,
+    "age_minutes": 10.4,
     "last_close_jst": "2027-01-03 01:45"
    },
    "chart_48": [
