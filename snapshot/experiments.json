@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2027-01-03 01:37 JST",
+  "updated_at_jst": "2027-01-03 01:47",
   "status_groups": {
     "active": [
       "進行中",
@@ -715,6 +715,18 @@
       "next_action": "EXP-53の前向きペーパーテストで引き続き確認する。",
       "details": "numpy/pandas自前実装。CSCV S=10の252分割。合算IS最良構成のOOS相対順位中央値0.842（1に近いほど上位）、IS-OOSシャープ回帰の傾き-0.95。銘柄別PBO：BTC 0.655、XAUTUSDT 0.159。CPCV N=6、k=2、purge・embargo 120時間。ALL：合計R中央値+16.50R、平均R中央値+0.295R、シャープ中央値1.96、負の分割2/15（13.3%） / BTCUSDT：合計R中央値+7.00R、平均R中央値+0.156R、シャープ中央値1.10、負の分割4/15（26.7%） / XAUTUSDT：合計R中央値+11.88R、平均R中央値+0.559R、シャープ中央値2.84、負の分割3/15（20.0%）。データは1年間で、分割間のデータは重複する。ペーパー研究のみ。",
       "source": "/workspace/c2-cpcv-pbo-exp56/ (SPEC.md, report_ja.md, analyze.py, results.json, cscv_splits.csv, cpcv_results.csv)"
+    },
+    {
+      "id": "EXP-57",
+      "status": "完了",
+      "name": "ゴールド休場アラート抑止・先読みチェック",
+      "target": "EMA20即時アラート（Bybit XAUTUSDT、BTCUSDTは対象外）、15分足エンジン、C2前向きテスト（読み取りのみ）",
+      "start": "2027-01-03",
+      "due": null,
+      "summary": "ゴールド休場中（週末・日次休止・CMES祝日）とSwissquoteの更新停止・取得失敗時は記録のみに変更し、watcherを再起動。テスト成功。先読みチェックでは調査範囲内で問題なし。",
+      "next_action": "2027-01-04 08:00 JSTの再開後、ゴールド通知が通常どおり戻ることを確認する。",
+      "details": "exchange_calendars（CMES）を採用。backtest-audit-kitは単発点検用に作業フォルダへ保存。rulelintは独自形式への書き換えが必要なため常設採用せず。honest-signalsとlesson-bookは評価のみ。休場判定テスト218アサーション・通知28ケース成功。15分足はBTC・XAUT各600本を各8地点、C2は各5地点で切り出し、不一致0。保存先: /workspace/gold-market-hours-exp57/",
+      "source": "/workspace/gold-market-hours-exp57/ (report_ja.md, watcher.diff, test_market_hours.py, check_lookahead.py, test_results.json, lookahead_results.json)"
     }
   ]
 }
