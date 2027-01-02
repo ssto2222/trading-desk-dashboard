@@ -1,7 +1,7 @@
 {
   "title": "試行・検証管理",
   "description": "定型のデスク運用以外に行った新しい試行・検証の管理表。新しい試行は experiments に1件追加する。",
-  "updated_at_jst": "2027-01-02 10:19 JST",
+  "updated_at_jst": "2027-01-03 01:37 JST",
   "status_groups": {
     "active": [
       "進行中",
@@ -703,6 +703,18 @@
       "next_action": "1日1回 collect.py で記録を追加。2027-02-01に中間評価、2027-03-01に最終評価。",
       "details": "種別：ペーパー記録。GeckoTerminal・DEXScreenerの無料公開APIで新規トークンを1日最大50件登録し、GoPlusとRugCheck（Solana補完）で初回の安全性を記録。登録から60日以内は毎日価格・流動性・出来高を記録する。価格取得不可または流動性100 USD未満は消滅として−100%で集計。初回登録時に購入し、1h・6h・24h・7d・30d後の成績を全体と安全性フィルタ通過組で比較。コストは片道スリッページ1%＋判明している売買税。1日1回のため上場直後の値動きは取れない。ペーパー記録のみで注文は出さない。",
       "source": "/workspace/memecoin-tracker-exp55/ (SPEC.md, collect.py, analyze.py, tokens.csv, snapshots.csv)"
+    },
+    {
+      "id": "EXP-56",
+      "status": "完了",
+      "name": "C2 CPCV・PBO検証",
+      "target": "Bybit BTCUSDT / XAUTUSDT 1時間足、2025-12-31 17:00〜2026-12-31 17:00 JST。C2（EXP-52）と近傍18構成",
+      "start": "2027-01-03",
+      "due": null,
+      "summary": "過学習の兆候は弱い（合算・事前基準）。PBO 0.083、CPCV 15分割の合計R中央値+16.50R、負の分割13.3%。ただしBTC単独のPBOは0.655。C2は保留を維持。",
+      "next_action": "EXP-53の前向きペーパーテストで引き続き確認する。",
+      "details": "numpy/pandas自前実装。CSCV S=10の252分割。合算IS最良構成のOOS相対順位中央値0.842（1に近いほど上位）、IS-OOSシャープ回帰の傾き-0.95。銘柄別PBO：BTC 0.655、XAUTUSDT 0.159。CPCV N=6、k=2、purge・embargo 120時間。ALL：合計R中央値+16.50R、平均R中央値+0.295R、シャープ中央値1.96、負の分割2/15（13.3%） / BTCUSDT：合計R中央値+7.00R、平均R中央値+0.156R、シャープ中央値1.10、負の分割4/15（26.7%） / XAUTUSDT：合計R中央値+11.88R、平均R中央値+0.559R、シャープ中央値2.84、負の分割3/15（20.0%）。データは1年間で、分割間のデータは重複する。ペーパー研究のみ。",
+      "source": "/workspace/c2-cpcv-pbo-exp56/ (SPEC.md, report_ja.md, analyze.py, results.json, cscv_splits.csv, cpcv_results.csv)"
     }
   ]
 }
